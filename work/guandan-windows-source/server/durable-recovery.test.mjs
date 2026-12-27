@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { nodeAsyncDurableFileOperations as disk, nodeSyncDurableFileOperations as syncDisk } from './durable-file.js'
 import { JsonRoomStateStore } from './room-state-store.js'
+import { GameResultService } from './platform/game-result-service.js'
+import { createInitialRating } from './platform/rating.js'
 import { JsonFilePlatformStore } from './platform/storage.js'
 import { JsonGameResultOutboxStore } from './platform/game-result-outbox-store.js'
 import { JsonSpectatorOutboxStore } from './platform/spectator-outbox-store.js'
@@ -57,6 +59,45 @@ try {
     assert.equal(balance(JSON.parse(await readFile(path, 'utf8'))), 15)
     assert.deepEqual(await readdir(root), ['platform.json'])
   }
+
+  // Replay an actual four-seat settlement, including receipts, balances,
+  // rating/statistics and ledger entries, across both forms of recovery.
+  const resultPath = join(root, 'settlement.json')
+  const database = await JsonFilePlatformStore.open(resultPath, undefined, { durableFileOperations: ops })
+  const userIdsBySeat = { p1: 'a', p2: 'b', p3: 'c', p4: 'd' }
+  const event = {
+    eventId: 'result-1', roomId: '123456', finishedAt: 900, userIdsBySeat,
+    ranking: ['p1', 'p2', 'p3', 'p4'], winnerTeam: 'teamA',
+  }
+  let nextId = 1
+  const apply = store => new GameResultService({
+    store, now: () => 1000, createId: () => 'entry-' + nextId++,
+    ensurePlayerRating: (state, userId) => state.playerRatings[userId] ||= createInitialRating(userId),
+  }).accept(event.eventId, event)
+  await database.transaction(s => {
+    for (const id of Object.values(userIdsBySeat)) {
+      s.users[id] = { id, displayName: id }
+      s.wallets[id] = { userId: id, balance: 0 }
+    }
+  })
+  offline = true
+  await assert.rejects(apply(database), uncertain)
+  offline = false
+  await database.transaction(s => { s.products.other = { stock: 1 } })
+  assert.equal((await apply(database)).duplicate, true)
+  const recovered = await JsonFilePlatformStore.open(resultPath)
+  assert.equal((await apply(recovered)).duplicate, true)
+  await recovered.read(s => {
+    assert.deepEqual(Object.values(userIdsBySeat).map(id => s.wallets[id].balance), [100, 60, 30, 10])
+    assert.equal(s.ledgerEntries.length, 4)
+    assert.equal(Object.keys(s.gameResults).length, 1)
+    assert.equal(s.products.other.stock, 1)
+    for (const id of Object.values(userIdsBySeat)) {
+      assert.equal(s.userStats[id].gamesPlayed, 1)
+      assert.equal(s.playerRatings[id].games, 1)
+    }
+    return true
+  })
 
   // Room snapshots are supplied from outside the store. Their owners may roll back a
   // rejected action. Never let a stale queued snapshot overwrite an uncertain commit.
