@@ -420,7 +420,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-windows-source/server/weapp-command-gateway.js | 124 | runtime | 1/0 | 3 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-command-publication.js | 17 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-command-router.js | 20 | runtime | 1/0 | 3 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/weapp-entry-checks.js | 60 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-windows-source/server/weapp-entry-checks.js | 60 | runtime | 1/1 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-entry-command-handler.js | 251 | runtime | 1/1 | 4 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-game-command-handler.js | 158 | runtime | 1/1 | 4 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-game-start-coordinator.js | 310 | runtime | 1/0 | 2 | — | 可按现有职责扩展 |

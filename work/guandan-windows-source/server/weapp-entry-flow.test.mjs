@@ -110,4 +110,28 @@ for (const type of ['createRoom', 'joinRoom']) {
   assert.equal(trace.filter(item => item === 'consume').length, 1)
   assert.ok(trace.indexOf('commit') < trace.indexOf(first[0]))
 }
+
+// Exercise the setting that crosses the preflight/creation boundary. The
+// signed configuration wins, and strict validation must precede reservation.
+for (const [ticketSettings, requested, expected] of [
+  [{ rounds: 8 }, { rounds: 4 }, 8],
+  [{ rounds: 99 }, { rounds: 4 }, null],
+  [null, { rounds: 99 }, null],
+]) {
+  const ticket = ticketSettings && { ...claims, seat: 'p1', purpose: 'join', roomKind: 'friend', roomSettings: ticketSettings }
+  const { run, rooms, trace } = fixture(null, {
+    createRoomRecord: ({ roomSettings }) => ({ ...createRoom(), state: null, roomSettings }),
+    entryKindForClaims: () => 'friend', entryDeadlineForClaims: () => 5000,
+  })
+  const [kind, response] = await run('createRoom', { ticket, entryAttemptId: 'attempt', roomSettings: requested })
+  if (expected === null) {
+    assert.equal(kind, 'error')
+    assert.match(response.message, /好友房设置无效/)
+    assert.equal(rooms.size, 0)
+    assert.deepEqual(trace, [])
+  } else {
+    assert.equal(kind, 'roomCreated')
+    assert.equal(rooms.get(roomId).roomSettings.rounds, expected)
+  }
+}
 console.log('Entry flows passed: rejection, reservation, host, join, local and signed recovery, replay and publication order')
