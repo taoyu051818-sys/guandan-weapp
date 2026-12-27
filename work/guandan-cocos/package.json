@@ -14,6 +14,7 @@
     "verify:retirement": "node scripts/verify-retirement.mjs",
     "test:retirement": "node tests/retirement-boundary-regression.cjs",
     "typecheck:runtime": "tsc --project tsconfig.json --noEmit --pretty false && tsc --project tsconfig.refactor-tests.json --noEmit --pretty false",
+    "typecheck:creator": "node scripts/check-creator-types.mjs",
     "typecheck:ci-core": "tsc --project tsconfig.ci-core.json --pretty false",
     "typecheck:migration": "tsc --project tsconfig.migration.json --pretty false",
     "verify:images": "node scripts/image-resource-audit.mjs",
@@ -75,7 +76,7 @@
     "verify:wechat-build": "node scripts/finalize-wechat-build.mjs --check --release && node scripts/verify-wechat-build.mjs",
     "test:platform-live": "node tests/platform-live-contract.cjs",
     "test:core": "pnpm --dir ../../shared-core check && pnpm --dir ../../shared-core test && pnpm --dir ../../shared-core build",
-    "test:ci": "node ../../scripts/check-repository-boundaries.mjs && pnpm verify:core-sync && pnpm verify:architecture && pnpm verify:health && pnpm typecheck:ci-core && pnpm test:core && pnpm test",
+    "test:ci": "node ../../scripts/check-repository-boundaries.mjs && pnpm verify:core-sync && pnpm verify:architecture && pnpm verify:health && pnpm typecheck:ci-core && pnpm typecheck:creator && pnpm test:core && pnpm test",
     "finalize:web-preview": "node scripts/finalize-web-build.mjs",
     "finalize:web-hk-test": "node scripts/finalize-web-build.mjs --bare-ip-test",
     "verify:web-hk-test": "node scripts/finalize-web-build.mjs --check --bare-ip-test && node tests/runtime-platform-config-regression.cjs && node tests/web-mobile-simulator-regression.cjs",
@@ -87,6 +88,7 @@
   },
   "uuid": "7d3a11fd-8077-44d7-abca-7069d57454fb",
   "devDependencies": {
+    "@cocos/creator-types": "3.8.8",
     "typescript": "4.9.5"
   }
 }

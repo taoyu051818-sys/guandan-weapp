@@ -56,6 +56,12 @@ for (const [file, info] of modules) {
       add(node.moduleSpecifier.text, !node.isTypeOnly && (!node.exportClause || !ts.isNamedExports(node.exportClause) || node.exportClause.elements.some(item => !item.isTypeOnly)))
     } else if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument) && ts.isStringLiteral(node.argument.literal)) {
       add(node.argument.literal.text, false)
+    } else if (ts.isNewExpression(node) && node.expression.getText(ast) === 'Worker') {
+      const url = node.arguments?.[0]
+      if (url && ts.isNewExpression(url) && url.expression.getText(ast) === 'URL' &&
+        url.arguments?.[1]?.getText(ast) === 'import.meta.url' && ts.isStringLiteral(url.arguments[0])) {
+        add(url.arguments[0].text, true)
+      }
     } else if (ts.isCallExpression(node) && node.arguments.length && ts.isStringLiteral(node.arguments[0]) &&
       (node.expression.kind === ts.SyntaxKind.ImportKeyword || (ts.isIdentifier(node.expression) && node.expression.text === 'require'))) {
       add(node.arguments[0].text, true)
