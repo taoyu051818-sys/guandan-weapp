@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
-  durableReplaceFileSync,
+  durableReplaceFileSync, DirectorySyncUnconfirmed,
   hardenPrivateFileSync,
   nodeSyncDurableFileOperations,
 } from '../durable-file.js'
@@ -65,7 +65,14 @@ export class JsonGameResultOutboxStore {
 
   pending () { return clone(this.events) }
 
+  confirmPending () {
+    if (!this.pendingSync) return
+    this.pendingSync()
+    this.pendingSync = null
+  }
+
   add (event) {
+    this.confirmPending()
     validateEvent(event)
     const safeEvent = clone(event)
     const sameId = this.events.find(item => item.eventId === safeEvent.eventId)
@@ -82,6 +89,7 @@ export class JsonGameResultOutboxStore {
   }
 
   remove (eventId) {
+    this.confirmPending()
     const index = this.events.findIndex(event => event.eventId === eventId)
     if (index < 0) return false
     const nextEvents = this.events.filter((_, itemIndex) => itemIndex !== index)
@@ -92,7 +100,16 @@ export class JsonGameResultOutboxStore {
 
   save (events = this.events) {
     if (!this.configured) return
+    this.confirmPending()
     const snapshot = { schemaVersion, savedAt: Date.now(), events }
-    durableReplaceFileSync(this.filePath, `${JSON.stringify(snapshot)}\n`, this.durableFileOperations)
+    try {
+      durableReplaceFileSync(this.filePath, `${JSON.stringify(snapshot)}\n`, this.durableFileOperations)
+    } catch (error) {
+      if (error instanceof DirectorySyncUnconfirmed) {
+        this.events = events
+        this.pendingSync = error.confirm
+      }
+      throw error
+    }
   }
 }

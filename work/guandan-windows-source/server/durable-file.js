@@ -108,6 +108,16 @@ export const hardenPrivateFile = async (filePath, operations = nodeAsyncDurableF
   await operations.hardenExistingFile(filePath)
 }
 
+// A successful rename makes the replacement visible even when syncing the parent
+// directory fails. Callers must not retry from a pre-rename in-memory snapshot.
+export class DirectorySyncUnconfirmed extends Error {
+  constructor (cause, confirm) {
+    super('文件已替换，目录同步未确认。请先恢复存储并核对提交状态。', { cause })
+    this.code = 'DIRECTORY_SYNC_UNCONFIRMED'
+    this.confirm = confirm
+  }
+}
+
 export const durableReplaceFileSync = (filePath, contents, operations = nodeSyncDurableFileOperations) => {
   assertOperations(operations, ['ensurePrivateDirectory', 'writePrivateFileAndSync', 'replace', 'syncDirectory', 'removeTemporary'])
   const directoryPath = dirname(filePath)
@@ -116,10 +126,12 @@ export const durableReplaceFileSync = (filePath, contents, operations = nodeSync
   try {
     operations.writePrivateFileAndSync(temporaryPath, contents)
     operations.replace(temporaryPath, filePath)
-    operations.syncDirectory(directoryPath)
-  } finally {
+  } catch (error) {
     operations.removeTemporary(temporaryPath)
+    throw error
   }
+  const confirm = () => operations.syncDirectory(directoryPath)
+  try { confirm() } catch (cause) { throw new DirectorySyncUnconfirmed(cause, confirm) }
 }
 
 export const durableReplaceFile = async (filePath, contents, operations = nodeAsyncDurableFileOperations) => {
@@ -130,8 +142,10 @@ export const durableReplaceFile = async (filePath, contents, operations = nodeAs
   try {
     await operations.writePrivateFileAndSync(temporaryPath, contents)
     await operations.replace(temporaryPath, filePath)
-    await operations.syncDirectory(directoryPath)
-  } finally {
+  } catch (error) {
     await operations.removeTemporary(temporaryPath)
+    throw error
   }
+  const confirm = () => operations.syncDirectory(directoryPath)
+  try { await confirm() } catch (cause) { throw new DirectorySyncUnconfirmed(cause, confirm) }
 }

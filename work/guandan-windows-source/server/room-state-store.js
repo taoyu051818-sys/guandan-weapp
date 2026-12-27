@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
-  durableReplaceFile,
+  durableReplaceFile, DirectorySyncUnconfirmed,
   hardenPrivateFileSync,
   nodeAsyncDurableFileOperations,
   nodeSyncDurableFileOperations,
@@ -54,7 +54,15 @@ export class JsonRoomStateStore {
       closedRoomTombstones: clone(Array.isArray(snapshot?.closedRoomTombstones) ? snapshot.closedRoomTombstones : []),
     }
     const operation = this.writeQueue.then(async () => {
-      await durableReplaceFile(this.filePath, `${JSON.stringify(safe)}\n`, this.durableFileOperations)
+      // The runtime can roll back a rejected action. Only a new runtime loaded
+      // from disk may resume after an ambiguous replacement.
+      if (this.recoveryRequired) throw this.recoveryRequired
+      try {
+        await durableReplaceFile(this.filePath, `${JSON.stringify(safe)}\n`, this.durableFileOperations)
+      } catch (error) {
+        if (error instanceof DirectorySyncUnconfirmed) this.recoveryRequired = error
+        throw error
+      }
     })
     this.writeQueue = operation.catch(() => undefined)
     return operation

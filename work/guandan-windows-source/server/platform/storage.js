@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import {
-  durableReplaceFile,
+  durableReplaceFile, DirectorySyncUnconfirmed,
   hardenPrivateFile,
   nodeAsyncDurableFileOperations,
 } from '../durable-file.js'
@@ -76,6 +76,8 @@ export class MemoryPlatformStore extends PlatformStateStore {
 
   async transaction (mutator) {
     const operation = this.writeQueue.then(async () => {
+      // Check inside the queue, including writes submitted before a failed sync.
+      if (this.pendingSync) { await this.pendingSync(); this.pendingSync = null }
       const draft = clone(this.state)
       const result = await mutator(draft)
       await this.persist(draft)
@@ -122,11 +124,15 @@ export class JsonFilePlatformStore extends MemoryPlatformStore {
 
   async persist (state) {
     const serialized = `${JSON.stringify(state, null, 2)}\n`
-    await durableReplaceFile(
-      this.filePath,
-      serialized,
-      this.durableFileOperations,
-    )
+    try {
+      await durableReplaceFile(this.filePath, serialized, this.durableFileOperations)
+    } catch (error) {
+      if (error instanceof DirectorySyncUnconfirmed) {
+        this.state = state // visible now, not yet acknowledged as durable
+        this.pendingSync = error.confirm
+      }
+      throw error
+    }
     this.observeCapacity(storageCapacity(state, Buffer.byteLength(serialized)))
   }
 }
