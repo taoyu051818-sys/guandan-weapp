@@ -49,6 +49,9 @@ export function renderFeedback(host, ctx) {
   }
   function edit(record) {
     let submitting = false;
+    let revision = 0;
+    // A fresh form is a new session even for the same id or another blank draft.
+    const current = () => ctx.isCurrent() && detail.contains(form);
     selectedId = record.id;
     ctx.setDirty(false);
     list.querySelectorAll('[data-id]').forEach((node) => node.setAttribute('aria-pressed', String(node.dataset.id === selectedId)));
@@ -56,7 +59,7 @@ export function renderFeedback(host, ctx) {
     const formError = errorBox();
     const send = el('button', { type: 'submit', class: 'button primary' }, '发送回复');
     const resolve = button(record.status === 'open' ? '标记已处理' : '重新打开', async () => {
-      if (submitting) return;
+      if (submitting || !current()) return;
       submitting = true;
       const confirmed = await confirmAction({ title: record.status === 'open' ? '标记此反馈已处理？' : '重新打开此反馈？', message: '此操作仅更改处理状态，不会发送额外回复。输入中的回复将被保留。', confirmLabel: '确认变更' });
       submitting = false;
@@ -64,7 +67,7 @@ export function renderFeedback(host, ctx) {
       await mutate('status');
     });
     const form = el('form', { class: 'editor-form' }, formError, field('回复内容 *', reply, '1–2000 字。发送后玩家可在消息中心查看；请勿包含内部账号或敏感信息。'), el('div', { class: 'actions' }, send, resolve));
-    form.addEventListener('input', () => ctx.setDirty(!!reply.value));
+    form.addEventListener('input', () => { revision++; if (current()) ctx.setDirty(!!reply.value); });
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!reply.value.trim()) { showError(formError, new Error('请输入回复内容。')); reply.focus(); return; }
@@ -78,8 +81,9 @@ export function renderFeedback(host, ctx) {
         record.replies.length ? el('ol', { class: 'reply-list' }, record.replies.map((item) => el('li', {}, el('p', { class: 'hint' }, formatTime(item.createdAt)), el('p', { class: 'plain-content' }, item.content)))) : el('p', { class: 'hint' }, '尚未回复。')), form);
     detail.querySelector('h2').focus();
     async function mutate(kind) {
-      if (submitting) return;
+      if (submitting || !current()) return;
       submitting = true;
+      revision++;
       clearError(formError);
       const draft = reply.value;
       const path = `/feedback/${encodeURIComponent(record.id)}`;
@@ -91,23 +95,34 @@ export function renderFeedback(host, ctx) {
             body: kind === 'reply' ? { version: record.version, content: draft.trim() } : { version: record.version, status: record.status === 'open' ? 'resolved' : 'open' },
           });
           if (!ctx.isCurrent()) return;
+          if (!current()) { ctx.announce('先前的反馈已更新。'); await load(); return; }
           edit(data.feedback);
           if (kind === 'status') { detail.querySelector('textarea').value = draft; ctx.setDirty(!!draft); }
           ctx.announce(kind === 'reply' ? '回复已发送。' : '反馈处理状态已更新。');
           await load();
         });
       } catch (failure) {
+        if (!current()) return;
         showError(formError, failure);
         if (failure.status === 409) formError.append(button('载入最新版本并保留回复草稿', async () => {
+          const version = ++revision;
+          const valid = () => current() && version === revision;
           const currentDraft = reply.value;
           try {
             for (let next = 1; ; next += 1) {
               const data = await ctx.api.request(`/feedback?page=${next}&pageSize=50`);
+              if (!valid()) return;
               const latest = data.items.find((item) => item.id === record.id);
-              if (latest) { if (ctx.isCurrent()) { edit(latest); detail.querySelector('textarea').value = currentDraft; ctx.setDirty(!!currentDraft); await load(); } break; }
+              if (latest) {
+                edit(latest);
+                detail.querySelector('textarea').value = currentDraft;
+                ctx.setDirty(!!currentDraft);
+                await load();
+                break;
+              }
               if (next * data.pageSize >= data.total) throw new Error('反馈记录已不存在。');
             }
-          } catch (reloadError) { showError(formError, reloadError); }
+          } catch (reloadError) { if (valid()) showError(formError, reloadError); }
         }));
       } finally { send.textContent = '发送回复'; submitting = false; }
     }

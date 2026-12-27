@@ -43,6 +43,9 @@ export function renderAnnouncements(host, ctx) {
 
   function edit(record) {
     let submitting = false;
+    let revision = 0;
+    // A fresh form is a new session even for the same id or another blank draft.
+    const current = () => ctx.isCurrent() && editor.contains(form);
     selectedId = record?.id || null;
     ctx.setDirty(false);
     list.querySelectorAll('[data-id]').forEach((node) => node.setAttribute('aria-pressed', String(node.dataset.id === selectedId)));
@@ -68,7 +71,7 @@ export function renderAnnouncements(host, ctx) {
       field('公告标题 *', title, '1–80 字。'), field('公告正文 *', content, '1–4000 字，按纯文本展示。'),
       el('div', { class: 'form-grid' }, field('开始时间', startsAt), field('结束时间', endsAt)),
       el('p', { class: 'hint' }, `按浏览器本地时区（${Intl.DateTimeFormat().resolvedOptions().timeZone}）录入。留空表示不限制。`), actions);
-    form.addEventListener('input', () => ctx.setDirty(true));
+    form.addEventListener('input', () => { revision++; if (current()) ctx.setDirty(true); });
     form.addEventListener('submit', (event) => { event.preventDefault(); submit(record?.status || 'draft'); });
     if (record) {
       if (record.status !== 'published') actions.append(button('发布公告', () => submit('published'), 'secondary'));
@@ -81,8 +84,9 @@ export function renderAnnouncements(host, ctx) {
     title.focus();
 
     async function submit(status) {
-      if (submitting) return;
+      if (submitting || !current()) return;
       if (!form.reportValidity()) return;
+      revision++;
       clearError(error);
       let body;
       try { body = announcementBody(values(), status, record?.version); }
@@ -94,23 +98,29 @@ export function renderAnnouncements(host, ctx) {
         message: status === 'published' ? `“${body.title}”保存后，在有效期内对玩家可见。请确认内容和时间。` : '保存后此公告将不再对玩家展示。所有变更会保留审计记录。',
         confirmLabel: status === 'published' ? '确认发布' : status === 'archived' ? '确认归档' : '确认下线', danger: status !== 'published',
       })) { submitting = false; return; }
+      if (!current()) return;
       const label = save.textContent;
       save.textContent = '正在保存…';
       try {
         await busy(form, async () => {
           const data = await ctx.api.request(record ? `/announcements/${encodeURIComponent(record.id)}` : '/announcements', { method: record ? 'PATCH' : 'POST', body });
           if (!ctx.isCurrent()) return;
-          ctx.setDirty(false);
+          if (!current()) { ctx.announce('先前的公告已保存。'); await load(); return; }
           ctx.announce(status === 'published' ? '公告已发布。' : status === 'archived' ? '公告已归档。' : '公告已保存。');
           edit(data.announcement);
           await load();
         });
       } catch (failure) {
+        if (!current()) return;
         showError(error, failure);
         if (failure.status === 409) error.append(button('载入最新版本', async () => {
-          if (!await ctx.canLeave()) return;
-          try { const latest = await findAnnouncement(ctx.api, record.id); if (ctx.isCurrent()) { edit(latest); await load(); } }
-          catch (reloadError) { showError(error, reloadError); }
+          const version = ++revision;
+          const valid = () => current() && version === revision;
+          if (!await ctx.canLeave() || !valid()) return;
+          try {
+            const latest = await findAnnouncement(ctx.api, record.id, valid);
+            if (valid()) { edit(latest); await load(); }
+          } catch (reloadError) { if (valid()) showError(error, reloadError); }
         }));
       } finally { save.textContent = label; submitting = false; }
     }

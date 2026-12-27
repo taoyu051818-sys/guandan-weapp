@@ -43,9 +43,10 @@ export function pageSummary(data) {
   const pages = Math.max(1, Math.ceil(data.total / data.pageSize));
   return `共 ${data.total} 条 · 第 ${data.page} / ${pages} 页`;
 }
-export async function findAnnouncement(api, id) {
+export async function findAnnouncement(api, id, current = () => true) {
   for (let page = 1; ; page += 1) {
     const data = await api.request(`/announcements?page=${page}&pageSize=50`);
+    if (!current()) return null;
     const found = data.items.find((item) => item.id === id);
     if (found) return found;
     if (page * data.pageSize >= data.total) throw new Error('该公告已不存在，请刷新列表。');

@@ -13,7 +13,7 @@ cd work/guandan-admin
 npm run verify
 ```
 
-无需 `npm install` 或编译。`verify` 检查所有运行时模块语法和 import、纯文本 DOM 渲染、无本地凭据持久化、CSP 兼容 HTML，并运行 Node 内置测试。静态生产入口仅 `index.html`、`styles.css`、`src/*.js`；测试、脚本与此 README 不应公开。
+上述基础检查无需安装依赖或编译。CI 另执行 `npm ci --ignore-scripts` 和 `npm run test:dom`，用仅供测试的 jsdom 验证异步响应与编辑草稿的交互。`verify` 检查所有运行时模块语法和 import、纯文本 DOM 渲染、无本地凭据持久化、CSP 兼容 HTML，并运行 Node 内置测试。静态生产入口仅 `index.html`、`styles.css`、`src/*.js`；测试、脚本与此 README 不应公开。
 
 ## 工作流
 
