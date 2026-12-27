@@ -4,7 +4,7 @@ import { faceKey } from './belief';
 import type { RouteEstimate } from './types';
 
 type Group = { shift: number; mask: number; count: number };
-type Move = { needs: Array<{ group: Group; count: number }>; size: number; type: PlayType; value: number };
+type Move = { required: number; needs: Array<{ group: Group; count: number }>; size: number; type: PlayType; value: number };
 const bitCount = (input: number): number => {
   let value = input;
   let count = 0;
@@ -48,11 +48,14 @@ export const createHandRoutePlanner = (
     if (seen.has(key)) continue;
     seen.add(key);
     const info = resolve(cards);
-    if (info) moves.push({ needs, size: cards.length, type: info.type, value: info.maxValue });
+    if (!info) continue;
+    // Each group stores its remaining copies as contiguous low bits. A subset
+    // check suffices for availability. Only subtract the moves actually taken.
+    const required = needs.reduce((mask, { group, count }) => mask | (((1 << count) - 1) << group.shift), 0);
+    moves.push({ required, needs, size: cards.length, type: info.type, value: info.maxValue });
   }
   moves.sort((a, b) => b.size - a.size || a.value - b.value);
-  const byGroup = new Map(Array.from(groups.values(), group => [group, moves.filter(move =>
-    move.needs.some(need => need.group === group))]));
+  const byGroup = new Map(orderedGroups.map(group => [group, moves.filter(move => move.required & (1 << group.shift))]));
   const subtract = (state: number, needs: Move['needs']): number => {
     let result = state;
     for (const { group, count } of needs) {
@@ -80,7 +83,7 @@ export const createHandRoutePlanner = (
     const cached = greedyCache.get(state);
     if (cached) return cached;
     const pivot = orderedGroups.find(group => (state >>> group.shift) & group.mask)!;
-    const move = byGroup.get(pivot)!.find(candidate => subtract(state, candidate.needs) >= 0)!;
+    const move = byGroup.get(pivot)!.find(candidate => (state & candidate.required) === candidate.required)!;
     const result = extend(move, greedy(subtract(state, move.needs)), false);
     greedyCache.set(state, result);
     return result;
@@ -95,15 +98,20 @@ export const createHandRoutePlanner = (
     }
     nodes++;
     const pivot = orderedGroups.find(group => (state >>> group.shift) & group.mask)!;
-    const options = byGroup.get(pivot)!.filter(move => subtract(state, move.needs) >= 0);
-    const complete = options.find(move => move.size === bitCount(state));
+    const branchLimit = hand.length <= 10 ? 32 : 12;
+    const options: Move[] = [];
+    for (const move of byGroup.get(pivot)!) {
+      if ((state & move.required) === move.required) options.push(move);
+      if (options.length > branchLimit) break;
+    }
+    // Descending size puts a whole-hand finish first, even with a branch cap.
+    const complete = options[0].size === bitCount(state) ? options[0] : null;
     if (complete) {
       const result = extend(complete, empty, true);
       memo.set(state, result);
       return result;
     }
     let best = greedy(state);
-    const branchLimit = hand.length <= 10 ? 32 : 12;
     let exact = options.length <= branchLimit;
     for (const move of options.slice(0, branchLimit)) {
       const tail = solve(subtract(state, move.needs));

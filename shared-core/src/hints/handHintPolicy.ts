@@ -3,7 +3,7 @@ import { createSeededRandom } from '../ai/random'
 import type { TeamObservation } from '../ai/team/types'
 import { legalMoves, structuralLegalMoves } from '../lib/legalMoves'
 import { getPlayInfo, resolvePlayForContext } from '../lib/rules'
-import { PlayType, type Card } from '../types/game'
+import { PlayType, type Card, type PlayAction, type PlayResolution } from '../types/game'
 import type { HintDamage, HintProtectedGroup, HintRequest, RankedHintMove } from './model'
 
 const partiallyUses = (moveIds: ReadonlySet<string>, group: HintProtectedGroup): boolean => {
@@ -23,11 +23,10 @@ const countPartialGroups = (
 const calculateDamage = (
   cards: readonly Card[],
   request: HintRequest,
+  info: PlayResolution | null,
+  lastInfo: PlayResolution | null,
 ): HintDamage => {
   const moveIds = new Set(cards.map(card => card.id))
-  const info = resolvePlayForContext([...cards], request.lastPlay, request.ruleProfile)
-  const lastInfo = request.lastPlay?.resolution ??
-    (request.lastPlay ? getPlayInfo(request.lastPlay.cards, request.ruleProfile) : null)
   const splitsLockedGroup = request.protectedGroups.some(
     group => group.kind === 'locked' && partiallyUses(moveIds, group),
   )
@@ -67,11 +66,24 @@ const calculateDamage = (
  * constraints, not a weaker difficulty or a second strategic ranking.
  */
 export const rankHintMoves = (request: HintRequest): readonly RankedHintMove[] => {
-  const hasLocks = request.protectedGroups.some(group => group.kind === 'locked')
-  const moves = hasLocks ? legalMoves(request.hand, request.lastPlay, request.ruleProfile)
-    : structuralLegalMoves([...request.hand], request.ruleProfile)
-      .filter(cards => resolvePlayForContext(cards, request.lastPlay, request.ruleProfile))
-  const candidates = moves.filter(cards => !calculateDamage(cards, request).splitsLockedGroup)
+  // Scope both caches to this hand. A follow can resolve the same physical
+  // cards differently from a lead, including their wildcard assignments.
+  const leading = new Map<Card[], PlayResolution | null>()
+  const following = new Map<Card[], PlayResolution | null>()
+  const resolve = (cards: Card[], target: PlayAction | null) => {
+    const cache = target && target.type !== PlayType.Pass ? following : leading
+    if (!cache.has(cards)) cache.set(cards, resolvePlayForContext(cards, target, request.ruleProfile))
+    return cache.get(cards)!
+  }
+  let leads: Card[][] | undefined
+  const generateLeads = () => leads ??= structuralLegalMoves(request.hand, request.ruleProfile, cards => resolve(cards, null))
+  const locks = request.protectedGroups.filter(group => group.kind === 'locked')
+  const candidates = locks.length
+    ? legalMoves(request.hand, request.lastPlay, request.ruleProfile).filter(cards => {
+      const ids = new Set(cards.map(card => card.id))
+      return !locks.some(group => partiallyUses(ids, group))
+    })
+    : generateLeads().filter(cards => resolve(cards, request.lastPlay))
   if (!candidates.length) return []
   const self = request.observation?.self ?? 'p1'
   const team = request.observation?.team ?? 'teamA'
@@ -90,9 +102,10 @@ export const rankHintMoves = (request: HintRequest): readonly RankedHintMove[] =
   }
   const seed = request.seed ?? Array.from(request.hand.map(card => card.id).sort().join(','))
     .reduce((hash, char) => Math.imul(hash ^ char.charCodeAt(0), 16777619), 2166136261)
-  const decision = chooseTeamPlay(observation, candidates,
-    () => structuralLegalMoves([...request.hand], request.ruleProfile), createSeededRandom(seed))
+  const decision = chooseTeamPlay(observation, candidates, generateLeads, createSeededRandom(seed), resolve)
+  const lastInfo = request.lastPlay?.resolution ??
+    (request.lastPlay ? getPlayInfo(request.lastPlay.cards, request.ruleProfile) : null)
   return decision.ranked.map((cards, index) => ({
-    cards, damage: { ...calculateDamage(cards, request), score: index }, warning: null,
+    cards, damage: { ...calculateDamage(cards, request, resolve(cards, request.lastPlay), lastInfo), score: index }, warning: null,
   }))
 }

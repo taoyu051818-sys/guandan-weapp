@@ -197,6 +197,60 @@ const getBasePlayInfo = (cards: Card[], profile: RuleProfile): PlayResolution | 
 /** Heart-level wildcards represent ordinary ranks/level only, never either joker. */
 export const WILDCARD_VALUES: readonly number[] = Object.freeze(Array.from({ length: 14 }, (_, index) => index + 2));
 
+// Values in each run are sorted, including the ace-low window. Missing values
+// therefore have the same first physical assignment as ascending enumeration.
+const runs = (length: number, copies: number) => Array.from({ length: 14 - length },
+  (_, i) => Array.from({ length: length * copies }, (_, j) => 2 + i + Math.floor(j / copies)));
+const straights = runs(5, 1);
+const lowAceStraights = [...straights, [2, 3, 4, 5, 14]];
+const consecutiveGroups = [...runs(3, 2), ...runs(2, 3)];
+
+const wildcardCompletions = (normal: Card[], count: number, profile: RuleProfile): number[][] => {
+  if (count > 2) return [];
+  const length = normal.length + count;
+  const result: number[][] = [];
+  const value = normal[0].value;
+  const same = normal.every(card => card.value === value);
+  if (same && WILDCARD_VALUES.includes(value)) result.push(Array(count).fill(value));
+  if (length !== 5 && length !== 6) return result;
+
+  if (length === 5 && profile.enableTripleWithPair) {
+    // Three natural cards of one rank can borrow the entire pair. Jokers
+    // can be natural cards but can never be supplied by a wildcard.
+    if (same && count === 2) {
+      for (const other of WILDCARD_VALUES) if (other !== value) result.push([other, other]);
+    } else if (!same) {
+      const ranks = getRankCounts(normal);
+      if (ranks.length === 2) {
+        for (const [triple, pair] of [ranks, [ranks[1], ranks[0]]]) {
+          if (triple.count > 3 || pair.count > 2) continue;
+          const missing = [...Array(3 - triple.count).fill(triple.value), ...Array(2 - pair.count).fill(pair.value)];
+          if (missing.every(v => WILDCARD_VALUES.includes(v))) result.push(missing.sort((a, b) => a - b));
+        }
+      }
+    }
+  }
+
+  if (!hasPlainLevelCard(normal)) {
+    const faces = normal.map(card => getFaceValue(card)).sort((a, b) => a - b);
+    const windows = length === 6 ? consecutiveGroups : profile.allowA2345Straight ? lowAceStraights : straights;
+    for (const window of windows) {
+      let index = 0;
+      const missing: number[] = [];
+      for (const face of window) {
+        if (faces[index] === face) index++;
+        else if (missing.length === count) break;
+        else missing.push(face);
+      }
+      if (index === faces.length && missing.length === count) result.push(missing);
+    }
+  }
+
+  // Both wildcards always receive the same suit. Reversing a pair of values
+  // cannot add a resolution. Keep the first assignment and original tie order.
+  return result.sort((a, b) => a[0] - b[0] || (a[1] ?? 0) - (b[1] ?? 0));
+};
+
 export const getPlayInfos = (cards: Card[], profile: RuleProfile): PlayResolution[] => {
   if (cards.length === 0) return [];
 
@@ -252,13 +306,7 @@ export const getPlayInfos = (cards: Card[], profile: RuleProfile): PlayResolutio
     }
   };
 
-  if (wildcards.length === 1) {
-    for (const value of WILDCARD_VALUES) tryValues([value]);
-  } else if (wildcards.length === 2) {
-    for (const first of WILDCARD_VALUES) {
-      for (const second of WILDCARD_VALUES) tryValues([first, second]);
-    }
-  }
+  for (const values of wildcardCompletions(normalCards, wildcards.length, profile)) tryValues(values);
 
   return Array.from(validInfos.values());
 };
@@ -339,9 +387,9 @@ export const resolvePlayForContext = (
   lastPlay: PlayAction | null,
   profile: RuleProfile,
 ): PlayResolution | null => {
+  if (!lastPlay || lastPlay.type === PlayType.Pass) return getPlayInfo(cards, profile);
   const infos = getPlayInfos(cards, profile);
   if (!infos.length) return null;
-  if (!lastPlay || lastPlay.type === PlayType.Pass) return getPlayInfo(cards, profile);
   const target = resolveAction(lastPlay, profile);
   if (!target) return null;
   const legal = infos.filter(info => beatsResolution(info, cards.length, target, lastPlay.cards.length));

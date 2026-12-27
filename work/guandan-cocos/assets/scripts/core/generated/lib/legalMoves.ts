@@ -141,8 +141,15 @@ export const enumerateCandidateMoves = (hand: readonly Card[]): Card[][] => {
   }
 
   moves.push(...combinations(sorted.filter(card => card.suit === 'joker'), 4))
-  const uniqueMoves = new Map<string, Card[]>()
-  moves.forEach(move => uniqueMoves.set(cardsKey(move), move))
+  // A hand has at most 27 distinct physical cards. A mask preserves Map
+  // insertion order and the last representative, just like the sorted id key.
+  const bits = new Map(sorted.map((card, i) => [card.id, 1 << i]))
+  const useMask = sorted.length <= 30 && bits.size === sorted.length
+  const uniqueMoves = new Map<string | number, Card[]>()
+  for (const move of moves) {
+    const key = useMask ? move.reduce((mask, card) => mask | bits.get(card.id)!, 0) : cardsKey(move)
+    uniqueMoves.set(key, move)
+  }
   return Array.from(uniqueMoves.values())
 }
 
