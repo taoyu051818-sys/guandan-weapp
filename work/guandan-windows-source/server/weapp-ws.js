@@ -1,4 +1,5 @@
 /** Cocos 客户端的权威 WebSocket 组合根；客户端只提交动作意图。 */
+import { persistenceFiles } from './persistence-files.js'
 import { createServer } from 'node:http'
 import { createHash, randomBytes, randomInt, timingSafeEqual } from 'node:crypto'
 import { createRequire } from 'node:module'
@@ -75,14 +76,15 @@ const COMMAND_RATE_WINDOW_MS = security.commandRateWindowMs
 const COMMAND_RATE_LIMIT = security.commandRateLimit
 const MAX_PENDING_COMMANDS = security.maxPendingCommands
 const PERSIST_DEBOUNCE_MS = security.persistDebounceMs
-const roomStateStore = new JsonRoomStateStore({ filePath: security.roomStateFile })
+const storageFiles = persistenceFiles(security)
+const roomStateStore = new JsonRoomStateStore({ filePath: storageFiles.rooms })
 const gameTicketVerifier = new GameTicketVerifier({ secret: security.gameTicketSecret, required: security.ticketRequired })
-const resultReporter = new GameResultReporter({ endpoint: security.resultEndpoint, secret: security.gameResultSecret, outboxFilePath: security.resultOutboxFile })
+const resultReporter = new GameResultReporter({ endpoint: security.resultEndpoint, secret: security.gameResultSecret, outboxFilePath: storageFiles.results })
 const spectatorEventReporter = new SpectatorEventReporter({
   endpoint: security.spectatorEventEndpoint,
   secret: security.spectatorEventSecret,
   lifecycleSecret: security.gameResultSecret,
-  outboxFilePath: security.spectatorOutboxFile,
+  outboxFilePath: storageFiles.spectators,
 })
 
 const createResumeToken = () => randomBytes(32).toString('hex')
@@ -757,7 +759,7 @@ const restorePersistedRuntime = async () => {
 }
 const port = security.wsPort
 const duplicateRooms = new DuplicateRoomRuntime({ botJobs, connections, send, verifier: gameTicketVerifier, reporter: spectatorEventReporter,
-  filePath: security.roomStateFile ? `${security.roomStateFile}.duplicate` : '', random: shuffleRandom, maxRooms: Math.min(MAX_ROOMS, 64) })
+  filePath: storageFiles.duplicate, random: shuffleRandom, maxRooms: Math.min(MAX_ROOMS, 64) })
 await restorePersistedRuntime()
 server.listen(port, security.host, () => console.log(`Guandan WeApp WebSocket server running at ${security.host}:${port}`))
 

@@ -1,3 +1,4 @@
+import { persistenceFiles } from './persistence-files.js'
 import { createServer } from 'node:http'
 import { fileURLToPath } from 'node:url'
 import { AccessTokenService, GameTicketService } from './platform/crypto.js'
@@ -14,7 +15,7 @@ import { readAdminCredentials } from './platform/admin-credentials.js'
 export const createPlatformRuntime = async ({ env = process.env, store, logger = console, wxCodeVerifier } = {}) => {
   const config = loadPlatformConfig(env)
   const platformStore = store || (config.storeMode === 'json-single-instance'
-    ? await JsonFilePlatformStore.open(config.jsonFile, createSeededPlatformState(), { logger })
+    ? await JsonFilePlatformStore.open(persistenceFiles(config).platform, createSeededPlatformState(), { logger })
     : new MemoryPlatformStore(createSeededPlatformState()))
   const service = new PlatformService({
     store: platformStore,
