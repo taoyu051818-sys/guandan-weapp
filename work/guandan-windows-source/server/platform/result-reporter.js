@@ -1,3 +1,4 @@
+import { DeliveryControl, permanentRejection } from './delivery-control.js'
 import { gameResultSignature } from './crypto.js'
 import { JsonGameResultOutboxStore } from './game-result-outbox-store.js'
 import { snapshotReportEvent, requireResultAcknowledgement } from './report-event-contract.js'
@@ -28,16 +29,14 @@ export class GameResultReporter {
     this.activeControllers = new Set()
     this.waiters = new Set()
     this.stopped = null
+    this.delivery = new DeliveryControl('result', this.outbox, this.now)
     if (this.configured && this.durable) this.restorePending()
   }
 
   get configured () { return Boolean(this.endpoint) }
   get durable () { return Boolean(this.outbox && this.outbox.configured !== false) }
 
-  /**
-   * Persists before starting delivery. The returned promise settles only after
-   * the platform acknowledges the idempotent event, or this reporter is stopped.
-   */
+  // Resolve only on acknowledgement. Stop or quarantine rejects without deletion.
   enqueue (event) {
     try {
       return this.stage(event)
@@ -57,17 +56,23 @@ export class GameResultReporter {
     return this.operations.get(eventId) || this.schedule(event)
   }
 
+  deliveryStatus () { return this.delivery.status() }
+  resume (eventId) {
+    return Promise.all(this.delivery.release(eventId).map(event => this.enqueue(event)))
+  }
+
   restorePending () {
     const pending = this.outbox.pending().sort((left, right) => {
       const timeOrder = (Number(left.finishedAt) || 0) - (Number(right.finishedAt) || 0)
       return timeOrder || String(left.eventId).localeCompare(String(right.eventId))
     })
-    for (const event of pending) this.schedule(event)
+    for (const event of pending) if (!this.delivery.blocked.has(event.eventId)) this.schedule(event)
   }
 
   schedule (event) {
     event = snapshotReportEvent(event)
     const eventId = String(event.eventId)
+    this.delivery.track(event)
     const existing = this.operations.get(eventId)
     if (existing) return existing
     const operation = Promise.resolve().then(() => this.reportUntilAccepted(event))
@@ -97,16 +102,19 @@ export class GameResultReporter {
   }
 
   async reportUntilAccepted (event) {
+    this.delivery.assertOpen(event.eventId)
     let retryRound = 0
     while (true) {
       if (this.stopped) throw this.stopped
       try {
-        const accepted = await this.report(event)
+        const accepted = await this.report(event, true)
         if (this.stopped) throw this.stopped
         this.outbox.remove(event.eventId)
+        this.delivery.waiting.delete(event.eventId)
         return accepted
       } catch (error) {
         if (this.stopped) throw this.stopped
+        this.delivery.assertOpen(event.eventId)
         retryRound += 1
         const delay = Math.min(this.retryMaxMs, this.retryBaseMs * (2 ** Math.min(20, retryRound - 1)))
         await this.wait(delay)
@@ -115,7 +123,7 @@ export class GameResultReporter {
   }
 
   /** Keeps the original bounded, immediate reporting API for callers and tests. */
-  async report (event) {
+  async report (event, queued = false) {
     if (!this.configured) return { skipped: true }
     event = snapshotReportEvent(event)
     const rawBody = JSON.stringify(event)
@@ -126,6 +134,8 @@ export class GameResultReporter {
       try {
         return await this.request(event, rawBody, timestamp)
       } catch (error) {
+        if (queued) this.delivery.failure(event, error)
+        if (permanentRejection(error)) throw error
         lastError = error
         if (this.stopped) throw this.stopped
         if (attempt < this.maxAttempts) {
@@ -158,7 +168,9 @@ export class GameResultReporter {
         signal: controller.signal,
       })
       const payload = await response.json().catch(() => null)
-      if (!response.ok || !payload?.ok) throw new Error(payload?.error?.message || `结算回调失败：HTTP ${response.status}`)
+      if (!response.ok || !payload?.ok) throw Object.assign(
+        new Error(payload?.error?.message || `结算回调失败：HTTP ${response.status}`),
+        { status: response.status, code: payload?.error?.code })
       return requireResultAcknowledgement(payload.data?.result, event)
     })
     try {

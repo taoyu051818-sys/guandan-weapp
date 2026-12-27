@@ -1,3 +1,4 @@
+import { DeliveryControl, permanentRejection } from './delivery-control.js'
 import { gameResultSignature, spectatorEventSignature } from './crypto.js'
 import { JsonSpectatorOutboxStore } from './spectator-outbox-store.js'
 import { snapshotReportEvent, requireSpectatorAcknowledgement } from './report-event-contract.js'
@@ -24,6 +25,7 @@ export class SpectatorEventReporter {
     this.lifetime = new ReportDeliveryLifetime()
     this.operationsByEventId = new Map()
     this.outbox = outbox || (outboxFilePath ? new JsonSpectatorOutboxStore({ filePath: outboxFilePath }) : null)
+    this.delivery = new DeliveryControl('spectator', this.outbox, this.now)
     if (this.configured && this.outbox) this.restorePending()
   }
 
@@ -57,9 +59,15 @@ export class SpectatorEventReporter {
   async claimStart (event) {
     if (event?.type !== 'game-start') throw new TypeError('claimStart 只接受 game-start 事件')
     if (!this.lifecycleSecret) throw new TypeError('claimStart 需要 lifecycleSecret')
-    const accepted = await this.report(event)
+    const accepted = await this.report(event, true)
     if (accepted?.lifecycleClaim?.accepted !== true) throw new Error('平台未确认牌局开始')
     return accepted
+  }
+
+  isQuarantined (event) { return this.delivery.blocked.has(event.matchId) && this.delivery.waiting.has(event.eventId) }
+  deliveryStatus () { return this.delivery.status() }
+  resume (eventId) {
+    return Promise.all(this.delivery.release(eventId).map(event => this.enqueue(event)))
   }
 
   restorePending () {
@@ -67,11 +75,12 @@ export class SpectatorEventReporter {
       const matchOrder = String(left.matchId).localeCompare(String(right.matchId))
       return matchOrder || left.sequence - right.sequence || String(left.eventId).localeCompare(String(right.eventId))
     })
-    for (const event of pending) this.schedule(String(event.matchId), event)
+    for (const event of pending) if (!this.delivery.blocked.has(event.matchId)) this.schedule(String(event.matchId), event)
   }
 
   schedule (key, event) {
     event = snapshotReportEvent(event)
+    this.delivery.track(event)
     const previous = this.queues.get(key) || Promise.resolve()
     // Never catch `previous` here: a stopped head must reject the rest of that
     // match queue, while a transient failure is retained and retried in place.
@@ -96,16 +105,19 @@ export class SpectatorEventReporter {
   }
 
   async reportUntilAccepted (key, event) {
+    this.delivery.assertOpen(key)
     let retryRound = 0
     while (true) {
       this.lifetime.assertActive(key)
       try {
-        const accepted = await this.report(event)
+        const accepted = await this.report(event, true)
         this.lifetime.assertActive(key)
         this.outbox?.remove(event.eventId)
+        this.delivery.waiting.delete(event.eventId)
         return accepted
       } catch (error) {
         this.lifetime.assertActive(key)
+        this.delivery.assertOpen(key)
         retryRound += 1
         const delay = Math.min(this.retryMaxMs, this.retryBaseMs * (2 ** Math.min(20, retryRound - 1)))
         await this.lifetime.wait(key, delay)
@@ -113,7 +125,7 @@ export class SpectatorEventReporter {
     }
   }
 
-  async report (event) {
+  async report (event, queued = false) {
     if (!this.configured) return { skipped: true }
     event = snapshotReportEvent(event)
     const key = String(event.matchId || '')
@@ -153,6 +165,8 @@ export class SpectatorEventReporter {
         })
       } catch (error) {
         this.lifetime.assertActive(key)
+        if (queued) this.delivery.failure(event, error)
+        if (permanentRejection(error)) throw error
         lastError = error
         if (attempt < this.maxAttempts) {
           const delay = Math.min(2000, this.retryBaseMs * (2 ** (attempt - 1)))

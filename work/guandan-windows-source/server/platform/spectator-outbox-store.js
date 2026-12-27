@@ -1,3 +1,4 @@
+import { validateQuarantine } from './delivery-control.js'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
@@ -32,6 +33,7 @@ const validateSnapshot = parsed => {
     if (matchSequences.has(sequenceKey)) throw new Error('观战 outbox 包含重复 match/sequence')
     matchSequences.add(sequenceKey)
   })
+  validateQuarantine('spectator', parsed.quarantine ?? [], parsed.events)
   return parsed
 }
 
@@ -44,7 +46,9 @@ export class JsonSpectatorOutboxStore {
     this.filePath = filePath ? resolve(filePath) : ''
     this.durableFileOperations = durableFileOperations
     if (this.configured) hardenPrivateFileSync(this.filePath, this.durableFileOperations)
-    this.events = this.configured ? this.load().events : []
+    const snapshot = this.load()
+    this.events = snapshot.events
+    this.quarantine = snapshot.quarantine || []
   }
 
   get configured () { return Boolean(this.filePath) }
@@ -95,15 +99,23 @@ export class JsonSpectatorOutboxStore {
     return true
   }
 
-  save (events = this.events) {
+  setQuarantine (entries) {
+    const checked = clone(validateQuarantine('spectator', entries, this.events))
+    this.save(this.events, checked)
+    this.quarantine = checked
+  }
+
+  save (events = this.events, quarantine = this.quarantine) {
     if (!this.configured) return
     this.confirmPending()
-    const snapshot = { schemaVersion, savedAt: Date.now(), events }
+    validateQuarantine('spectator', quarantine, events)
+    const snapshot = { schemaVersion, savedAt: Date.now(), events, quarantine }
     try {
       durableReplaceFileSync(this.filePath, `${JSON.stringify(snapshot)}\n`, this.durableFileOperations)
     } catch (error) {
       if (error instanceof DirectorySyncUnconfirmed) {
         this.events = events
+        this.quarantine = quarantine
         this.pendingSync = error.confirm
       }
       throw error

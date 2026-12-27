@@ -143,7 +143,7 @@ export class DuplicateRoomRuntime {
   }
   flush (room) {
     for (const event of room.events) {
-      if (this.delivering.has(event.eventId)) continue
+      if (this.delivering.has(event.eventId) || this.reporter.isQuarantined?.(event)) continue
       this.delivering.add(event.eventId)
       void this.reporter.enqueue(event).then(accepted => this.serial(async () => {
         const current = structuredClone(this.rooms.get(room.roomId))
