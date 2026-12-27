@@ -10,21 +10,21 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 
 | 范围 | 文件 | 行数 | 运行入口可达 | 待核对 |
 | --- | ---: | ---: | ---: | ---: |
-| client | 267 | 30017 | 259 | 0 |
-| core | 40 | 4243 | 37 | 0 |
-| server | 103 | 12398 | 101 | 0 |
+| client | 267 | 30019 | 259 | 0 |
+| core | 40 | 4245 | 37 | 0 |
+| server | 106 | 12295 | 104 | 0 |
 | admin | 10 | 807 | 10 | 0 |
 
 | 文件 | 行数 | 状态 | 入/出依赖 | 测试提及 | 维护提醒 | 开发建议 |
 | --- | ---: | --- | --- | ---: | --- | --- |
-| shared-core/src/ai/candidates.ts | 91 | runtime | 2/5 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| shared-core/src/ai/candidates.ts | 90 | runtime | 2/6 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/ai/checkpoint.ts | 22 | runtime | 1/4 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/ai/decisionRunner.ts | 59 | runtime | 1/8 | 1 | — | 可按现有职责扩展 |
 | shared-core/src/ai/engine.ts | 69 | runtime | 2/9 | 2 | — | 可按现有职责扩展 |
 | shared-core/src/ai/index.ts | 2 | runtime | 3/2 | 13 | — | 可按现有职责扩展 |
 | shared-core/src/ai/random.ts | 49 | runtime | 7/0 | 9 | — | 可按现有职责扩展 |
 | shared-core/src/ai/resourceProtection.ts | 38 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
-| shared-core/src/ai/ruleMemo.ts | 119 | runtime | 1/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| shared-core/src/ai/ruleMemo.ts | 122 | runtime | 2/3 | 1 | — | 可按现有职责扩展 |
 | shared-core/src/ai/scoring.ts | 4 | runtime | 4/1 | 1 | — | 可按现有职责扩展 |
 | shared-core/src/ai/simulation.ts | 42 | runtime | 1/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/ai/team/belief.ts | 114 | runtime | 2/6 | 1 | — | 可按现有职责扩展 |
@@ -42,21 +42,21 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | shared-core/src/hints/handHintPolicy.ts | 111 | runtime | 1/7 | 2 | — | 可按现有职责扩展 |
 | shared-core/src/hints/model.ts | 41 | runtime | 2/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/index.ts | 18 | runtime | 0/18 | 13 | high-fan-out | 限制新增职责，优先拆分 |
-| shared-core/src/lib/ai.ts | 1 | retained-entry | 0/1 | 6 | — | 保留兼容/工具边界 |
+| shared-core/src/lib/ai.ts | 1 | retained-entry | 0/1 | 7 | — | 保留兼容/工具边界 |
 | shared-core/src/lib/classicModes.ts | 31 | runtime | 1/1 | 4 | — | 可按现有职责扩展 |
 | shared-core/src/lib/dealing.ts | 22 | runtime | 2/4 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
-| shared-core/src/lib/deck.ts | 93 | runtime | 5/1 | 2 | — | 可按现有职责扩展 |
+| shared-core/src/lib/deck.ts | 93 | runtime | 5/1 | 3 | — | 可按现有职责扩展 |
 | shared-core/src/lib/engine.ts | 416 | runtime | 7/7 | 2 | — | 可按现有职责扩展 |
 | shared-core/src/lib/legalMoves.ts | 262 | runtime | 3/2 | 3 | — | 可按现有职责扩展 |
 | shared-core/src/lib/matchFormat.ts | 78 | runtime | 7/1 | 3 | — | 可按现有职责扩展 |
 | shared-core/src/lib/noShuffleDeal.ts | 70 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
-| shared-core/src/lib/rules.ts | 483 | runtime | 17/1 | 7 | — | 可按现有职责扩展 |
+| shared-core/src/lib/rules.ts | 483 | runtime | 17/1 | 8 | — | 可按现有职责扩展 |
 | shared-core/src/lib/settlement.ts | 218 | runtime | 3/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/lib/tribute.ts | 403 | runtime | 3/5 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/lib/turn.ts | 152 | runtime | 2/2 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/lib/variantRules.ts | 56 | runtime | 3/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/protocol.ts | 170 | runtime | 2/4 | 6 | — | 可按现有职责扩展 |
-| shared-core/src/types/game.ts | 155 | runtime | 31/0 | 9 | high-fan-in | 公共基础，兼容性优先 |
+| shared-core/src/types/game.ts | 155 | runtime | 31/0 | 10 | high-fan-in | 公共基础，兼容性优先 |
 | work/guandan-admin/src/announcements.js | 129 | runtime | 1/3 | 3 | — | 可按现有职责扩展 |
 | work/guandan-admin/src/api.js | 82 | runtime | 2/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-admin/src/app.js | 133 | runtime | 0/9 | 1 | — | 可按现有职责扩展 |
@@ -73,14 +73,14 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/audio/OptionalAudioAssetCache.ts | 88 | runtime | 1/0 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/audio/PlayVoiceProfiles.ts | 86 | runtime | 1/1 | 3 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/audio/TransientAudioChannels.ts | 39 | runtime | 1/0 | 3 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/core/generated/ai/candidates.ts | 91 | runtime · generated | 2/5 | 0 | no-direct-test-mention | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/ai/candidates.ts | 90 | runtime · generated | 2/6 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/checkpoint.ts | 22 | runtime · generated | 1/4 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/decisionRunner.ts | 59 | runtime · generated | 1/8 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/engine.ts | 69 | runtime · generated | 2/9 | 2 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/index.ts | 2 | runtime · generated | 2/2 | 13 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/random.ts | 49 | runtime · generated | 7/0 | 9 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/resourceProtection.ts | 38 | runtime · generated | 1/1 | 0 | no-direct-test-mention | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/ai/ruleMemo.ts | 119 | runtime · generated | 1/3 | 0 | no-direct-test-mention | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/ai/ruleMemo.ts | 122 | runtime · generated | 2/3 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/scoring.ts | 4 | runtime · generated | 4/1 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/simulation.ts | 42 | runtime · generated | 1/3 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/team/belief.ts | 114 | runtime · generated | 2/6 | 1 | — | 只读，改共享源 |
@@ -100,18 +100,18 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/core/generated/index.ts | 18 | runtime · generated | 64/18 | 13 | high-fan-in, high-fan-out | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/classicModes.ts | 31 | runtime · generated | 5/1 | 4 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/dealing.ts | 22 | runtime · generated | 2/4 | 0 | no-direct-test-mention | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/lib/deck.ts | 93 | runtime · generated | 5/1 | 2 | — | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/lib/deck.ts | 93 | runtime · generated | 5/1 | 3 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/engine.ts | 416 | runtime · generated | 7/7 | 2 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/legalMoves.ts | 262 | runtime · generated | 3/2 | 3 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/matchFormat.ts | 78 | runtime · generated | 10/1 | 3 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/noShuffleDeal.ts | 70 | runtime · generated | 1/2 | 1 | — | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/lib/rules.ts | 483 | runtime · generated | 17/1 | 7 | — | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/lib/rules.ts | 483 | runtime · generated | 17/1 | 8 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/settlement.ts | 218 | runtime · generated | 3/3 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/tribute.ts | 403 | runtime · generated | 3/5 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/turn.ts | 152 | runtime · generated | 2/2 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/variantRules.ts | 56 | runtime · generated | 4/3 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/protocol.ts | 170 | runtime · generated | 2/4 | 6 | — | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/types/game.ts | 155 | runtime · generated | 31/0 | 9 | high-fan-in | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/types/game.ts | 155 | runtime · generated | 31/0 | 10 | high-fan-in | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/development/FrontPagePreviewData.ts | 9 | runtime | 1/3 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/effects/ArchivedPlayVisuals.ts | 100 | runtime | 2/1 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/effects/BombEffectRenderer.ts | 526 | runtime | 1/6 | 1 | — | 可按现有职责扩展 |
@@ -370,17 +370,17 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-windows-source/server/platform/classic-stakes.js | 44 | runtime | 4/0 | 2 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/commerce-service.js | 124 | runtime | 2/3 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/config.js | 177 | runtime | 3/1 | 5 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/platform/crypto.js | 238 | runtime | 5/2 | 19 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/platform/crypto.js | 238 | runtime | 5/2 | 20 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/delivery-control.js | 88 | runtime | 4/0 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/duplicate-room-roster.js | 24 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
-| work/guandan-windows-source/server/platform/errors.js | 16 | runtime | 26/0 | 2 | high-fan-in | 公共基础，兼容性优先 |
+| work/guandan-windows-source/server/platform/errors.js | 16 | runtime | 28/0 | 3 | high-fan-in | 公共基础，兼容性优先 |
 | work/guandan-windows-source/server/platform/friend-room-number-limiter.js | 20 | runtime | 1/1 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/friend-room-personal-scores.js | 16 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/friend-room-roster.js | 32 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/platform/friend-room-service.js | 455 | runtime | 4/5 | 6 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/platform/friend-room-service.js | 455 | runtime | 5/5 | 6 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/game-result-outbox-store.js | 127 | runtime | 1/3 | 2 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/game-result-service.js | 302 | runtime | 1/11 | 3 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/platform/http.js | 288 | runtime | 1/5 | 1 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/platform/http.js | 128 | runtime | 1/4 | 2 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/match-bot-fill.js | 109 | runtime | 1/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/match-participants.js | 19 | runtime | 2/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/matchmaking-service.js | 349 | runtime | 1/8 | 3 | — | 可按现有职责扩展 |
@@ -390,6 +390,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-windows-source/server/platform/operations-message-projection.js | 17 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/operations-policy.js | 74 | runtime | 3/1 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/operations-service.js | 91 | runtime | 2/4 | 1 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/platform/player-routes.js | 115 | runtime | 1/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/profile-avatar.js | 59 | runtime | 1/3 | 3 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/profile-upload.js | 37 | runtime | 3/1 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/rating-matchmaking.js | 38 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
@@ -398,15 +399,16 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-windows-source/server/platform/report-event-contract.js | 17 | runtime | 2/0 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/result-reporter.js | 197 | runtime | 1/4 | 5 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/seeds.js | 43 | runtime | 1/1 | 1 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/platform/service.js | 452 | runtime | 1/11 | 17 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/platform/service.js | 452 | runtime | 1/11 | 18 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/spectator-domain.js | 282 | runtime | 3/1 | 3 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/spectator-event-reporter.js | 179 | runtime | 1/5 | 7 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/platform/spectator-event-service.js | 365 | runtime | 1/9 | 3 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/platform/spectator-event-service.js | 175 | runtime | 1/9 | 4 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/platform/spectator-lifecycle.js | 149 | runtime | 1/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/spectator-outbox-store.js | 124 | runtime | 1/3 | 3 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/state-collections.js | 12 | runtime | 2/0 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/state-migrations.js | 257 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/storage-capacity.js | 29 | runtime | 1/0 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
-| work/guandan-windows-source/server/platform/storage.js | 166 | runtime | 3/3 | 18 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/platform/storage.js | 166 | runtime | 3/3 | 19 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/tournament-orchestrator.js | 308 | runtime | 4/1 | 2 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/tournament-pairing.js | 68 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/tournament-service.js | 240 | runtime | 4/5 | 1 | — | 可按现有职责扩展 |
@@ -418,8 +420,9 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-windows-source/server/weapp-command-gateway.js | 124 | runtime | 1/0 | 3 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-command-publication.js | 17 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-command-router.js | 20 | runtime | 1/0 | 3 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/weapp-entry-command-handler.js | 306 | runtime | 1/1 | 3 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/weapp-game-command-handler.js | 159 | runtime | 1/1 | 4 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/weapp-entry-checks.js | 60 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-windows-source/server/weapp-entry-command-handler.js | 251 | runtime | 1/1 | 4 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/weapp-game-command-handler.js | 158 | runtime | 1/1 | 4 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-game-start-coordinator.js | 310 | runtime | 1/0 | 2 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-lobby-command-handler.js | 159 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-match-bot-seats.js | 31 | runtime | 2/0 | 1 | — | 可按现有职责扩展 |
@@ -436,4 +439,4 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-windows-source/server/weapp-runtime-recovery.js | 115 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-turn-clock.js | 65 | runtime | 1/2 | 3 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-websocket-transport.js | 140 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/weapp-ws.js | 803 | runtime | 0/35 | 19 | large-file, high-fan-out | 限制新增职责，优先拆分 |
+| work/guandan-windows-source/server/weapp-ws.js | 782 | runtime | 0/35 | 19 | large-file, high-fan-out | 限制新增职责，优先拆分 |
