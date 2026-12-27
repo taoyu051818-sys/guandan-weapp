@@ -653,7 +653,7 @@ const enqueueCommand = (connection, message) => {
   connection.pendingCommands += 1
   const task = () => {
     if (connection.dropQueuedCommands) return undefined
-    return duplicateRooms.owns(connection, message) ? duplicateRooms.handle(connection, message) : handleCommand(connection, message)
+    return duplicateRooms.owns(connection, message) ? duplicateRooms.dispatch(connection, message) : handleCommand(connection, message)
   }
   const key = operationKeyForCommand({ connection, message, rooms, entryTypes: ENTRY_COMMAND_TYPES })
   const operation = (key !== GLOBAL_OPERATION_KEY

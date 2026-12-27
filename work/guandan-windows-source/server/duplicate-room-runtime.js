@@ -1,3 +1,4 @@
+import { DuplicateStartClaims } from './duplicate-start-claims.js'
 import { prepareDuplicateAutomaticPlay } from './duplicate-auto-policy.js'
 import { JsonRoomStateStore } from './room-state-store.js'
 import { duplicateEntry } from './duplicate-room-admission.js'
@@ -13,7 +14,13 @@ export class DuplicateRoomRuntime {
     this.store = new JsonRoomStateStore({ filePath }); this.rooms = new Map(this.store.load().rooms.map(r => [r.roomId, r]))
     this.queue = Promise.resolve(); this.delivering = new Set(); this.disposed = false
     for (const r of this.rooms.values()) r.members.forEach(m => { m.connectionId = null })
-    this.timer = setInterval(() => { void this.serial(() => this.tick()).catch(e => console.warn('Duplicate tick:', e.message)) }, 100)
+    this.starts = new DuplicateStartClaims(this)
+    this.timer = setInterval(() => {
+      if (this.tickPending || this.disposed) return
+      this.tickPending = true
+      void this.serial(() => this.tick()).catch(e => console.warn('Duplicate tick:', e.message))
+        .finally(() => { this.tickPending = false })
+    }, 100)
     this.timer.unref?.()
   }
   serial (fn) { const task = this.queue.then(fn); this.queue = task.catch(() => {}); return task }
@@ -30,6 +37,10 @@ export class DuplicateRoomRuntime {
     this.rooms.set(draft.roomId, structuredClone(draft))
   }
   async handle (connection, message) {
+    const pending = await this.dispatch(connection, message)
+    await pending?.completion
+  }
+  dispatch (connection, message) {
     return this.serial(async () => {
       const { type, requestId } = message
       const p = message.payload || {}
@@ -62,17 +73,19 @@ export class DuplicateRoomRuntime {
         let responseType = 'actionAccepted'
         if (type === 'startGame') {
           if (room.phase !== 'lobby' || member.userId !== room.hostUserId || !canStartDuplicate(room)) throw new Error('需八席到齐并全部准备，由房主开始')
-          room.pendingStart ||= duplicateEvent(room, { type: 'game-start', roundSequence: 1,
+          if (room.pendingStart) throw new Error('平台确认开局中，请稍后重试')
+          room.pendingStartRequest = { requestId, fingerprint }
+          room.pendingStart = duplicateEvent(room, { type: 'game-start', roundSequence: 1,
             friendRoster: Object.fromEntries(DUPLICATE_SEATS.map(s => [s, occupant(room, s).userId])) }, this.now())
           await this.commit(room)
           this.publish(room)
-          await this.finishStart(room)
+          return { completion: this.starts.schedule(room, (t, payload) => {
+            if (connection.duplicateRoomId === roomId && this.connections.get(connection.id) === connection) reply(t, payload)
+          }) }
         } else responseType = duplicateAction(room, member, type, p, { now: this.now(), random: this.random }) || responseType
         if (room.phase === 'playing' && room.roundTallied && canStartDuplicate(room)) dealDuplicateRound(room, this.random, this.now())
         room.version++; duplicateEndEvent(room, this.now()); captureDuplicateObservers(room, this.now())
-        const body = { roomId, version: room.version, gameVersion: duplicateSnapshot(room, member, this.now()).gameVersion, requestType: type }
-        member.receipts ||= {}; member.receipts[requestId] = { fingerprint, type: responseType, body }
-        const keys = Object.keys(member.receipts); if (keys.length > 256) delete member.receipts[keys[0]]
+        const body = this.recordReceipt(room, member, { requestId, fingerprint }, type, responseType)
         await this.commit(room)
         reply(responseType, body)
         if (responseType === 'roomLeft') { connection.roomId = null; connection.duplicateRoomId = null }
@@ -80,12 +93,36 @@ export class DuplicateRoomRuntime {
       } catch (error) { reply('error', { message: error.message || '复式操作失败' }) }
     })
   }
-  async finishStart (room) {
-    if (this.reporter.configured) await this.reporter.claimStart(room.pendingStart)
-    else if (process.env.NODE_ENV !== 'test') throw new Error('复式开局平台回调未配置')
-    room.startedAt = room.pendingStart.at; room.pendingStart = null
-    room.totalDeadlineAt = room.settings.totalTimeMinutes ? room.startedAt + room.settings.totalTimeMinutes * 60000 : null
-    dealDuplicateRound(room, this.random, this.now())
+  recordReceipt (room, member, { requestId, fingerprint }, requestType, type) {
+    const body = { roomId: room.roomId, version: room.version, gameVersion: duplicateSnapshot(room, member, this.now()).gameVersion, requestType }
+    member.receipts ||= {}; member.receipts[requestId] = { fingerprint, type, body }
+    const keys = Object.keys(member.receipts); if (keys.length > 256) delete member.receipts[keys[0]]
+    return body
+  }
+  async finishStart (room, rejection, reply) {
+    const now = this.now()
+    const { pendingStart: event, pendingStartRequest: request } = room
+    room.pendingStart = null
+    delete room.pendingStartRequest
+    if (rejection) {
+      // A rejected start consumed no platform sequence. Close at exactly
+      // that position so delivery cannot leave a permanent sequence gap.
+      room.phase = 'closed'; room.closeReason = 'start-rejected'; room.endedAt = now
+      room.sequence = event.sequence - 1
+      room.events.push(duplicateEvent(room, { type: 'room-closed', reason: room.closeReason }, now))
+    } else {
+      room.startedAt = event.at
+      room.totalDeadlineAt = room.settings.totalTimeMinutes ? room.startedAt + room.settings.totalTimeMinutes * 60000 : null
+      dealDuplicateRound(room, this.random, now)
+    }
+    room.version++
+    captureDuplicateObservers(room, now)
+    const host = room.members.find(m => m.userId === room.hostUserId)
+    const body = !rejection && request && this.recordReceipt(room, host, request, 'startGame', 'actionAccepted')
+    await this.commit(room)
+    if (rejection) reply?.('error', { message: rejection.message || '平台拒绝开局' })
+    else if (body) reply?.('actionAccepted', body)
+    this.publish(room); this.flush(room)
   }
   publish (room) {
     for (const m of room.members) {
@@ -94,7 +131,7 @@ export class DuplicateRoomRuntime {
       if (room.phase === 'closed') {
         if (connection.roomId !== room.roomId || connection.duplicateRoomId !== room.roomId) continue
         connection.roomId = null; connection.duplicateRoomId = null; connection.duplicateViewKey = null
-        this.send(connection, 'roomDissolved', { roomId: room.roomId, reason: 'host-left' })
+        this.send(connection, 'roomDissolved', { roomId: room.roomId, reason: room.closeReason || 'host-left' })
       }
       else {
         const snapshot = duplicateSnapshot(room, m, this.now())
@@ -141,10 +178,11 @@ export class DuplicateRoomRuntime {
       if (room.tables && room.settings.spectator !== 'live' && room.members.some(m => !m.seat && m.connectionId && !m.left)
         && now - (room.observerPublishedAt || 0) >= 1000) { room.observerPublishedAt = now; changed = true }
       if (room.pendingStart) {
-        try { await this.finishStart(room); changed = true } catch { continue }
+        this.starts.schedule(room)
+        continue
       }
       if (room.phase === 'lobby' && room.expiresAt <= now) {
-        room.phase = 'closed'; room.endedAt = now; changed = true
+        room.phase = 'closed'; room.closeReason = 'entry-timeout'; room.endedAt = now; changed = true
         room.events.push(duplicateEvent(room, { type: 'room-closed', reason: 'entry-timeout' }, now))
       }
       if (room.phase === 'playing' && room.totalDeadlineAt && now >= room.totalDeadlineAt) {
