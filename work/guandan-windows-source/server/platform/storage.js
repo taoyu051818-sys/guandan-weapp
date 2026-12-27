@@ -13,45 +13,28 @@ const clone = (value) => value === undefined ? undefined : structuredClone(value
 
 export const createEmptyPlatformState = () => ({
   schemaVersion: 9,
-  users: {},
-  userByExternalId: {},
-  userByAccountId: {},
-  userStats: {},
-  playerRatings: {},
-  matchHistoryByUser: {},
-  wallets: {},
-  ledgerEntries: [],
-  products: {},
-  orders: {},
-  orderIdempotency: {},
-  tournaments: {},
-  enrollments: {},
-  enrollmentIdempotency: {},
-  tournamentStandings: {},
-  tournamentRoundResults: {},
-  tournamentRuns: {},
-  tournamentPlayerRoundResults: {},
-  matches: {},
-  activeMatchByUser: {},
-  matchQueues: {},
-  gameResults: {},
-  gameResultByMatch: {},
+  users: {}, userByExternalId: {}, userByAccountId: {},
+  userStats: {}, playerRatings: {}, matchHistoryByUser: {},
+  wallets: {}, ledgerEntries: [],
+  products: {}, orders: {}, orderIdempotency: {},
+  tournaments: {}, enrollments: {}, enrollmentIdempotency: {},
+  tournamentStandings: {}, tournamentRoundResults: {},
+  tournamentRuns: {}, tournamentPlayerRoundResults: {},
+  matches: {}, activeMatchByUser: {}, matchQueues: {},
+  gameResults: {}, gameResultByMatch: {},
   replays: {},
-  spectatorFeeds: {},
-  spectatorEventReceipts: {},
-  seasons: {},
-  seasonProgress: {},
-  taskDefinitions: {},
-  taskProgress: {},
-  taskClaimIdempotency: {},
+  spectatorFeeds: {}, spectatorEventReceipts: {},
+  seasons: {}, seasonProgress: {},
+  taskDefinitions: {}, taskProgress: {}, taskClaimIdempotency: {},
   dailyStats: {},
-  merchants: {},
-  merchantByOwner: {},
-  merchantStores: {},
-  merchantEmployees: {},
-  merchantPointGrants: {},
-  merchantIdempotency: {},
+  merchants: {}, merchantByOwner: {},
+  merchantStores: {}, merchantEmployees: {},
+  merchantPointGrants: {}, merchantIdempotency: {},
 })
+
+// The projection runs inside the same serial operation as the mutation.
+// Returning undefined requests the full write path. Never expose live state.
+const project = (state, options) => options?.readOnly?.(clone(state[options.collection]))
 
 export class PlatformStateStore {
   async read (_reader) { throw new Error('PlatformStateStore.read 尚未实现') }
@@ -74,10 +57,12 @@ export class MemoryPlatformStore extends PlatformStateStore {
     return clone(await reader(clone(this.state)))
   }
 
-  async transaction (mutator) {
+  async transaction (mutator, options) {
     const operation = this.writeQueue.then(async () => {
       // Check inside the queue, including writes submitted before a failed sync.
       if (this.pendingSync) { await this.pendingSync(); this.pendingSync = null }
+      const value = project(this.state, options)
+      if (value !== undefined) return clone(value)
       const draft = clone(this.state)
       const result = await mutator(draft)
       await this.persist(draft)
@@ -166,9 +151,11 @@ export class RedisPlatformStorePrototype extends PlatformStateStore {
     return clone(await reader(await this.load()))
   }
 
-  async transaction (mutator) {
+  async transaction (mutator, options) {
     const operation = this.writeQueue.then(async () => {
       const draft = await this.load()
+      const value = project(draft, options)
+      if (value !== undefined) return clone(value)
       const result = await mutator(draft)
       await this.client.set(this.key, JSON.stringify(draft))
       return clone(result)

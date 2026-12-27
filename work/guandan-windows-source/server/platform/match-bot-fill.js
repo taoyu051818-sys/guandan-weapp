@@ -95,11 +95,15 @@ export class MatchBotFill {
     return true
   }
 
+  isDue (match, now) {
+    if (!this.enabledFor(match) || match.status !== 'matching') return false
+    const deadline = this.deadlineFor(match)
+    return Number.isFinite(deadline) && now >= deadline
+  }
+
   fillExpired (state, now) {
-    Object.values(state.matches).forEach(match => {
-      if (!this.enabledFor(match) || match.status !== 'matching') return
-      const deadline = this.deadlineFor(match)
-      if (Number.isFinite(deadline) && now >= deadline) this.complete(state, match, now, { fillBots: true })
-    })
+    for (const match of Object.values(state.matches)) {
+      if (this.isDue(match, now)) this.complete(state, match, now, { fillBots: true })
+    }
   }
 }

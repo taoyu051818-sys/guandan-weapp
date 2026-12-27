@@ -298,15 +298,23 @@ export class MatchmakingService {
   }
 
   async getStatus (userId, matchId) {
-    const now = this.now()
+    const view = matches => {
+      if (!matches[matchId]) throw notFound('MATCH_NOT_FOUND', '匹配记录不存在')
+      return this.view(matches[matchId], userId)
+    }
+    let now
     return this.store.transaction(state => {
+      now ??= this.now()
       ensureMatchCollections(state)
       this.expireAll(state, now)
       this.botFill.fillExpired(state, now)
-      const match = state.matches[matchId]
-      if (!match) throw notFound('MATCH_NOT_FOUND', '匹配记录不存在')
-      return this.view(match, userId)
-    })
+      return view(state.matches)
+    }, { collection: 'matches', readOnly: matches => {
+      now = this.now()
+      const due = Object.values(matches).some(m => this.friendRooms.hasExpired?.(m, now) ||
+        this.unstartedHasExpired(null, m, now) || this.botFill.isDue(m, now))
+      return due ? undefined : view(matches)
+    } })
   }
 
   async cancel (userId, matchId) {
