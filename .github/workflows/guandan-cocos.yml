@@ -46,5 +46,5 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Install shared core dependencies
         run: pnpm --dir ../../shared-core install --frozen-lockfile
-      - name: Verify architecture, Cocos-independent types, and regressions
+      - name: Verify architecture, full Creator runtime, migration and test contracts, and regressions
         run: pnpm test:ci

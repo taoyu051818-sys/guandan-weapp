@@ -44,6 +44,10 @@ jobs:
       - run: pnpm --dir shared-core install --frozen-lockfile
       - run: pnpm --dir shared-core build
       - run: npm --prefix work/guandan-admin run verify
+      - name: Exercise editor races in an isolated DOM
+        run: |
+          npm --prefix work/guandan-admin ci --ignore-scripts
+          npm --prefix work/guandan-admin run test:dom
       - name: Real HTTP authorization and operations contracts
         run: |
           node work/guandan-windows-source/server/platform/admin-auth.test.mjs
