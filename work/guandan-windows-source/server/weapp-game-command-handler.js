@@ -9,14 +9,13 @@ export const GAME_COMMAND_TYPES = [
 ]
 
 export const createGameCommandHandler = dependencies => async context => {
-  const { type, payload, connection, requestId, cacheKey, reply, rememberActionAcceptance, acceptAction } = context
+  const { type, payload, connection, cacheKey, reply, rememberActionAcceptance, acceptAction } = context
   const {
     ids, rooms, dissolveTimeoutMs,
     playerIn, ensureLiveMetadata, isFriendRoom, applyPlayerAction, commitPlayerAction,
     armTurnDeadline, prepareNextRound,
     publishTribute, publishRoundReady, publishTrustees, publishTurnStatus, scheduleDissolveExpiry,
-    publishDissolveVote, clearDissolveTimer, rememberClosedRoomTombstone, reportSpectatorClosed,
-    commitRuntimeState, stagePendingSideEffects, persistRuntimeState, finalizeRemovedRoom,
+    publishDissolveVote, clearDissolveTimer,
     send, closeRoomWithoutAck,
   } = dependencies
 

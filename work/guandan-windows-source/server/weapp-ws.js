@@ -519,43 +519,22 @@ const consumeCommandBudget = connection => {
   return false
 }
 
-const gameCommandDependencies = {
-  closeRoomWithoutAck,
-  ids, rooms, connections, acceptedActions,
-  dissolveTimeoutMs: DISSOLVE_TIMEOUT_MS,
-  playerIn, ensureLiveMetadata, ensureLobbyMetadata, isFriendRoom,
-  applyPlayerAction,
-  commitPlayerAction,
-  syncRoomFromMatchState,
-  recordRoomAction,
-  reportSpectatorAction,
-  armTurnDeadline,
-  finalizePendingRound,
-  publishState, publishRoundEnded, prepareNextRound, publishTribute,
-  publishRoundReady, publishTrustees, publishTurnStatus,
-  scheduleDissolveExpiry,
-  publishDissolveVote,
-  clearDissolveTimer,
-  rememberClosedRoomTombstone,
-  reportSpectatorClosed,
-  commitRuntimeState,
-  stagePendingSideEffects,
-  persistRuntimeState,
-  finalizeRemovedRoom,
-  reportSpectatorEvent,
-  broadcast,
-  rememberAccepted,
-  syncConnectionRoomId,
-  deleteAcceptedActionIdentity: acceptedActionStore.deleteToken,
-  markOfflineReady,
-  publishRoomMembers,
-  scheduleEmptyRoomExpiry,
-  broadcastRooms,
-  send,
-}
 const publishCurrentRoom = createCommandPublication({ publishRoomMembers, publishLobbyReady, publishState, publishTribute, publishRoundEnded, publishRoundReady, publishTrustees, publishTurnStatus, publishDissolveVote })
-const gameCommandHandler = createGameCommandHandler(gameCommandDependencies)
-const roomExit = createRoomExit({ ...gameCommandDependencies, publishCurrentRoom, enqueueServerOperation })
+const gameCommandHandler = createGameCommandHandler({
+  ids, rooms, dissolveTimeoutMs: DISSOLVE_TIMEOUT_MS,
+  playerIn, ensureLiveMetadata, isFriendRoom, applyPlayerAction, commitPlayerAction,
+  armTurnDeadline, prepareNextRound, publishTribute, publishRoundReady,
+  publishTrustees, publishTurnStatus, scheduleDissolveExpiry, publishDissolveVote,
+  clearDissolveTimer, send, closeRoomWithoutAck,
+})
+const roomExit = createRoomExit({
+  rooms, acceptedActions, playerIn, ensureLiveMetadata, ensureLobbyMetadata,
+  markOfflineReady, armTurnDeadline, deleteAcceptedActionIdentity: acceptedActionStore.deleteToken,
+  rememberClosedRoomTombstone, reportSpectatorClosed, reportSpectatorEvent,
+  rememberAccepted, commitRuntimeState, persistRuntimeState, stagePendingSideEffects,
+  finalizeRemovedRoom, syncConnectionRoomId, send, publishCurrentRoom, broadcastRooms,
+  scheduleEmptyRoomExpiry, enqueueServerOperation,
+})
 const lobbyCommandHandler = createLobbyCommandHandler({
   ids, rooms, connections, playerIn,
   isMatchRoom, isFriendRoom, seatIsOccupied, ensureLobbyMetadata,
