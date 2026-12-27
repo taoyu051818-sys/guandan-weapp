@@ -10,6 +10,7 @@ import { buildGameResultEvent, createGameStatsBySeat, ensureGameStatsBySeat, rec
 import { JsonRoomStateStore, roomForPersistence, roomFromPersistence } from './room-state-store.js'
 import { normalizeFriendRoomSettings } from './friend-room-settings.js'
 import { createRoomOpeningState, isSingleRoundMatch } from './match-format-policy.js'
+import { createBotTurnJobs } from './bot-turn-jobs.js'
 import { createRoomBotPolicy } from './master-bot-policy.js'
 import { migrateLegacyMatchState } from './game-session.js'
 import { isProtocolUpgradeRequest, sendProtocolMessage, upgradeToProtocolConnection } from './weapp-websocket-transport.js'
@@ -418,7 +419,9 @@ const commitRuntimeState = async () => {
   persistRuntimeState()
   await flushRuntimeState({ throwOnError: true })
 }
+const botJobs = createBotTurnJobs({ rooms, botPolicyForRoom, enqueueServerOperation })
 const matchLifecycle = createWeAppMatchLifecycle({
+  deferAutomaticPlay: botJobs.deferAutomaticPlay,
   playerIds: ids, rooms, connections,
   turnTimeoutMs: TURN_TIMEOUT_MS,
   friendSecondMs: FRIEND_SECOND_MS,
@@ -753,7 +756,7 @@ const restorePersistedRuntime = async () => {
   })
 }
 const port = security.wsPort
-const duplicateRooms = new DuplicateRoomRuntime({ connections, send, verifier: gameTicketVerifier, reporter: spectatorEventReporter,
+const duplicateRooms = new DuplicateRoomRuntime({ botJobs, connections, send, verifier: gameTicketVerifier, reporter: spectatorEventReporter,
   filePath: security.roomStateFile ? `${security.roomStateFile}.duplicate` : '', random: shuffleRandom, maxRooms: Math.min(MAX_ROOMS, 64) })
 await restorePersistedRuntime()
 server.listen(port, security.host, () => console.log(`Guandan WeApp WebSocket server running at ${security.host}:${port}`))
@@ -780,6 +783,7 @@ const shutdown = async signal => {
       if (room.matchId) spectatorEventReporter.stop(room.matchId, new Error(`server shutdown: ${signal}`))
     }
     await Promise.allSettled([...sideEffectCompletionHandlers.values()])
+    await botJobs.dispose()
     await operationScheduler.drain()
     await duplicateRooms.dispose()
     await commitRuntimeState()

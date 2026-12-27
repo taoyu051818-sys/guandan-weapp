@@ -32,7 +32,7 @@ export const createWeAppMatchLifecycle = ({
   isFriendRoom,
   isMatchRoom,
   isBotPlayer,
-  botPolicyForRoom,
+  botPolicyForRoom, deferAutomaticPlay,
   existingBotPolicyForRoom,
   dispatchMatchIntentImpl = dispatchMatchIntent,
   shuffleRandom,
@@ -306,13 +306,9 @@ export const createWeAppMatchLifecycle = ({
     commitRuntimeState, stagePendingSideEffects, finalizePendingRound,
     publishState, publishTribute, broadcast,
   })
-  const automatedDeadline = async (room, expectedPlayerId, expectedAction, expectedDeadline, attempt = 1) => {
-    if (!rooms.has(room.roomId) || room.turnDeadlineAt !== expectedDeadline || room.deadlinePlayerId !== expectedPlayerId || room.deadlineAction !== expectedAction) return
-    let snapshot
-    let outcome
-    let isBot
-    let wasTrustee
-    let actionBroadcast
+  const automatedDeadline = async (room, expectedPlayerId, expectedAction, expectedDeadline, attempt = 1, planned = false) => {
+    if (rooms.get(room.roomId) !== room || room.turnDeadlineAt !== expectedDeadline || room.deadlinePlayerId !== expectedPlayerId || room.deadlineAction !== expectedAction) return
+    let snapshot, outcome, isBot, wasTrustee, actionBroadcast
     try {
       snapshot = structuredClone(room)
       ensureLiveMetadata(room)
@@ -320,6 +316,9 @@ export const createWeAppMatchLifecycle = ({
       const roomSettings = normalizeFriendRoomSettings(room.roomSettings)
       const autoTrusteeEnabled = isMatchRoom(room) || roomSettings.trusteeSeconds > 0
       wasTrustee = Boolean(room.trustees[expectedPlayerId])
+      const automatic = isBot || wasTrustee || (autoTrusteeEnabled && room.consecutiveTimeouts[expectedPlayerId] + 1 >= timeoutsBeforeTrustee)
+      if (!planned && automatic && expectedAction === 'play' && deferAutomaticPlay?.(room, expectedPlayerId,
+        ready => automatedDeadline(room, expectedPlayerId, expectedAction, expectedDeadline, attempt, ready))) return
       if (!isBot && !wasTrustee) {
         room.consecutiveTimeouts[expectedPlayerId] += 1
         if (autoTrusteeEnabled && room.consecutiveTimeouts[expectedPlayerId] >= timeoutsBeforeTrustee) room.trustees[expectedPlayerId] = { reason: 'timeout', since: now() }

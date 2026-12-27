@@ -9,8 +9,8 @@ const ENTRY = new Set(['createRoom', 'joinRoom', 'rejoinRoom'])
 
 /** Single owner for eight-seat admission and two independent tables, isolated from normal rooms. */
 export class DuplicateRoomRuntime {
-  constructor ({ connections, send, verifier, reporter, filePath, random, maxRooms = 64, now = Date.now }) {
-    Object.assign(this, { connections, send, verifier, reporter, random, now, maxRooms })
+  constructor ({ botJobs, connections, send, verifier, reporter, filePath, random, maxRooms = 64, now = Date.now }) {
+    Object.assign(this, { botJobs, connections, send, verifier, reporter, random, now, maxRooms })
     this.store = new JsonRoomStateStore({ filePath }); this.rooms = new Map(this.store.load().rooms.map(r => [r.roomId, r]))
     this.queue = Promise.resolve(); this.delivering = new Set(); this.disposed = false
     for (const r of this.rooms.values()) r.members.forEach(m => { m.connectionId = null })
@@ -194,7 +194,9 @@ export class DuplicateRoomRuntime {
         const m = occupant(room, globalSeat(name, table.state.currentTurn))
         if (!(m.bot || m.trustee || !m.connectionId || now >= table.deadlineAt)) continue
         const previousPlan = table.pendingBotPlay
-        const plan = prepareDuplicateAutomaticPlay(table, Number(room.roomId) + (name === 'A' ? 1 : 2), this.now)
+        const seed = Number(room.roomId) + (name === 'A' ? 1 : 2)
+        if (this.botJobs?.deferDuplicate(this, room, name, seed)) continue
+        const plan = prepareDuplicateAutomaticPlay(table, seed, this.now)
         if (previousPlan !== table.pendingBotPlay) changed = true
         if (plan.waitMs > 0) continue
         const move = plan.cards

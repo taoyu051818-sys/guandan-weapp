@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
-const { createAIEngine, getRuleProfile, ruleProfileKey } = require('../../../shared-core/dist')
+const { createAIEngine, createAIWorkerRequest, getRuleProfile, ruleProfileKey } = require('../../../shared-core/dist')
 
 export const MASTER_BOT_DIFFICULTY = 'master'
 
@@ -38,7 +38,7 @@ export const createRoomBotPolicy = ({
   const engine = createAIEngine({ ruleProfile, seed })
   if (checkpoint) engine.restore(checkpoint)
 
-  const chooseCards = ({ state, teamLevels, playerId }) => {
+  const decisionInput = ({ state, teamLevels, playerId }) => {
     if (!state?.ruleProfile || ruleProfileKey(state.ruleProfile) !== ruleProfileKey(engine.ruleProfile)) {
       throw new Error('机器人规则配置与牌局不一致')
     }
@@ -49,14 +49,10 @@ export const createRoomBotPolicy = ({
       id: seat, name: '', isAI: state.players[seat].isAI, team: state.players[seat].team,
       hand: seat === playerId ? player.hand : new Array(state.players[seat].hand.length),
     }]))
-    return engine.makeDecision(
-      player.hand,
-      state.lastValidPlay,
-      MASTER_BOT_DIFFICULTY,
-      expectedTeam,
-      publicPlayers,
-      playerId,
-      {
+    return {
+      hand: player.hand, lastPlay: state.lastValidPlay, difficulty: MASTER_BOT_DIFFICULTY,
+      myTeam: expectedTeam, players: publicPlayers, myPlayerId: playerId,
+      aiContext: {
         currentLevel,
         teamLevels: teamLevels || state.teamLevels || { teamA: currentLevel, teamB: currentLevel },
         roundMeta: roundMetaForAI(state.roundMeta),
@@ -67,12 +63,17 @@ export const createRoomBotPolicy = ({
         revision: state.revision,
         ruleProfile: engine.ruleProfile,
       },
-    )
+    }
+  }
+  const chooseCards = input => {
+    const { hand, lastPlay, difficulty, myTeam, players, myPlayerId, aiContext } = decisionInput(input)
+    return engine.makeDecision(hand, lastPlay, difficulty, myTeam, players, myPlayerId, aiContext)
   }
 
   return Object.freeze({
     ruleProfile: engine.ruleProfile,
     chooseCards,
+    workerRequest: (id, input) => createAIWorkerRequest(id, decisionInput(input), { seed }, engine.checkpoint()),
     checkpoint: () => engine.checkpoint(),
     restore: value => engine.restore(value),
     reset: () => engine.reset(),
