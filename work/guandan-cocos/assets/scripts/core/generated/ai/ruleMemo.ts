@@ -14,8 +14,11 @@ type RuleMemoOptions = Readonly<{
   getRuleProfile: () => RuleProfile;
 }>;
 
-const cardsKey = (cards: Card[]): string =>
-  cards.map(card => card.id).sort().join(',');
+// Physical IDs survive a redeal. Both the hand and the previous play must
+// reflect the current level and wildcard, even across calls without reset().
+export const cardsKey = (cards: Card[]): string => cards.map(card =>
+  `${card.id.length}:${card.id}:${card.suit}:${card.rank}:${card.value}:${+card.isLevelCard}:${card.isRedJoker ? 1 : 0}`,
+).sort().join(',');
 
 const playKey = (play: PlayAction | null): string => {
   if (!play) return 'none';

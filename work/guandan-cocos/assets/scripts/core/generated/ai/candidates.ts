@@ -2,9 +2,8 @@ import { structuralLegalMoves } from '../lib/legalMoves';
 import { getPlayInfo as resolveLead, ruleProfileKey, type RuleProfile } from '../lib/rules';
 import { PlayType, type Card, type PlayAction } from '../types/game';
 import type { AIDecisionMetrics, Difficulty } from './types';
+import { cardsKey } from './ruleMemo';
 import type { CachedPlayInfo } from './scoring';
-
-const cardsKey = (cards: Card[]): string => cards.map((card) => card.id).sort().join(',');
 
 const lruGet = <T>(cache: Map<string, T>, key: string): T | undefined => {
   if (!cache.has(key)) return undefined;
