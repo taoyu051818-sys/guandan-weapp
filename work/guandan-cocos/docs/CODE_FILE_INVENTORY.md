@@ -10,8 +10,8 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 
 | 范围 | 文件 | 行数 | 运行入口可达 | 待核对 |
 | --- | ---: | ---: | ---: | ---: |
-| client | 310 | 34460 | 299 | 0 |
-| core | 40 | 4244 | 37 | 0 |
+| client | 311 | 34649 | 300 | 0 |
+| core | 41 | 4433 | 38 | 0 |
 | server | 107 | 12337 | 105 | 0 |
 | admin | 10 | 807 | 10 | 0 |
 
@@ -22,20 +22,21 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | shared-core/src/ai/decisionRunner.ts | 59 | runtime | 1/8 | 1 | — | 可按现有职责扩展 |
 | shared-core/src/ai/engine.ts | 69 | runtime | 2/9 | 2 | — | 可按现有职责扩展 |
 | shared-core/src/ai/index.ts | 2 | runtime | 3/2 | 14 | — | 可按现有职责扩展 |
-| shared-core/src/ai/random.ts | 49 | runtime | 7/0 | 9 | — | 可按现有职责扩展 |
+| shared-core/src/ai/random.ts | 49 | runtime | 7/0 | 10 | — | 可按现有职责扩展 |
 | shared-core/src/ai/resourceProtection.ts | 38 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/ai/ruleMemo.ts | 122 | runtime | 2/3 | 1 | — | 可按现有职责扩展 |
 | shared-core/src/ai/scoring.ts | 4 | runtime | 4/1 | 1 | — | 可按现有职责扩展 |
 | shared-core/src/ai/simulation.ts | 42 | runtime | 1/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
-| shared-core/src/ai/team/belief.ts | 114 | runtime | 2/6 | 1 | — | 可按现有职责扩展 |
-| shared-core/src/ai/team/handRoute.ts | 131 | runtime | 1/4 | 2 | — | 可按现有职责扩展 |
-| shared-core/src/ai/team/handStrength.ts | 48 | runtime | 2/2 | 1 | — | 可按现有职责扩展 |
+| shared-core/src/ai/team/belief.ts | 114 | runtime | 3/6 | 1 | — | 可按现有职责扩展 |
+| shared-core/src/ai/team/endgame.ts | 125 | runtime | 1/6 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| shared-core/src/ai/team/handRoute.ts | 135 | runtime | 1/4 | 2 | — | 可按现有职责扩展 |
+| shared-core/src/ai/team/handStrength.ts | 62 | runtime | 2/2 | 1 | — | 可按现有职责扩展 |
 | shared-core/src/ai/team/holdingShapes.ts | 100 | runtime | 1/4 | 1 | — | 可按现有职责扩展 |
 | shared-core/src/ai/team/journal.ts | 61 | runtime | 2/2 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/ai/team/parameters.ts | 23 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
-| shared-core/src/ai/team/policy.ts | 158 | runtime | 2/11 | 1 | — | 可按现有职责扩展 |
-| shared-core/src/ai/team/tableOutlook.ts | 33 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
-| shared-core/src/ai/team/types.ts | 58 | type-only | 10/3 | 1 | — | 稳定契约，检查调用方 |
+| shared-core/src/ai/team/policy.ts | 199 | runtime | 2/12 | 1 | — | 可按现有职责扩展 |
+| shared-core/src/ai/team/tableOutlook.ts | 38 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
+| shared-core/src/ai/team/types.ts | 58 | type-only | 11/3 | 1 | — | 稳定契约，检查调用方 |
 | shared-core/src/ai/types.ts | 92 | type-only | 7/4 | 1 | — | 稳定契约，检查调用方 |
 | shared-core/src/ai/workerProtocol.ts | 87 | runtime | 2/3 | 2 | — | 可按现有职责扩展 |
 | shared-core/src/ai/workerRuntime.ts | 62 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
@@ -45,9 +46,9 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | shared-core/src/lib/ai.ts | 1 | retained-entry | 0/1 | 7 | — | 保留兼容/工具边界 |
 | shared-core/src/lib/classicModes.ts | 31 | runtime | 1/1 | 4 | — | 可按现有职责扩展 |
 | shared-core/src/lib/dealing.ts | 22 | runtime | 2/4 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
-| shared-core/src/lib/deck.ts | 93 | runtime | 5/1 | 3 | — | 可按现有职责扩展 |
-| shared-core/src/lib/engine.ts | 416 | runtime | 7/7 | 2 | — | 可按现有职责扩展 |
-| shared-core/src/lib/legalMoves.ts | 262 | runtime | 3/2 | 3 | — | 可按现有职责扩展 |
+| shared-core/src/lib/deck.ts | 93 | runtime | 6/1 | 3 | — | 可按现有职责扩展 |
+| shared-core/src/lib/engine.ts | 416 | runtime | 8/7 | 2 | — | 可按现有职责扩展 |
+| shared-core/src/lib/legalMoves.ts | 262 | runtime | 4/2 | 3 | — | 可按现有职责扩展 |
 | shared-core/src/lib/matchFormat.ts | 78 | runtime | 7/1 | 3 | — | 可按现有职责扩展 |
 | shared-core/src/lib/noShuffleDeal.ts | 70 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
 | shared-core/src/lib/rules.ts | 483 | runtime | 17/1 | 8 | — | 可按现有职责扩展 |
@@ -56,7 +57,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | shared-core/src/lib/turn.ts | 152 | runtime | 2/2 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/lib/variantRules.ts | 56 | runtime | 3/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/protocol.ts | 170 | runtime | 2/4 | 6 | — | 可按现有职责扩展 |
-| shared-core/src/types/game.ts | 155 | runtime | 31/0 | 10 | high-fan-in | 公共基础，兼容性优先 |
+| shared-core/src/types/game.ts | 155 | runtime | 32/0 | 10 | high-fan-in | 公共基础，兼容性优先 |
 | work/guandan-admin/src/announcements.js | 129 | runtime | 1/3 | 3 | — | 可按现有职责扩展 |
 | work/guandan-admin/src/api.js | 82 | runtime | 2/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-admin/src/app.js | 133 | runtime | 0/9 | 1 | — | 可按现有职责扩展 |
@@ -78,20 +79,21 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/core/generated/ai/decisionRunner.ts | 59 | runtime · generated | 1/8 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/engine.ts | 69 | runtime · generated | 2/9 | 2 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/index.ts | 2 | runtime · generated | 2/2 | 14 | — | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/ai/random.ts | 49 | runtime · generated | 7/0 | 9 | — | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/ai/random.ts | 49 | runtime · generated | 7/0 | 10 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/resourceProtection.ts | 38 | runtime · generated | 1/1 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/ruleMemo.ts | 122 | runtime · generated | 2/3 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/scoring.ts | 4 | runtime · generated | 4/1 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/simulation.ts | 42 | runtime · generated | 1/3 | 0 | no-direct-test-mention | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/ai/team/belief.ts | 114 | runtime · generated | 2/6 | 1 | — | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/ai/team/handRoute.ts | 131 | runtime · generated | 1/4 | 2 | — | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/ai/team/handStrength.ts | 48 | runtime · generated | 2/2 | 1 | — | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/ai/team/belief.ts | 114 | runtime · generated | 3/6 | 1 | — | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/ai/team/endgame.ts | 125 | runtime · generated | 1/6 | 0 | no-direct-test-mention | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/ai/team/handRoute.ts | 135 | runtime · generated | 1/4 | 2 | — | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/ai/team/handStrength.ts | 62 | runtime · generated | 2/2 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/team/holdingShapes.ts | 100 | runtime · generated | 1/4 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/team/journal.ts | 61 | runtime · generated | 2/2 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/team/parameters.ts | 23 | runtime · generated | 1/0 | 1 | — | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/ai/team/policy.ts | 158 | runtime · generated | 2/11 | 1 | — | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/ai/team/tableOutlook.ts | 33 | runtime · generated | 1/2 | 1 | — | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/ai/team/types.ts | 58 | type-only · generated | 10/3 | 1 | — | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/ai/team/policy.ts | 199 | runtime · generated | 2/12 | 1 | — | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/ai/team/tableOutlook.ts | 38 | runtime · generated | 1/2 | 1 | — | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/ai/team/types.ts | 58 | type-only · generated | 11/3 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/types.ts | 92 | type-only · generated | 7/4 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/workerProtocol.ts | 87 | runtime · generated | 2/3 | 2 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/workerRuntime.ts | 62 | runtime · generated | 1/2 | 1 | — | 只读，改共享源 |
@@ -100,9 +102,9 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/core/generated/index.ts | 18 | runtime · generated | 73/18 | 14 | high-fan-in, high-fan-out | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/classicModes.ts | 31 | runtime · generated | 5/1 | 4 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/dealing.ts | 22 | runtime · generated | 2/4 | 0 | no-direct-test-mention | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/lib/deck.ts | 93 | runtime · generated | 5/1 | 3 | — | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/lib/engine.ts | 416 | runtime · generated | 7/7 | 2 | — | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/lib/legalMoves.ts | 262 | runtime · generated | 3/2 | 3 | — | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/lib/deck.ts | 93 | runtime · generated | 6/1 | 3 | — | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/lib/engine.ts | 416 | runtime · generated | 8/7 | 2 | — | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/lib/legalMoves.ts | 262 | runtime · generated | 4/2 | 3 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/matchFormat.ts | 78 | runtime · generated | 10/1 | 3 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/noShuffleDeal.ts | 70 | runtime · generated | 1/2 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/rules.ts | 483 | runtime · generated | 17/1 | 8 | — | 只读，改共享源 |
@@ -111,7 +113,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/core/generated/lib/turn.ts | 152 | runtime · generated | 2/2 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/variantRules.ts | 56 | runtime · generated | 4/3 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/protocol.ts | 170 | runtime · generated | 2/4 | 6 | — | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/types/game.ts | 155 | runtime · generated | 31/0 | 10 | high-fan-in | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/types/game.ts | 155 | runtime · generated | 32/0 | 10 | high-fan-in | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/development/FrontPagePreviewData.ts | 9 | runtime | 1/3 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/development/ProgramEffectsPreview.ts | 116 | runtime | 0/5 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/effects/ArchivedPlayVisuals.ts | 100 | runtime | 2/1 | 12 | — | 可按现有职责扩展 |

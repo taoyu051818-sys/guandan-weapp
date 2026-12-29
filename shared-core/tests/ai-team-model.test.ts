@@ -129,6 +129,16 @@ describe('whole-hand route planning', () => {
 });
 
 describe('seat-order first-place race', () => {
+  it('only considers seats before the holder on a pass, including contact after the holder exits', () => {
+    const initial = view(take(6));
+    const info = getPlayInfo(take(3), profile)!;
+    const chance = (id: string) => Number(id === 'p3');
+    expect(estimateTableOutlook(initial, info, 1, chance).allyFinish).toBe(1);
+    expect(estimateTableOutlook(initial, info, 1, chance, 'p2').allyFinish).toBe(0);
+    const seats = initial.seats.map(s => s.id === 'p2' ? { ...s, count: 0 } : s);
+    expect(estimateTableOutlook({ ...initial, seats }, info, 1, chance, 'p2').allyFinish).toBe(0);
+    expect(estimateTableOutlook(initial, info, 1, chance, 'p4').allyFinish).toBe(1);
+  });
   it('ends the race at a finishing ally rather than penalizing a later enemy', () => {
     const initial = view(take(6, 2));
     const info = { type: PlayType.Single, maxValue: 5 };

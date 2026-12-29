@@ -21,7 +21,11 @@ export const createHandRoutePlanner = (
   resolve: (cards: Card[]) => ReturnType<typeof getPlayInfo> = cards => getPlayInfo(cards, profile),
 ) => {
   const groups = new Map<string, Group>();
-  for (const card of hand) {
+  // Pivot order affects which states consume the shared search budget.
+  // Use the same order for equivalent hands, including user-arranged hints.
+  const canonical = hand.slice().sort((a, b) =>
+    b.value - a.value || (a.suit < b.suit ? -1 : a.suit > b.suit ? 1 : 0));
+  for (const card of canonical) {
     const id = faceKey(card);
     const group = groups.get(id) ?? { shift: 0, mask: 0, count: 0 };
     group.count++;
@@ -54,7 +58,7 @@ export const createHandRoutePlanner = (
     const required = needs.reduce((mask, { group, count }) => mask | (((1 << count) - 1) << group.shift), 0);
     moves.push({ required, needs, size: cards.length, type: info.type, value: info.maxValue });
   }
-  moves.sort((a, b) => b.size - a.size || a.value - b.value);
+  moves.sort((a, b) => b.size - a.size || a.value - b.value || a.required - b.required);
   const byGroup = new Map(orderedGroups.map(group => [group, moves.filter(move => move.required & (1 << group.shift))]));
   const subtract = (state: number, needs: Move['needs']): number => {
     let result = state;

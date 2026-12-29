@@ -4,15 +4,17 @@ import type { RandomSource } from '../random';
 import { getPlayResourceDamage } from '../resourceProtection';
 import { isBombType } from '../scoring';
 import { createPublicBelief } from './belief';
+import { solvePublicDuel } from './endgame';
 import { createHandRoutePlanner } from './handRoute';
 import { estimateTableOutlook } from './tableOutlook';
-import { assessHandStrength, strengthWeights } from './handStrength';
+import { assessHandStrength, considerVoluntaryPass, strengthWeights } from './handStrength';
 import { TEAM_POLICY_PARAMETERS as parameters } from './parameters';
 import type { TeamDecisionRecord, TeamObservation } from './types';
 
 type Choice = {
   cards: Card[];
   info: PlayResolution;
+  splitsBomb: boolean;
   priority: number;
   score: number;
   turns: number;
@@ -62,6 +64,14 @@ export const chooseTeamPlay = (
   const allyControls = target && view.seats.find(seat => seat.id === target.playerId)?.team === view.team;
   const enemies = view.seats.filter(seat => seat.team !== view.team && seat.count > 0);
   const minEnemy = Math.min(...enemies.map(seat => seat.count));
+  // A finished teammate may still own the trick. Resolve contact and passing
+  // before applying the default teammate-yield rule.
+  const duel = possiblePlays.length && solvePublicDuel(view, possiblePlays);
+  if (duel) {
+    record.historyCoverage = 1;
+    ranked = duel.plays;
+    return done(ranked[0] ?? null, ranked.length ? 'endgame_forced_win' : 'endgame_forced_pass', 95, duel.nodes);
+  }
   if (allyControls && minEnemy > 1) return done(null, 'teammate_yield', 90);
   if (!possiblePlays.length) return done(null, allyControls ? 'teammate_yield' : 'no_playable', 0);
   const urgent = minEnemy <= 2;
@@ -83,8 +93,15 @@ export const chooseTeamPlay = (
     if (!available.length) return done(null, 'teammate_yield', 90);
   }
   const planner = createHandRoutePlanner(view.hand, generateLeads(), view.profile, cards => resolve(cards, null));
-  record.strength = assessHandStrength(view.hand, planner.whole(), ally.count);
+  const whole = planner.whole();
+  record.strength = assessHandStrength(view.hand, whole, ally.count);
   const weightsByStrength = strengthWeights(record.strength);
+  const routeScore = (route: typeof whole) =>
+    -route.turns * weightsByStrength.route * parameters.route - route.singles * 9 * parameters.singles;
+  const allySoon = ally.count > 0 && ally.count <= 10;
+  const finishScore = (enemy: number, teammate: number) =>
+    teammate * (allySoon ? weightsByStrength.allyFinish : 250) * parameters.allyFinish
+    - enemy * (urgent ? 1000 : 650) * parameters.enemyFinish;
   const intactOrdinaryLead = !target && available.some(cards =>
     !isBombType(resolve(cards, null)!.type) && getPlayResourceDamage(view.hand, cards).bombSplits === 0);
   let reservedLeadBomb = false;
@@ -108,22 +125,24 @@ export const chooseTeamPlay = (
     // allowed for an emergency, not forced merely because someone has 5 cards.
     if (damage.bombSplits > 0) priority -= 5;
     const { enemyFinish, allyFinish, control } = estimateTableOutlook(view, info, cards.length, belief.probability);
-    const allySoon = ally.count > 0 && ally.count <= 10;
     const pip = bomb ? (info.type === PlayType.Rocket ? 22 : info.maxValue / 1000) : info.maxValue;
-    let score = -route.turns * weightsByStrength.route * parameters.route - route.singles * 9 * parameters.singles;
+    let score = routeScore(route) + finishScore(enemyFinish, allyFinish);
     score -= (damage.bombSplits * 140 + damage.groupSplits * 8 + damage.wildcardCount * 24)
       * weightsByStrength.resource * parameters.resource;
     score -= bomb ? (firstLead ? 200 : 75) : pip * (target ? 1.3 : 2) * parameters.rankConservation;
+    // Opening with a lone joker spends a future entry. An approximate route
+    // saving just one turn is weak evidence for doing so.
+    if (firstLead && cards.length === 1 && cards[0].suit === 'joker' && route.turns > 1) {
+      score -= weightsByStrength.route * parameters.route;
+    }
     score += cards.length * 1.5;
     score += control * (urgent ? 115 : route.turns <= 2 ? 100 : weightsByStrength.control) * parameters.control;
-    score -= enemyFinish * (urgent ? 1000 : 650) * parameters.enemyFinish;
-    score += allyFinish * (allySoon ? weightsByStrength.allyFinish : 250) * parameters.allyFinish;
     if (!target && allySoon && !bomb) {
       score += belief.probability(ally.id, info, cards.length) * weightsByStrength.allyFeed * parameters.allyFeed;
       if (ally.count === 1 && info.type === PlayType.Single) score += (140 - pip * 3) * parameters.allyFeed;
     }
     if (urgent && target && !bomb) score += pip * 4;
-    return { cards, info, priority, score, turns: route.turns, allyFinish,
+    return { cards, info, priority, score, turns: route.turns, splitsBomb: damage.bombSplits > 0, allyFinish,
       enemyFinish, control, probability: 0 };
   });
   const ordinary = choices.filter(choice => !isBombType(choice.info.type));
@@ -133,9 +152,31 @@ export const chooseTeamPlay = (
     const worthwhile = choices.some(choice => choice.turns <= 2 || minEnemy <= 10);
     if (!worthwhile) return done(null, 'preserve_bomb_control', 60, planner.nodes());
   }
+  const mustSplit = ordinary.length > 0 && ordinary.every(choice => choice.splitsBomb);
+  if (target && !urgent && mustSplit) {
+    // If following normally breaks a bomb, also consider using it whole
+    // to secure a one-play exit. Do not displace an intact ordinary reply.
+    for (const choice of choices) {
+      if (isBombType(choice.info.type) && !choice.splitsBomb && choice.turns === 1) choice.priority = 50;
+    }
+  }
   const priority = Math.max(...choices.map(choice => choice.priority));
   const eligible = choices.filter(choice => choice.priority === priority).sort((a, b) =>
     b.score - a.score || a.cards.map(card => card.id).join(',').localeCompare(b.cards.map(card => card.id).join(',')));
+  if (target && !urgent && !allyControls && ordinary.length && eligible[0].turns > 1
+    && considerVoluntaryPass(view.hand, eligible[0].cards)) {
+    const info = target.resolution ?? resolve(target.cards, null)!;
+    const pass = estimateTableOutlook(view, info, target.cards.length, belief.probability, target.playerId);
+    // Passing keeps our route but gives up tempo. A rough partition alone
+    // should not prevent shedding a loose card, especially near an enemy exit.
+    const tempo = weightsByStrength.route * parameters.route * (mustSplit ? 0.25 : 1);
+    const extraTurns = whole.exact ? 0 : Math.max(0, eligible[0].turns - whole.turns);
+    const passScore = routeScore(whole) + finishScore(pass.enemyFinish, pass.allyFinish)
+      - tempo - extraTurns * weightsByStrength.route * parameters.route;
+    if (passScore > eligible[0].score) {
+      return done(null, mustSplit ? 'preserve_bomb_follow' : 'strategic_pass', 60, planner.nodes());
+    }
+  }
   // Probability changes only near-equal candidates. A bad line does not get
   // picked through global jitter, and emergencies are effectively deterministic.
   const contenders = eligible.filter(choice => choice.score >= eligible[0].score - (urgent ? 3 : 12));
