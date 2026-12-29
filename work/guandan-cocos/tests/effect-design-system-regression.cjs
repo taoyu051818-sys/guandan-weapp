@@ -114,7 +114,7 @@ assert.equal(design.EFFECT_EASING.hero, 'backOut')
 assert.equal(design.resolveEffectIntent('flow-match-success'), 'system')
 assert.equal(design.resolveEffectIntent('straight-flush'), 'skill')
 assert.equal(design.resolveEffectIntent('flow-victory'), 'honor')
-assert.equal(design.resolveEffectIntent('six-bomb'), 'power')
+assert.equal(design.resolveEffectIntent('six-bomb-fireball-v1'), 'power')
 assert.equal(design.resolveEffectIntent('king-bomb'), 'royal')
 assert.equal(design.resolveEffectIntent('flow-defeat'), 'neutral')
 

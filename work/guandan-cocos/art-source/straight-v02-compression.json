@@ -1,0 +1,182 @@
+{
+  "compression": "lossless RGBA crop + duplicate reuse + PNG optimization; original timing/canvas retained",
+  "groups": [
+    {
+      "group": "straight",
+      "frames": 30,
+      "uniqueVisibleFrames": 27,
+      "originalPngBytes": 364021,
+      "atlasPngBytes": 312608,
+      "runtimeBytes": 314728,
+      "savedPercent": 13.54,
+      "originalDecodedRgbaBytes": 15728640,
+      "atlasDecodedRgbaBytes": 1572864,
+      "pages": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "verification": "all timeline frames: exact alpha and visible RGBA pixels",
+      "sources": [
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0000.png",
+          "sha256": "0e5720f772d7ecb78104836206ad43f6be6a1a1e39bcac57dda14448abbdc310",
+          "bytes": 657
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0001.png",
+          "sha256": "0e5720f772d7ecb78104836206ad43f6be6a1a1e39bcac57dda14448abbdc310",
+          "bytes": 657
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0002.png",
+          "sha256": "c0dffbe402134c54a78ea868dd854a4dae3a3a239b7d3dd2d5ccfc95b9561e78",
+          "bytes": 10853
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0003.png",
+          "sha256": "6f710c1b99d0aa47c37d426b381c44b090019ea2fd79c2006541cab583aa8fb0",
+          "bytes": 12056
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0004.png",
+          "sha256": "6d348cd1d11748ded06b23a28216c26563f509eede48f99b96ec2dd0ab373c6f",
+          "bytes": 12618
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0005.png",
+          "sha256": "9ad7683bdd994c13376d80994236df0f9e870d2791fdc91806a4ec700ba4406f",
+          "bytes": 13130
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0006.png",
+          "sha256": "7c1fb9038312e20c34bc11d17862962c20055b127d7a36bf460ed6ce11614e9c",
+          "bytes": 14419
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0007.png",
+          "sha256": "04f57027bd915d3e31a4d26e7291e9e1d60439601b81bc6510ae296cc84e833e",
+          "bytes": 14053
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0008.png",
+          "sha256": "f221261c8decd8b22384fadeaa3ce1c38cd3a3caefce956c0c12eb627309f11e",
+          "bytes": 14418
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0009.png",
+          "sha256": "70c216374c0775bc519fb07b0690b56545846410bcb980bf6784eb458f0201ad",
+          "bytes": 14507
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0010.png",
+          "sha256": "b36beae706a31be3fc7fdef66370563a01be76df59d8ce0a730d4d03e433f925",
+          "bytes": 14591
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0011.png",
+          "sha256": "8534fd1724405b2655421742ec7a3ca3ceedbf6f6d2854cd97c275c712acccdd",
+          "bytes": 14895
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0012.png",
+          "sha256": "ba5474ec3de79cc3bbb2a6d3f6ffb6794635446bbd1797b6ab3ac4de49505e45",
+          "bytes": 15038
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0013.png",
+          "sha256": "287be2cb9f8d905de8535a544871e6dc61dbfbd6abddb4361d59ff7c1f8fb6f0",
+          "bytes": 15177
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0014.png",
+          "sha256": "827eb328d4419a38ad66655abd8ee4e9e5feb36acf540acd0513aad4cddf4df5",
+          "bytes": 14851
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0015.png",
+          "sha256": "2e43a0de061f5e6b1e67789d922f522cb6f17fa83153399fabef9adba67d8cac",
+          "bytes": 14016
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0016.png",
+          "sha256": "ee597e33a77a6776a9146434bf4d613eaa80686aeb5b56edd82b856584ca7927",
+          "bytes": 13590
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0017.png",
+          "sha256": "0bd41ad3d6b5d8fd5b15999be80e335908484527fe272afa0a37f7b893cad88a",
+          "bytes": 13321
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0018.png",
+          "sha256": "359eb3a473f56d74dbc3c1d992a96dd9616d849489fb58b043b3342ec0c3c1ca",
+          "bytes": 13075
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0019.png",
+          "sha256": "bcbdcbf334c9441f3194ff4283e828f3817b701b8f1584bd34207b99e06f8433",
+          "bytes": 12999
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0020.png",
+          "sha256": "cc41bb728370be20c291eaadc31ba5c7ca990dd34e227112c2dfef4b878523c2",
+          "bytes": 13031
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0021.png",
+          "sha256": "a555fd72bb1b1289da990fdb0b070228aebe75360063598a98274c40584a21db",
+          "bytes": 13048
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0022.png",
+          "sha256": "5caebd17b0f2497b016cda40bd1fcb3db46391b11cff56f2e115ca8cd573492f",
+          "bytes": 13002
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0023.png",
+          "sha256": "f90e8855945b3d5e8be950bf9e68433247043cedd4385c8522b6a5386b40e0a6",
+          "bytes": 13114
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0024.png",
+          "sha256": "9407d757600eb37a94c520c97ec43e10fbbc8e39bcc7cd85351f7380ca22afd8",
+          "bytes": 13240
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0025.png",
+          "sha256": "d2d5cd3cfacb24287a836108188af1f73603d8bdefeb2015ffb277ed3221e26c",
+          "bytes": 13289
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0026.png",
+          "sha256": "607dc18ec2c11ad00f76f4727cedef7822a92c1f77a9e744b8318d20029b9fbd",
+          "bytes": 13119
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0027.png",
+          "sha256": "1d91a8f159dfed5a06cdc3b275ea85f329c34dd5ed683d3482142b78f6e24c93",
+          "bytes": 12016
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0028.png",
+          "sha256": "f59a930a447960048e1dd4c9418ad813dcf3819259595099bb86a9ec83fbfb80",
+          "bytes": 10584
+        },
+        {
+          "path": "老板交付_顺子_v02/01_正式透明PNG序列/straight_v02_0029.png",
+          "sha256": "0e5720f772d7ecb78104836206ad43f6be6a1a1e39bcac57dda14448abbdc310",
+          "bytes": 657
+        }
+      ]
+    }
+  ],
+  "originalPngBytes": 364021,
+  "runtimeBytes": 314728,
+  "savedPercent": 13.54
+}

@@ -1,0 +1,44 @@
+三连对（Tube / 筒子）V2 接入 · 2026-10-13
+
+来源
+TUBE_CENTERFLOW_PROGRAM_DELIVERY.zip，包内 78 项 SHA-256 校验全部通过。
+程序版本 tube-v2，来源美术为 Tube Center Flow V01。30 fps、36 帧、1200 ms。
+F0–3 透明；F4–19 中心流光；F20–25 保留“三连对”静态标题；F26–35 淡出。
+使用本次交付的两个 PNG、帧表、时间轴及 TubeEffectRenderer / TubeAssetManifest / TubeVfxConfig。
+未执行交付脚本或应用旧基线补丁，未导入离线视频、AE 或 QA 背景到运行目录。
+
+压缩
+资源（不含 meta）：228022 → 184923 bytes，减少 18.9%。
+PNG 完整解码 RGBA 一致；JSON 解析值一致；压缩报告见 art-source/tube-v2-compression.json。
+两张纹理解码占用约 2.03 MiB；缓存随 renderer.dispose 释放，不能据此声称真机零泄漏。
+
+唯一状态与旧实现
+PlayType.Tube 只映射 tube-v2；EffectController 只注册一个 TubeEffectRenderer。
+沿用现有 EffectPlaybackCoordinator：飞行→真实六张牌落地→特效，报牌一次，普通落地轻震动一次。
+Full/Reduced 保持 1.2 秒；Reduced 关闭震动；Off 不创建视觉且保留一次报牌。
+共享 authored 运行时、其他五套特效资源和实现、协调器、牌桌/飞牌/规则/语音均不改动。
+旧通用 CardPatternEffectRenderer 已在此前移除，本轮没有仍在运行的旧筒子模块可再移除。
+旧 tube 键继续永久拒绝注册。合并前六项文件快照与受保护文件哈希保存在
+art-source/tube-v2-integration-baseline/2026-10-13/archive-manifest.json，位于运行包之外。
+
+预览与验证范围
+原 ProgramEffectsPreview 增加第六个“三连对”按钮，用 334455 六张真实牌驱动正式控制器。
+沿用 http://127.0.0.1:19733/，支持四座位、完整/精简、停止和重播；微信正式入口仍为 Game。
+59 项三连对专项覆盖时间、位置、单次报牌、重复到达、取消、40 次完成/中断循环及纹理引用释放。
+进一步的完整回归、Cocos 构建与实际预览结果记录在工作区 outputs/三连对V2_*。
+
+已知美术差异
+按交付方说明，AE 分别淡出“连/对”，程序将静态标题整体淡出；F26–34 的描边重叠处存在局部差异。
+交付方量化最多 14 像素误差大于 3/255、峰值 41/255。本次保留交付参数，未独立重做 AE 像素对比。
+本次无损压缩是相对收到的程序 PNG，不代表程序画面与 AE 母版完全一致。
+手机微信 GPU、峰值内存和触感尚待真机验收。
+
+本次已完成核验
+117/117 个默认回归入口全部通过，无跳过；包含 59 项三连对专项及真实 Cocos 引擎生命周期测试。
+portable / ci-core 类型检查、299 模块架构边界、446 文件健康清单和 39 个共享规则文件同步检查通过。
+集成测试确认其他五套特效资源与实现、共享 authored 播放器哈希不变，旧 tube 键不能注册。
+Cocos 3.8.8 实际预览已检查自己/左家/对家/右家、精简、停止；停止后活动特效为 0，控制台无 error。
+Web 预览和微信 Game 正式场景构建成功，均为成功码 36 且有 Finished 日志。
+微信构建产物行为、资源与体积检查通过：主包 3492692 bytes，分包 23296625 bytes，总计 26789317 bytes。
+图片清单 127 张，总计 18809450 bytes；已退役图片 17 张均保留包外归档。
+本记录不等于手机验收或微信上传成功；上传结果另存 outputs/三连对V2_微信上传凭证_20261013.json。

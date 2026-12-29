@@ -42,7 +42,7 @@ const classicStakesServer = fs.readFileSync(path.join(serverRoot, 'platform/clas
 const artFiles = [
   'entry-classic.jpg', 'entry-friend.jpg', 'entry-tournament.jpg',
   'tier-green.jpg', 'tier-blue.jpg', 'tier-violet.jpg', 'tier-gold.jpg',
-  'friend-room-green.jpg', 'shop-float-chick.png', 'coin.png',
+  'friend-room-green.jpg', 'coin.png',
 ]
 artFiles.forEach(file => assert.equal(fs.existsSync(path.join(projectRoot, 'assets/game-assets/ui/lobby', file)), true, `${file} must be committed to the game asset bundle`))
 const artBytes = artFiles.reduce((total, file) => total + fs.statSync(path.join(projectRoot, 'assets/game-assets/ui/lobby', file)).size, 0)
@@ -69,7 +69,7 @@ assert.doesNotMatch(tierDefinition, /difficulty/, 'classic room tiers must never
 assert.match(lobbyPage, /dependencies\.beginMatch\(classicQueueId\(mode\.id, tier\.score\),[\s\S]*?'classic-rooms'\)/, 'each mode and stake pair must enter its own matchmaking queue')
 assert.match(lobbyPage, /to\(0\.34, \{ position: new Vec3\(targetX, cardY, 0\) \}/, 'classic room cards must enter from right to left')
 assert.match(friendRoomPresenter, /describeFriendRoomRules\(this\.settingsDraft\)/, 'rule summary must reflect the selected format')
-assert.match(lobbyView, /renderLobbyShop[\s\S]*ShopChickArtwork[\s\S]*'商城'/)
+assert.match(lobbyView, /renderLobbyShop[\s\S]*attachShopEntryAnimation[\s\S]*'商城'/)
 assert.match(lobbyCatalog, /coin:[^\n]+ui\/lobby\/coin\/texture/)
 assert.match(lobbyPlayerProfile, /LobbyCoinIcon[\s\S]*LOBBY_ART\.coin/, 'the lobby points row must use the transparent coin asset')
 const shopShortcut = lobbyView.slice(lobbyView.indexOf('export function renderLobbyShop'))

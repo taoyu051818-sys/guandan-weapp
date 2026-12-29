@@ -4,7 +4,10 @@
     "target": "ES2015",
     "module": "ES2015",
     "moduleResolution": "node",
-    "lib": ["ES2019", "DOM"],
+    "lib": [
+      "ES2019",
+      "DOM"
+    ],
     "strict": true,
     "noImplicitAny": true,
     "noUnusedLocals": true,
@@ -91,7 +94,13 @@
     "assets/scripts/ui/PlayedCardLayout.ts",
     "assets/scripts/ui/WechatCapsuleLayout.ts",
     "assets/scripts/ui/TableLayoutOverlapAudit.ts",
-    "assets/scripts/ui/TablePromptPolicy.ts"
+    "assets/scripts/ui/TablePromptPolicy.ts",
+    "assets/scripts/effects/TripleWithPairVfxConfig.ts",
+    "assets/scripts/effects/PlateVfxConfig.ts",
+    "assets/scripts/effects/AuthoredEffectPolicy.ts",
+    "assets/scripts/effects/TubeVfxConfig.ts",
+    "assets/scripts/effects/SixBombFireballVfxConfig.ts",
+    "assets/scripts/effects/SevenBombVfxConfig.ts"
   ],
   "exclude": [
     "assets/scripts/services/DefaultProfileFrames.ts",

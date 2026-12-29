@@ -9,6 +9,7 @@ import { CocosAudioController } from '../audio/CocosAudioController'
 import { getRuleProfile, type PlayerId } from '../core/generated'
 import { ScreenAdapter, type TableViewport } from '../ui/ScreenAdapter'
 import { EffectController } from '../effects/EffectController'
+import { TapFeedbackController } from '../effects/TapFeedbackController'
 import { RuntimeUiFactory } from '../ui/RuntimeUiFactory'
 import { hitTestVisibleNodes } from '../ui/TableGameHudFoundation'
 import { createDevelopmentGateways } from '../services/DevelopmentApis'
@@ -124,7 +125,7 @@ export class GameScene extends Component {
   private flightRoot: Node | null = null
   private topEffectRoot: Node | null = null
   private effects: EffectController | null = null
-  private skipEffectButton: Node | null = null
+  private effectVisibilityRevision = 0
   private tableHandInteraction: TableHandInteractionController | null = null
   private friendRoomWaitingVisible = false
   private startupCoordinator: StartupCoordinator | null = null
@@ -142,7 +143,7 @@ export class GameScene extends Component {
       startupTexture: this.startupTexture,
       initialViewport: screen.viewport,
       backdrop: backdropController,
-      initializeApplication: () => this.initializeGame(),
+      initializeApplication: async () => { this.initializeGame(); if (!await this.effects?.preloadResources()) throw new Error('Game effect resources are incomplete.') },
       resizeApplication: viewport => this.applyResponsiveLayout(viewport),
       onReady: () => this.frontPages?.showMenu(),
     })
@@ -193,6 +194,8 @@ export class GameScene extends Component {
       unschedule: callback => this.unschedule(callback),
     })
     this.ensureEffectHierarchy()
+    const taps = this.getComponent(TapFeedbackController) ?? this.addComponent(TapFeedbackController)
+    taps?.init(() => this.session?.snapshot.settings.effectQuality !== 'off')
     this.tableHandInteraction = new TableHandInteractionController({
       ruleAuthority: manager,
       getHumanId: () => this.session?.snapshot.myPlayerId ?? 'p1',
@@ -404,7 +407,6 @@ export class GameScene extends Component {
       confirmTributeButton: this.confirmTributeButton,
       finishTributeButton: this.finishTributeButton,
       nextRoundButton: this.nextRoundButton,
-      skipEffectButton: this.skipEffectButton,
       playerSeats: this.playerSeats,
     }
   }
@@ -420,9 +422,8 @@ export class GameScene extends Component {
       playButton: this.playButton, passButton: this.passButton, hintButton: this.hintButton,
       confirmTributeButton: this.confirmTributeButton, finishTributeButton: this.finishTributeButton,
       nextRoundButton: this.nextRoundButton,
-      skipEffectButton: this.skipEffectButton, playerSeats: this.playerSeats,
+      playerSeats: this.playerSeats,
     } = nodes)
-    this.skipEffectButton?.on(Node.EventType.TOUCH_END, () => this.effects?.skipAll(), this)
   }
 
   /** Mounts the table chrome above flights and below major effects. */
@@ -471,7 +472,7 @@ export class GameScene extends Component {
     })
     this.tableLayoutAuditBridge.install()
     orderTableLayers(this.node, [this.hand?.node, this.flightRoot, this.topEffectRoot, hudNode,
-      this.confirmTributeButton, this.finishTributeButton, this.nextRoundButton, this.skipEffectButton])
+      this.confirmTributeButton, this.finishTributeButton, this.nextRoundButton])
   }
 
   /** Separates shakeable table content, card flights, HUD and top-level effects. */
@@ -497,12 +498,11 @@ export class GameScene extends Component {
       this.topEffectRoot,
       key => this.audio?.playEffect(key),
       action => this.audio?.playActionVoice(action),
-      busy => { if (this.skipEffectButton) this.skipEffectButton.active = busy && Boolean(this.tableMatch?.hasSnapshot) },
       () => (this.hand?.collectCardBlastTargets() ?? []).concat(this.playArea?.collectCardBlastTargets() ?? []),
     )
     const settings = this.session?.snapshot.settings
     if (settings) effects.configure(settings.effectQuality, settings.hapticEnabled)
-    orderTableLayers(this.node, [this.hand?.node, this.flightRoot, this.topEffectRoot, this.skipEffectButton])
+    orderTableLayers(this.node, [this.hand?.node, this.flightRoot, this.topEffectRoot])
   }
 
   private setTableVisible (visible: boolean): void {
@@ -517,11 +517,19 @@ export class GameScene extends Component {
       this.playArea?.clearPresentation()
     }
     this.tableOverlays?.setTableVisible(visible)
-    if (!visible && this.skipEffectButton) this.skipEffectButton.active = false
     this.tableHudPresenter?.setVisible(visible)
-    const tableNodes = [this.hand?.node, this.tableShakeRoot, this.flightRoot, this.topEffectRoot, this.hintLabel?.node, this.phaseLabel?.node, this.levelLabel?.node, this.countdownLabel?.node, this.overlayLabel?.node, this.confirmTributeButton, this.finishTributeButton, this.nextRoundButton]
+    const tableNodes = [this.hand?.node, this.tableShakeRoot, this.hintLabel?.node, this.phaseLabel?.node, this.levelLabel?.node, this.countdownLabel?.node, this.overlayLabel?.node, this.confirmTributeButton, this.finishTributeButton, this.nextRoundButton]
     tableNodes.push(...Array.from(this.playerSeats.values(), seat => seat.node))
     tableNodes.forEach(node => { if (node) node.active = visible })
+    const revision = ++this.effectVisibilityRevision
+    const effectRoots = [this.flightRoot, this.topEffectRoot]
+    effectRoots.forEach(node => { if (node) node.active = visible || Boolean(this.effects?.hasPendingEffects) })
+    const finishHiding = (): void => {
+      if (!this.node.isValid || revision !== this.effectVisibilityRevision) return
+      if (this.effects?.hasPendingEffects) { void this.effects.whenEffectsIdle().then(finishHiding); return }
+      effectRoots.forEach(node => { if (node?.isValid) node.active = false })
+    }
+    if (!visible) finishHiding()
     if (!visible) {
       ;[this.playButton, this.passButton, this.hintButton].forEach(node => { if (node) node.active = false })
     }

@@ -14,10 +14,43 @@ export type GameAssetBundleProgress = Readonly<{
 
 export type GameAssetBundleProgressCallback = (progress: GameAssetBundleProgress) => void
 export type GameAssetLoadCallback<T extends Asset> = (error: Error | null, asset: T | null) => void
+/** The loader only needs cancellation, not the browser's DOM AbortSignal API. */
+export type GameAssetLoadSignal = Readonly<{
+  aborted: boolean
+  addEventListener: (type: 'abort', listener: () => void, options?: { once?: boolean }) => void
+  removeEventListener: (type: 'abort', listener: () => void) => void
+}>
+
+/** Works in WeChat without browser globals; each request owns one controller. */
+export class GameAssetLoadController {
+  private cancelled = false
+  private readonly listeners = new Set<() => void>()
+  public readonly signal: GameAssetLoadSignal
+
+  public constructor () {
+    const owner = this
+    this.signal = {
+      get aborted () { return owner.cancelled },
+      addEventListener: (_type, listener) => { if (!owner.cancelled) owner.listeners.add(listener) },
+      removeEventListener: (_type, listener) => { owner.listeners.delete(listener) },
+    }
+  }
+
+  public abort (): void {
+    if (this.cancelled) return
+    this.cancelled = true
+    const listeners = Array.from(this.listeners)
+    this.listeners.clear()
+    listeners.forEach(listener => {
+      try { listener() } catch (error) { console.warn('Game asset cancellation listener failed.', error) }
+    })
+  }
+}
+
 export type GameAssetLoadOptions = Readonly<{
   /** Bounds both bundle readiness and the individual Bundle.load callback. */
   timeoutMs?: number
-  signal?: AbortSignal
+  signal?: GameAssetLoadSignal
 }>
 export type GameAssetLoadCancel = () => void
 

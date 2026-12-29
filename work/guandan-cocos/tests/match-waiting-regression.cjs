@@ -35,7 +35,7 @@ new Function('exports', 'module', 'require', matchmakingOutput)(matchmakingModul
   }
   if (request === '../../services/MatchmakingErrorPresentation') return require(path.join(projectRoot, 'assets/scripts/services/MatchmakingErrorPresentation.ts'))
   if (request === '../../ui/CoastalUi') return {}
-  if (request === './MatchmakingPageView') return { renderMatchmakingPage: () => ({ string: '' }) }
+  if (request === './MatchmakingPageView') return { renderMatchmakingPage: (_ui, _stage, detail) => ({ string: detail ?? '' }) }
   if (request === '../../services/MatchWaitingPresentation') return { matchWaitingText }
   if (request === '../../core/generated/lib/classicModes') return require(path.join(projectRoot, 'assets/scripts/core/generated/lib/classicModes.ts'))
   throw new Error(`unexpected dependency ${request}`)
@@ -99,6 +99,7 @@ const createDomain = matchmaking => {
   const router = { current: 'matching', open: () => { router.current = 'matching'; return {} } }
   const notices = []
   const entered = []
+  const recoveries = []
   const pages = []
   const scheduled = []
   const domain = new MatchmakingPageDomain({
@@ -109,11 +110,12 @@ const createDomain = matchmaking => {
     scheduleOnce: (callback, delay) => scheduled.push({ callback, delay }),
     showNotice: (...notice) => notices.push(notice),
     enterMatchedGame: ticket => entered.push(ticket),
+    recoverActiveMatch: () => recoveries.push('recover'),
     showMenu: () => { router.current = 'menu'; pages.push('menu') },
     showOnlinePlay: () => { router.current = 'online'; pages.push('online') },
     showClassicRooms: () => { router.current = 'classic-rooms'; pages.push('classic-rooms') },
   })
-  return { domain, router, notices, entered, pages, scheduled }
+  return { domain, router, notices, entered, pages, scheduled, recoveries }
 }
 
 async function verifyUncertainTicketReconciliation () {
@@ -297,7 +299,68 @@ async function verifyMatchFlow () {
   assert.deepEqual(pollFailure.pages, ['menu'])
 }
 
-Promise.resolve().then(verifyUncertainTicketReconciliation).then(verifyMatchFlow).then(() => {
+async function verifyRetainedMatchRecovery () {
+  const active = { ticketId: 'retained-queue', roomKind: 'match', queueId: 'quick', status: 'matching' }
+  const calls = []
+  const h = createDomain({
+    getActive: async () => active,
+    getStatus: async id => { calls.push(`status:${id}`); return { ticketId: id, queueId: 'quick', status: 'matching' } },
+    joinQueue: async () => assert.fail('cold start must resume its retained queue before creating another'),
+    cancel: async id => calls.push(`cancel:${id}`),
+  })
+  await h.domain.requestMatch('classic_50', 0, 'menu')
+  assert.equal(h.domain.activeMatchTicketId, 'retained-queue')
+  assert.equal(h.domain.matchingStage, 'queued')
+  assert.match(h.domain.matchingStatusLabel.string, /恢复上次快速匹配/)
+  await h.domain.cancelMatch()
+  assert.deepEqual(calls, ['status:retained-queue', 'cancel:retained-queue'])
+  assert.deepEqual(h.pages, ['menu'])
+
+  for (const prior of [
+    { ...active, status: 'matched' }, { ...active, status: 'playing' },
+    { ticketId: 'friend', roomKind: 'friend', status: 'matching' },
+  ]) {
+    const room = createDomain({ getActive: async () => prior, joinQueue: async () => assert.fail('existing room must not join another queue') })
+    await room.domain.requestMatch('classic_50', 0, 'menu')
+    assert.deepEqual(room.recoveries, ['recover'], 'assigned, playing and friend rooms use signed recovery credentials')
+    assert.deepEqual(room.entered, [])
+    assert.deepEqual(room.pages, ['menu'])
+  }
+
+  const lookup = deferred(), cancelled = []
+  const crossing = createDomain({ getActive: () => lookup.promise, cancel: async id => cancelled.push(id) })
+  crossing.domain.begin('classic_50', '经典', 'menu')
+  crossing.scheduled.find(s => s.delay === 0).callback()
+  await flush()
+  const cancelTask = crossing.domain.cancelMatch()
+  lookup.resolve(active)
+  await cancelTask
+  assert.deepEqual(cancelled, ['retained-queue'], 'cancel during preflight cancels the discovered queue exactly once')
+  assert.deepEqual(crossing.recoveries, [])
+
+  const unavailable = createDomain({ getActive: async () => { throw new Error('offline') }, joinQueue: async () => assert.fail('failed lookup must not create another ticket') })
+  await unavailable.domain.requestMatch('classic_50', 0, 'menu')
+  assert.equal(unavailable.domain.matchingStage, 'failed')
+  assert.deepEqual(unavailable.pages, [])
+
+  let lookups = 0
+  const { PlatformApiError } = require(path.join(projectRoot, 'assets/scripts/services/PlatformApi.ts'))
+  const race = createDomain({ getActive: async () => ++lookups === 1 ? null : active,
+    joinQueue: async () => { throw new PlatformApiError('请先取消当前匹配', { code: 'ALREADY_MATCHING', status: 409 }) },
+    getStatus: async id => ({ ticketId: id, queueId: 'quick', status: 'matching' }),
+  })
+  await race.domain.requestMatch('classic_50', 0, 'menu')
+  assert.equal(lookups, 2, 'a concurrent queue join is reconciled once instead of retrying join')
+  assert.equal(race.domain.activeMatchTicketId, 'retained-queue')
+
+  const started = createDomain({ getStatus: async () => ({ ticketId: 'started', status: 'playing' }) })
+  started.domain.activeMatchTicketId = 'started'
+  started.domain.matchingStage = 'queued'
+  await started.domain.pollMatch('started', 0, 'menu')
+  assert.deepEqual(started.recoveries, ['recover'], 'a queue that started elsewhere resumes the table')
+}
+
+Promise.resolve().then(verifyUncertainTicketReconciliation).then(verifyMatchFlow).then(verifyRetainedMatchRecovery).then(() => {
   process.stdout.write('match waiting regression checks passed\n')
 }).catch(error => {
   console.error(error)

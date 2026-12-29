@@ -1,3 +1,12 @@
+import { SEVEN_BOMB_ASSET_MANIFEST } from './SevenBombAssetManifest'
+import { BOMB05_ASSET_MANIFEST } from './Bomb05AssetManifest'
+import { PLATE_ASSET_MANIFEST } from './PlateAssetManifest'
+import { SIX_BOMB_FIREBALL_ASSET_MANIFEST } from './SixBombFireballAssetManifest'
+import { TUBE_ASSET_MANIFEST } from './TubeAssetManifest'
+import { STRAIGHT_FLUSH_ASSET_MANIFEST } from './StraightFlushAssetManifest'
+import { STRAIGHT_ASSET_MANIFEST } from './StraightAssetManifest'
+import { TRIPLE_WITH_PAIR_ASSET_MANIFEST } from './TripleWithPairAssetManifest'
+import { FOUR_BOMB_ASSET_MANIFEST } from './FourBombAssetManifest'
 import type { EffectQuality } from './EffectTypes'
 
 export type EffectAssetDecision = 'allow' | 'deny'
@@ -115,6 +124,15 @@ const rejectedLegacySprite = (id: string, path: string, sha256: string, reason =
  * is not runtime-loadable until a reviewed copy receives a `resourcePath`.
  */
 export const DEFAULT_EFFECT_ASSET_MANIFEST: readonly EffectAssetEntry[] = Object.freeze([
+  ...BOMB05_ASSET_MANIFEST,
+  ...SIX_BOMB_FIREBALL_ASSET_MANIFEST,
+  ...SEVEN_BOMB_ASSET_MANIFEST,
+  ...TUBE_ASSET_MANIFEST,
+  ...PLATE_ASSET_MANIFEST,
+  ...STRAIGHT_FLUSH_ASSET_MANIFEST,
+  ...STRAIGHT_ASSET_MANIFEST,
+  ...TRIPLE_WITH_PAIR_ASSET_MANIFEST,
+  ...FOUR_BOMB_ASSET_MANIFEST,
   bundledKenney('common.flame', 'flame.png', '366678a08a7d22ebb87baa7b42005aaaeb0fd51ab751f2d4e7c9edfa61a33e38'),
   bundledKenney('common.impact-ring', 'impact-ring.png', '925b8ac284436f74f9cadf0ecd058da1c08fba65c098e4e34fd220603022f02e'),
   bundledKenney('common.smoke', 'smoke.png', '2db2f69874cdb1e5203f2f86803d5debde30402590cf50a810afaba882184616'),

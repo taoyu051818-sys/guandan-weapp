@@ -1,4 +1,5 @@
-import { Node, Tween, Vec3, tween } from 'cc'
+import { Node, Vec3, tween } from 'cc'
+import { EffectMotionMixer } from './EffectMotionMixer'
 import { EffectHandle, type EffectCancelReason } from './EffectHandle'
 import type { ShakeStrength } from './EffectTypes'
 
@@ -39,29 +40,12 @@ const stableHash = (value: string): number => {
   return hash >>> 0
 }
 
-const commitIdentity = (node: Node): void => {
-  if (!node.isValid) return
-  node.setPosition(Vec3.ZERO)
-  node.setScale(Vec3.ONE)
-  node.setRotationFromEuler(0, 0, 0)
-}
-
-const resetReactionNode = (node: Node): void => {
-  if (!node.isValid) return
-  Tween.stopAllByTarget(node)
-  commitIdentity(node)
-}
-
-/**
- * Owns transient card motion independently from card layout and selection.
- * A new blast replaces the previous one so every cleanup path returns wrappers
- * to identity before another authoritative table render can observe them.
- */
+/** Independent blast contributions share one transform writer per reaction wrapper. */
 export class CardBlastReaction {
-  private activeHandle: EffectHandle | null = null
+  private readonly activeHandles = new Set<EffectHandle>()
+  private readonly mixer = new EffectMotionMixer()
 
   public play (targets: readonly CardBlastReactionTarget[], request: CardBlastReactionRequest): EffectHandle {
-    this.cancel('replaced')
     if (request.strength === 'none') return EffectHandle.completed('quality-off')
 
     const unique = new Map<Node, CardBlastReactionTarget>()
@@ -72,17 +56,15 @@ export class CardBlastReaction {
     if (!visible.length) return EffectHandle.completed('unavailable')
 
     const motion = MOTION[request.strength]
-    const touched = new Set(visible.map(target => target.node))
-    const handle = new EffectHandle(() => { touched.forEach(resetReactionNode) })
-    this.activeHandle = handle
-    handle.onFinish(() => {
-      if (this.activeHandle === handle) this.activeHandle = null
-    })
+    const channels = visible.map(target => this.mixer.acquire(target.node))
+    const handle = new EffectHandle(() => channels.forEach(channel => channel.release()))
+    this.activeHandles.add(handle)
+    handle.onFinish(() => this.activeHandles.delete(handle))
 
     let completed = 0
-    visible.forEach(target => {
+    visible.forEach((target, index) => {
       const node = target.node
-      resetReactionNode(node)
+      const channel = channels[index]
       const hash = stableHash(target.key)
       const world = node.worldPosition
       const deltaX = world.x - request.impactWorldPosition.x
@@ -93,21 +75,21 @@ export class CardBlastReaction {
       const delay = (hash % 7) * motion.staggerSeconds
       const airborne = new Vec3(side * motion.spread * spreadVariation, motion.lift * liftVariation, 0)
 
-      tween(node)
+      tween(channel.motion)
         .delay(delay)
         .to(motion.riseSeconds, {
           position: airborne,
           scale: new Vec3(motion.airborneScale, motion.airborneScale, 1),
           angle: -side * motion.tilt * tiltVariation,
-        }, { easing: 'quadOut' })
+        }, { easing: 'quadOut', onUpdate: channel.update })
         .to(motion.returnSeconds, {
           position: Vec3.ZERO,
           scale: Vec3.ONE,
           angle: 0,
-        }, { easing: 'backOut' })
+        }, { easing: 'backOut', onUpdate: channel.update })
         .call(() => {
           if (!handle.isActive) return
-          commitIdentity(node)
+          channel.release()
           completed += 1
           if (completed === visible.length) handle.complete()
         })
@@ -116,9 +98,7 @@ export class CardBlastReaction {
     return handle
   }
 
-  public cancel (reason: EffectCancelReason = 'skipped'): void {
-    const handle = this.activeHandle
-    this.activeHandle = null
-    if (handle?.isActive) handle.cancel(reason)
+  public cancel (reason: EffectCancelReason): void {
+    Array.from(this.activeHandles).forEach(handle => handle.cancel(reason))
   }
 }

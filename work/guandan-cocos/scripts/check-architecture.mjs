@@ -262,7 +262,7 @@ const lineBudgets = {
   'network/LobbyConnectionEventCoordinator.ts': 80,
   'network/LobbyMessageRouter.ts': 210,
   'scenes/front-pages/ShopPageDomain.ts': 60,
-  'scenes/front-pages/MatchmakingPageDomain.ts': 390,
+  'scenes/front-pages/MatchmakingPageDomain.ts': 440, // Includes authenticated retained-queue preflight and cancel reconciliation.
   'scenes/front-pages/LobbyPageDomain.ts': 630,
   'scenes/front-pages/LobbyPlayerProfilePresenter.ts': 135,
   'scenes/front-pages/FriendRoomSettingsPresenter.ts': 270,

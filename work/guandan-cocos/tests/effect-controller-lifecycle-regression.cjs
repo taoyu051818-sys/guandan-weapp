@@ -90,7 +90,7 @@ const playback = new EffectPlaybackCoordinator({
   isAvailable: () => available,
   getFlight: () => null,
   withQuality: (_quality, work) => work(),
-  preparePlayImpact: () => new Promise(resolve => pendingPreparation.push(resolve)),
+  prepareFlight: () => new Promise(resolve => pendingPreparation.push(resolve)), preparePlayImpact: async () => true,
   renderPlayImpact: () => EffectHandle.completed(),
   prepareContext: () => Promise.resolve(true),
   renderContext: () => EffectHandle.completed(),

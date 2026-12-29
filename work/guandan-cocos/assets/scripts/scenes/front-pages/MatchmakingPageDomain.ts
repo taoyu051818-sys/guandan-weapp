@@ -1,10 +1,10 @@
 import type { Label } from 'cc'
 import type { FrontPageGateways, MatchQueueId, MatchTicket } from '../../services/FrontPageGatewayContracts'
-import { matchErrorDetail } from '../../services/MatchmakingErrorPresentation'
+import { matchErrorDetail, isActiveMatchConflict } from '../../services/MatchmakingErrorPresentation'
 import { matchWaitingText, type MatchWaitingStage } from '../../services/MatchWaitingPresentation'
 import type { PageRouter } from '../PageRouter'
 import { renderMatchmakingPage } from './MatchmakingPageView'
-import { isPublicClassicQueue } from '../../core/generated/lib/classicModes'
+import { classicQueue, isPublicClassicQueue } from '../../core/generated/lib/classicModes'
 
 export type MatchReturnPage = 'menu' | 'online' | 'classic-rooms' | 'tournament-center'
 export type MatchAssignment = { tournamentId: string, assignmentId: string }
@@ -17,6 +17,7 @@ export type MatchmakingPageDependencies = {
   scheduleOnce: (callback: () => void, delaySeconds: number) => void
   showNotice: (title: string, detail?: string) => void
   enterMatchedGame: (ticket: MatchTicket) => void
+  recoverActiveMatch: () => void
   showMenu: () => void
   showOnlinePlay: () => void
   showClassicRooms: () => void
@@ -35,6 +36,7 @@ export class MatchmakingPageDomain {
   private matchingReturnPage: MatchReturnPage = 'menu'
   private pendingRequest: Promise<void> | null = null
   private matchingError: string | null = null
+  private resumedQueueDetail = ''
   private retryRequest: (() => void) | null = null
   private readonly reconciledMatchIds = new Set<string>()
   private readonly uncertainMatchIds = new Set<string>()
@@ -84,6 +86,7 @@ export class MatchmakingPageDomain {
     this.matchingBotFillEnabled = false
     this.matchingStage = 'requesting'
     this.matchingError = null
+    this.resumedQueueDetail = ''
     if (ticketId) void this.cancelOrRecoverAssignedMatch(ticketId)
   }
 
@@ -96,7 +99,7 @@ export class MatchmakingPageDomain {
 
   private renderMatching (): void {
     const ui = this.dependencies.router.open('matching')
-    this.matchingStatusLabel = renderMatchmakingPage(ui, this.matchingStage, this.matchingError,
+    this.matchingStatusLabel = renderMatchmakingPage(ui, this.matchingStage, this.matchingError ?? this.resumedQueueDetail,
       () => { void this.cancelMatch() }, () => this.retryRequest?.(), () => this.deferUncertainMatch(), this.dependencies.animationsEnabled())
     this.refreshMatchingWaitLabel()
   }
@@ -155,6 +158,8 @@ export class MatchmakingPageDomain {
         this.dependencies.showNotice('正在确认上次匹配', '上次匹配状态尚未确认，已保留凭证并将在下次重试')
         return
       }
+      if (await this.resumeActiveMatch(token, returnPage)) return
+      if (!this.isCurrentAttempt(token) || this.isCancelling()) return
       const ticket = await this.dependencies.gateways.matchmaking.joinQueue(queueId, assignment)
       if (!this.isCurrentAttempt(token)) {
         void this.reconcileStaleMatch(ticket)
@@ -167,8 +172,39 @@ export class MatchmakingPageDomain {
       this.acceptMatchTicket(ticket, token, returnPage)
     } catch (error) {
       if (this.isDisposed() || token !== this.matchAttemptToken) return
+      if (!this.isCancelling() && isActiveMatchConflict(error)) {
+        try { if (await this.resumeActiveMatch(token, returnPage)) return } catch { /* Keep the original actionable conflict. */ }
+        if (!this.isCurrentAttempt(token)) return
+      }
       if (!this.isCancelling()) this.failMatch(matchErrorDetail(error))
     }
+  }
+
+  private async resumeActiveMatch (token: number, returnPage: MatchReturnPage): Promise<boolean> {
+    const active = await this.dependencies.gateways.matchmaking.getActive?.()
+    if (!active) return false
+    if (!this.isCurrentAttempt(token)) return true
+    if (active.roomKind === 'friend' || active.status !== 'matching') {
+      if (this.isCancelling()) return true
+      this.showReturnPage(returnPage)
+      this.dependencies.recoverActiveMatch()
+      return true
+    }
+    // Claim the retained queue before awaiting status so a cancel racing with
+    // this lookup cancels the old ticket, rather than creating another one.
+    this.activeMatchTicketId = active.ticketId
+    this.matchingBotFillEnabled = isPublicClassicQueue(active.queueId)
+    const queue = classicQueue(active.queueId)
+    const name = queue ? `${queue.label} · 底分${queue.stake}` : active.queueId === 'quick' ? '快速匹配' : '赛事匹配'
+    this.resumedQueueDetail = `已恢复上次${name}，可继续等待或取消匹配`
+    if (this.isCancelling()) return true
+    const ticket = await this.getTicketStatus(active.ticketId)
+    if (!this.isCurrentAttempt(token)) { void this.reconcileStaleMatch(ticket); return true }
+    if (this.isCancelling()) return true
+    this.matchingStage = 'queued'
+    this.renderMatching()
+    this.acceptMatchTicket(ticket, token, returnPage)
+    return true
   }
 
   private acceptMatchTicket (ticket: MatchTicket, token: number, returnPage: MatchReturnPage): void {
@@ -189,13 +225,18 @@ export class MatchmakingPageDomain {
       this.showReturnPage(returnPage)
       return
     }
-    if (ticket.status === 'playing' || ticket.status === 'completed' || ticket.status === 'aborted') {
+    if (ticket.status === 'playing') {
       this.activeMatchTicketId = null
       this.markReconciled(ticket.ticketId)
       this.showReturnPage(returnPage)
-      const copy = ticket.status === 'playing'
-        ? ['牌局已开始', '当前匹配已进入牌桌，不能继续等待或重复入桌。']
-        : ticket.status === 'completed'
+      this.dependencies.recoverActiveMatch()
+      return
+    }
+    if (ticket.status === 'completed' || ticket.status === 'aborted') {
+      this.activeMatchTicketId = null
+      this.markReconciled(ticket.ticketId)
+      this.showReturnPage(returnPage)
+      const copy = ticket.status === 'completed'
           ? ['牌局已完成', '当前匹配已经结算，可前往个人中心查看牌谱。']
           : ['牌局已终止', '当前匹配已安全终止，请重新发起匹配。']
       this.dependencies.showNotice(copy[0], copy[1])
@@ -229,7 +270,7 @@ export class MatchmakingPageDomain {
 
   private refreshMatchingWaitLabel (): void {
     if (!this.matchingStatusLabel || !this.matchingStartedAt || this.matchingError) return
-    this.matchingStatusLabel.string = matchWaitingText(
+    this.matchingStatusLabel.string = this.resumedQueueDetail || matchWaitingText(
       this.matchingQueueName,
       this.matchingStage,
       Date.now() - this.matchingStartedAt,

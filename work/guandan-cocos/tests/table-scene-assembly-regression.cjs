@@ -74,7 +74,7 @@ assert.equal(nodes.playButton.fontSize, 28 * 1.2)
 assert.equal(nodes.passButton.fontSize, 28 * 1.2)
 assert.equal(nodes.playButton.getComponent(UITransform).width, 128 * 1.2)
 assert.equal(nodes.passButton.getComponent(UITransform).width, 112 * 1.2)
-assert.equal(nodes.skipEffectButton.active, false)
+assert.equal('skipEffectButton' in nodes, false, 'skip button must not be built')
 
 for (const viewport of [
   { width: 1280, height: 720, safeLeft: 0, safeRight: 0, safeTop: 0, safeBottom: 0 },
@@ -113,3 +113,24 @@ for (const file of ['FrontPageController.ts', 'front-pages/ShopPageDomain.ts', '
   assert.doesNotMatch(fs.readFileSync(path.join(root, 'assets/scripts/scenes', file), 'utf8'), /DevelopmentApis|SAMPLE_PRODUCTS|SAMPLE_TOURNAMENTS|SAMPLE_DASHBOARD/)
 }
 console.log('Scene assembly regression passed: Inspector reuse, idempotent construction, unchanged geometry and injected previews')
+
+// Exercise the production visibility method: navigation stays immediate while independent roots finish.
+;(async () => {
+  const ts = require('./support/typescript.cjs').loadTypeScript()
+  const source = fs.readFileSync(path.join(root, 'assets/scripts/scenes/GameScene.ts'), 'utf8')
+  const ast = ts.createSourceFile('GameScene.ts', source, ts.ScriptTarget.Latest, true)
+  const scene = ast.statements.find(node => ts.isClassDeclaration(node) && node.name.text === 'GameScene')
+  const method = scene.members.find(node => node.name?.text === 'setTableVisible')
+  const code = ts.transpileModule('class Probe {' + method.getText(ast) + '}', {compilerOptions:{target:ts.ScriptTarget.ES2019}}).outputText
+  const Probe = new Function(code + ';return Probe')()
+  const p = new Probe(), flight={isValid:true,active:true}, top={isValid:true,active:true}, hand={active:true}
+  let pending=true, finish
+  p.node={isValid:true};p.effectVisibilityRevision=0;p.flightRoot=flight;p.topEffectRoot=top;p.hand={node:hand};p.playerSeats=new Map()
+  p.effects={get hasPendingEffects(){return pending},whenEffectsIdle:()=>new Promise(resolve=>{finish=resolve})}
+  p.setTableVisible(false)
+  assert.equal(hand.active,false,'normal navigation is immediate');assert(flight.active&&top.active,'playing roots survive navigation')
+  pending=false;finish();await Promise.resolve();assert(!flight.active&&!top.active,'roots hide after their natural end')
+  pending=true;p.setTableVisible(false);const staleFinish=finish;p.setTableVisible(true);pending=false;staleFinish();await Promise.resolve()
+  assert(flight.active&&top.active,'a stale hide completion cannot hide a newly entered table')
+  process.stdout.write('independent effect visibility across immediate navigation passed\n')
+})().catch(error=>{console.error(error);process.exitCode=1})

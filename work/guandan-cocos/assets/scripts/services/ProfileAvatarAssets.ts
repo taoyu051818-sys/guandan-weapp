@@ -4,7 +4,7 @@ import { loadGameAssetAsync } from './GameAssetLoader'
 import { DEFAULT_PROFILE_CATALOG } from './DefaultProfileCatalog'
 import { LeasedAssetCache, type AssetLease } from './LeasedAssetCache'
 
-const PROFILE_AVATARS = ['ui/common/default-avatar/texture', 'ui/lobby/shop-float-chick/texture'] as const
+const PROFILE_AVATARS = ['ui/common/default-avatar/texture'] as const
 type OwnedAvatar = { frame: SpriteFrame, texture: Texture2D, image: ImageAsset | null }
 const cache = new LeasedAssetCache<OwnedAvatar>(8, asset => {
   asset.frame.destroy()

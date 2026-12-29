@@ -10,7 +10,7 @@ export interface StartupCoordinatorDependencies {
   startupTexture: Texture2D | null
   initialViewport: TableViewport
   backdrop: SceneBackdropController
-  initializeApplication: () => void
+  initializeApplication: () => void | Promise<void>
   resizeApplication: (viewport: TableViewport) => void
   onReady: () => void
 }
@@ -97,10 +97,10 @@ export class StartupCoordinator {
     }
 
     if (!this.isCurrent(attempt) || !this.overlay) return
-    this.overlay.setProgress(0.96, '正在创建游戏界面...')
+    this.overlay.setProgress(0.96, '正在准备游戏界面与动画...')
     this.initializationStarted = true
     try {
-      this.dependencies.initializeApplication()
+      await this.dependencies.initializeApplication()
     } catch (error) {
       if (!this.isCurrent(attempt) || !this.overlay) return
       this.loading = false

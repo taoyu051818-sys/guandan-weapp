@@ -1,0 +1,1288 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "file": "fireball-sheet-0.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 973957,
+      "sha256": "fbc6c5d8203acd2464bebad4bd17158d8ad2a5399f24c947963bc4ff9e1d062b",
+      "id": "six-bomb-fireball-v1.sheet-0",
+      "decodedBytes": 4194304
+    },
+    {
+      "file": "fireball-sheet-1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 880389,
+      "sha256": "03c1b0d341d0ff0833216160bed4cb3dafd85b5924f911ff91a4519522a1417d",
+      "id": "six-bomb-fireball-v1.sheet-1",
+      "decodedBytes": 4194304
+    },
+    {
+      "file": "fireball-sheet-2.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 339738,
+      "sha256": "48f70e3eca6a64be7508ad981017848620847a75d33218c5450d3bc6ebb1e80b",
+      "id": "six-bomb-fireball-v1.sheet-2",
+      "decodedBytes": 4194304
+    },
+    {
+      "file": "fireball-sheet-3.png",
+      "size": [
+        1024,
+        512
+      ],
+      "bytes": 108601,
+      "sha256": "ae5daaabfaeaee5f8b2327ba43b1b1df1e30f8f442a078d8b6c5a4d19c3ed5be",
+      "id": "six-bomb-fireball-v1.sheet-3",
+      "decodedBytes": 2097152
+    }
+  ],
+  "frames": {
+    "six-bomb-fireball-v1.frame-00": {
+      "rect": [
+        289,
+        237,
+        264,
+        227
+      ],
+      "trimOffset": [
+        139,
+        145
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.0,
+        -2.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-1"
+    },
+    "six-bomb-fireball-v1.frame-01": {
+      "rect": [
+        557,
+        237,
+        266,
+        225
+      ],
+      "trimOffset": [
+        137,
+        145
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        14.0,
+        -1.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-1"
+    },
+    "six-bomb-fireball-v1.frame-02": {
+      "rect": [
+        2,
+        2,
+        266,
+        224
+      ],
+      "trimOffset": [
+        137,
+        145
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        14.0,
+        -1.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-2"
+    },
+    "six-bomb-fireball-v1.frame-03": {
+      "rect": [
+        561,
+        694,
+        267,
+        224
+      ],
+      "trimOffset": [
+        136,
+        145
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        13.5,
+        -1.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-1"
+    },
+    "six-bomb-fireball-v1.frame-04": {
+      "rect": [
+        560,
+        466,
+        271,
+        224
+      ],
+      "trimOffset": [
+        132,
+        144
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        11.5,
+        0.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-1"
+    },
+    "six-bomb-fireball-v1.frame-05": {
+      "rect": [
+        284,
+        472,
+        272,
+        228
+      ],
+      "trimOffset": [
+        131,
+        141
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        11.0,
+        1.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-1"
+    },
+    "six-bomb-fireball-v1.frame-06": {
+      "rect": [
+        283,
+        707,
+        274,
+        229
+      ],
+      "trimOffset": [
+        129,
+        140
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        10.0,
+        1.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-1"
+    },
+    "six-bomb-fireball-v1.frame-07": {
+      "rect": [
+        2,
+        707,
+        277,
+        229
+      ],
+      "trimOffset": [
+        126,
+        140
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        8.5,
+        1.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-1"
+    },
+    "six-bomb-fireball-v1.frame-08": {
+      "rect": [
+        2,
+        472,
+        278,
+        231
+      ],
+      "trimOffset": [
+        125,
+        138
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        8.0,
+        2.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-1"
+    },
+    "six-bomb-fireball-v1.frame-09": {
+      "rect": [
+        574,
+        718,
+        278,
+        233
+      ],
+      "trimOffset": [
+        125,
+        135
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        8.0,
+        4.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-0"
+    },
+    "six-bomb-fireball-v1.frame-10": {
+      "rect": [
+        574,
+        481,
+        280,
+        233
+      ],
+      "trimOffset": [
+        123,
+        135
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        7.0,
+        4.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-0"
+    },
+    "six-bomb-fireball-v1.frame-11": {
+      "rect": [
+        289,
+        722,
+        281,
+        233
+      ],
+      "trimOffset": [
+        122,
+        135
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        6.5,
+        4.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-0"
+    },
+    "six-bomb-fireball-v1.frame-12": {
+      "rect": [
+        289,
+        244,
+        281,
+        233
+      ],
+      "trimOffset": [
+        122,
+        135
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        6.5,
+        4.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-0"
+    },
+    "six-bomb-fireball-v1.frame-13": {
+      "rect": [
+        288,
+        485,
+        282,
+        233
+      ],
+      "trimOffset": [
+        121,
+        135
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        6.0,
+        4.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-0"
+    },
+    "six-bomb-fireball-v1.frame-14": {
+      "rect": [
+        577,
+        2,
+        283,
+        231
+      ],
+      "trimOffset": [
+        120,
+        137
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.5,
+        3.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-1"
+    },
+    "six-bomb-fireball-v1.frame-15": {
+      "rect": [
+        2,
+        725,
+        283,
+        234
+      ],
+      "trimOffset": [
+        120,
+        135
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.5,
+        4.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-0"
+    },
+    "six-bomb-fireball-v1.frame-16": {
+      "rect": [
+        2,
+        244,
+        283,
+        237
+      ],
+      "trimOffset": [
+        120,
+        132
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.5,
+        5.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-0"
+    },
+    "six-bomb-fireball-v1.frame-17": {
+      "rect": [
+        2,
+        2,
+        281,
+        238
+      ],
+      "trimOffset": [
+        122,
+        131
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        6.5,
+        6.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-0"
+    },
+    "six-bomb-fireball-v1.frame-18": {
+      "rect": [
+        571,
+        2,
+        279,
+        238
+      ],
+      "trimOffset": [
+        124,
+        130
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        7.5,
+        7.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-0"
+    },
+    "six-bomb-fireball-v1.frame-19": {
+      "rect": [
+        287,
+        2,
+        280,
+        238
+      ],
+      "trimOffset": [
+        123,
+        131
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        7.0,
+        6.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-0"
+    },
+    "six-bomb-fireball-v1.frame-20": {
+      "rect": [
+        2,
+        485,
+        282,
+        236
+      ],
+      "trimOffset": [
+        121,
+        132
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        6.0,
+        6.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-0"
+    },
+    "six-bomb-fireball-v1.frame-21": {
+      "rect": [
+        574,
+        244,
+        281,
+        233
+      ],
+      "trimOffset": [
+        122,
+        135
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        6.5,
+        4.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-0"
+    },
+    "six-bomb-fireball-v1.frame-22": {
+      "rect": [
+        290,
+        2,
+        283,
+        231
+      ],
+      "trimOffset": [
+        120,
+        137
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.5,
+        3.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-1"
+    },
+    "six-bomb-fireball-v1.frame-23": {
+      "rect": [
+        2,
+        237,
+        283,
+        231
+      ],
+      "trimOffset": [
+        120,
+        137
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.5,
+        3.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-1"
+    },
+    "six-bomb-fireball-v1.frame-24": {
+      "rect": [
+        2,
+        2,
+        284,
+        231
+      ],
+      "trimOffset": [
+        119,
+        137
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.0,
+        3.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-1"
+    },
+    "six-bomb-fireball-v1.frame-25": {
+      "rect": [
+        555,
+        225,
+        284,
+        217
+      ],
+      "trimOffset": [
+        119,
+        150
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.0,
+        -2.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-2"
+    },
+    "six-bomb-fireball-v1.frame-26": {
+      "rect": [
+        2,
+        451,
+        284,
+        216
+      ],
+      "trimOffset": [
+        119,
+        152
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.0,
+        -4.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-2"
+    },
+    "six-bomb-fireball-v1.frame-27": {
+      "rect": [
+        578,
+        446,
+        284,
+        213
+      ],
+      "trimOffset": [
+        118,
+        154
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        4.0,
+        -4.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-2"
+    },
+    "six-bomb-fireball-v1.frame-28": {
+      "rect": [
+        568,
+        665,
+        284,
+        214
+      ],
+      "trimOffset": [
+        118,
+        153
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        4.0,
+        -4.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-2"
+    },
+    "six-bomb-fireball-v1.frame-29": {
+      "rect": [
+        290,
+        446,
+        284,
+        215
+      ],
+      "trimOffset": [
+        118,
+        152
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        4.0,
+        -3.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-2"
+    },
+    "six-bomb-fireball-v1.frame-30": {
+      "rect": [
+        2,
+        671,
+        282,
+        216
+      ],
+      "trimOffset": [
+        120,
+        151
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.0,
+        -3.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-2"
+    },
+    "six-bomb-fireball-v1.frame-31": {
+      "rect": [
+        2,
+        230,
+        281,
+        217
+      ],
+      "trimOffset": [
+        121,
+        150
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.5,
+        -2.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-2"
+    },
+    "six-bomb-fireball-v1.frame-32": {
+      "rect": [
+        272,
+        2,
+        279,
+        223
+      ],
+      "trimOffset": [
+        123,
+        143
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        6.5,
+        1.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-2"
+    },
+    "six-bomb-fireball-v1.frame-33": {
+      "rect": [
+        555,
+        2,
+        276,
+        219
+      ],
+      "trimOffset": [
+        126,
+        148
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        8.0,
+        -1.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-2"
+    },
+    "six-bomb-fireball-v1.frame-34": {
+      "rect": [
+        288,
+        671,
+        276,
+        216
+      ],
+      "trimOffset": [
+        126,
+        151
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        8.0,
+        -3.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-2"
+    },
+    "six-bomb-fireball-v1.frame-35": {
+      "rect": [
+        2,
+        2,
+        272,
+        157
+      ],
+      "trimOffset": [
+        130,
+        210
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        10.0,
+        -32.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-3"
+    },
+    "six-bomb-fireball-v1.frame-36": {
+      "rect": [
+        278,
+        2,
+        262,
+        155
+      ],
+      "trimOffset": [
+        140,
+        210
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.0,
+        -31.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-3"
+    },
+    "six-bomb-fireball-v1.frame-37": {
+      "rect": [
+        287,
+        229,
+        262,
+        155
+      ],
+      "trimOffset": [
+        140,
+        210
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.0,
+        -31.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-2"
+    },
+    "six-bomb-fireball-v1.frame-38": {
+      "rect": [
+        544,
+        2,
+        261,
+        155
+      ],
+      "trimOffset": [
+        141,
+        210
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.5,
+        -31.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-3"
+    },
+    "six-bomb-fireball-v1.frame-39": {
+      "rect": [
+        278,
+        161,
+        260,
+        153
+      ],
+      "trimOffset": [
+        141,
+        211
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.0,
+        -31.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-3"
+    },
+    "six-bomb-fireball-v1.frame-40": {
+      "rect": [
+        259,
+        891,
+        259,
+        122
+      ],
+      "trimOffset": [
+        142,
+        241
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.5,
+        -46.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-2"
+    },
+    "six-bomb-fireball-v1.frame-41": {
+      "rect": [
+        522,
+        891,
+        260,
+        119
+      ],
+      "trimOffset": [
+        142,
+        241
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        16.0,
+        -44.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-2"
+    },
+    "six-bomb-fireball-v1.frame-42": {
+      "rect": [
+        2,
+        163,
+        260,
+        118
+      ],
+      "trimOffset": [
+        142,
+        242
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        16.0,
+        -45.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-3"
+    },
+    "six-bomb-fireball-v1.frame-43": {
+      "rect": [
+        2,
+        285,
+        257,
+        118
+      ],
+      "trimOffset": [
+        143,
+        242
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.5,
+        -45.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-3"
+    },
+    "six-bomb-fireball-v1.frame-44": {
+      "rect": [
+        542,
+        161,
+        255,
+        118
+      ],
+      "trimOffset": [
+        144,
+        242
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.5,
+        -45.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-3"
+    },
+    "six-bomb-fireball-v1.frame-45": {
+      "rect": [
+        2,
+        891,
+        253,
+        124
+      ],
+      "trimOffset": [
+        145,
+        242
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.5,
+        -48.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-2"
+    },
+    "six-bomb-fireball-v1.frame-46": {
+      "rect": [
+        542,
+        283,
+        244,
+        115
+      ],
+      "trimOffset": [
+        145,
+        244
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        11.0,
+        -45.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-3"
+    },
+    "six-bomb-fireball-v1.frame-47": {
+      "rect": [
+        263,
+        318,
+        240,
+        113
+      ],
+      "trimOffset": [
+        146,
+        245
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        10.0,
+        -45.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-3"
+    },
+    "six-bomb-fireball-v1.frame-48": {
+      "rect": [
+        809,
+        2,
+        206,
+        111
+      ],
+      "trimOffset": [
+        180,
+        246
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        27.0,
+        -45.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-3"
+    },
+    "six-bomb-fireball-v1.frame-49": {
+      "rect": [
+        809,
+        117,
+        196,
+        110
+      ],
+      "trimOffset": [
+        183,
+        246
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        25.0,
+        -45.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-3"
+    },
+    "six-bomb-fireball-v1.frame-50": {
+      "rect": [
+        809,
+        117,
+        196,
+        110
+      ],
+      "trimOffset": [
+        183,
+        246
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        25.0,
+        -45.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-3"
+    },
+    "six-bomb-fireball-v1.frame-51": {
+      "rect": [
+        809,
+        117,
+        196,
+        110
+      ],
+      "trimOffset": [
+        183,
+        246
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        25.0,
+        -45.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-3"
+    },
+    "six-bomb-fireball-v1.frame-52": {
+      "rect": [
+        809,
+        117,
+        196,
+        110
+      ],
+      "trimOffset": [
+        183,
+        246
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        25.0,
+        -45.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-3"
+    },
+    "six-bomb-fireball-v1.frame-53": {
+      "rect": [
+        859,
+        2,
+        159,
+        108
+      ],
+      "trimOffset": [
+        192,
+        247
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.5,
+        -45.0
+      ],
+      "page": "six-bomb-fireball-v1.sheet-0"
+    },
+    "six-bomb-fireball-v1.frame-54": {
+      "rect": [
+        854,
+        2,
+        1,
+        1
+      ],
+      "trimOffset": [
+        0,
+        0
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        -255.5,
+        255.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-0"
+    },
+    "six-bomb-fireball-v1.frame-55": {
+      "rect": [
+        854,
+        2,
+        1,
+        1
+      ],
+      "trimOffset": [
+        0,
+        0
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        -255.5,
+        255.5
+      ],
+      "page": "six-bomb-fireball-v1.sheet-0"
+    }
+  },
+  "sprites": {},
+  "sequences": {
+    "six-bomb-fireball-v1.fireball": [
+      "six-bomb-fireball-v1.frame-00",
+      "six-bomb-fireball-v1.frame-01",
+      "six-bomb-fireball-v1.frame-02",
+      "six-bomb-fireball-v1.frame-03",
+      "six-bomb-fireball-v1.frame-04",
+      "six-bomb-fireball-v1.frame-05",
+      "six-bomb-fireball-v1.frame-06",
+      "six-bomb-fireball-v1.frame-07",
+      "six-bomb-fireball-v1.frame-08",
+      "six-bomb-fireball-v1.frame-09",
+      "six-bomb-fireball-v1.frame-10",
+      "six-bomb-fireball-v1.frame-11",
+      "six-bomb-fireball-v1.frame-12",
+      "six-bomb-fireball-v1.frame-13",
+      "six-bomb-fireball-v1.frame-14",
+      "six-bomb-fireball-v1.frame-15",
+      "six-bomb-fireball-v1.frame-16",
+      "six-bomb-fireball-v1.frame-17",
+      "six-bomb-fireball-v1.frame-18",
+      "six-bomb-fireball-v1.frame-19",
+      "six-bomb-fireball-v1.frame-20",
+      "six-bomb-fireball-v1.frame-21",
+      "six-bomb-fireball-v1.frame-22",
+      "six-bomb-fireball-v1.frame-23",
+      "six-bomb-fireball-v1.frame-24",
+      "six-bomb-fireball-v1.frame-25",
+      "six-bomb-fireball-v1.frame-26",
+      "six-bomb-fireball-v1.frame-27",
+      "six-bomb-fireball-v1.frame-28",
+      "six-bomb-fireball-v1.frame-29",
+      "six-bomb-fireball-v1.frame-30",
+      "six-bomb-fireball-v1.frame-31",
+      "six-bomb-fireball-v1.frame-32",
+      "six-bomb-fireball-v1.frame-33",
+      "six-bomb-fireball-v1.frame-34",
+      "six-bomb-fireball-v1.frame-35",
+      "six-bomb-fireball-v1.frame-36",
+      "six-bomb-fireball-v1.frame-37",
+      "six-bomb-fireball-v1.frame-38",
+      "six-bomb-fireball-v1.frame-39",
+      "six-bomb-fireball-v1.frame-40",
+      "six-bomb-fireball-v1.frame-41",
+      "six-bomb-fireball-v1.frame-42",
+      "six-bomb-fireball-v1.frame-43",
+      "six-bomb-fireball-v1.frame-44",
+      "six-bomb-fireball-v1.frame-45",
+      "six-bomb-fireball-v1.frame-46",
+      "six-bomb-fireball-v1.frame-47",
+      "six-bomb-fireball-v1.frame-48",
+      "six-bomb-fireball-v1.frame-49",
+      "six-bomb-fireball-v1.frame-50",
+      "six-bomb-fireball-v1.frame-51",
+      "six-bomb-fireball-v1.frame-52",
+      "six-bomb-fireball-v1.frame-53",
+      "six-bomb-fireball-v1.frame-54",
+      "six-bomb-fireball-v1.frame-55"
+    ]
+  }
+}

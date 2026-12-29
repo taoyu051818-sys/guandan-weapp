@@ -1,0 +1,127 @@
+{
+  "method": "lossless-PNG-and-JSON-minification",
+  "groups": [
+    {
+      "group": "plate-v2",
+      "sourcePackage": "PLATE_V2_PROGRAM_DELIVERY",
+      "before": 616316,
+      "after": 418069,
+      "files": [
+        {
+          "file": "LICENSE.txt",
+          "before": 435,
+          "after": 435,
+          "sourceSha256": "460175e6c1bc7fcc1fe9103650dc9895aec3fff0915561a626ade01d041264fa",
+          "sha256": "460175e6c1bc7fcc1fe9103650dc9895aec3fff0915561a626ade01d041264fa",
+          "verification": "unchanged"
+        },
+        {
+          "file": "LICENSE.txt.meta",
+          "before": 179,
+          "after": 179,
+          "sourceSha256": "702c4f6ca8f983bf411b68bb165316b3911cc961442540d6dd92fbecbce201d8",
+          "sha256": "702c4f6ca8f983bf411b68bb165316b3911cc961442540d6dd92fbecbce201d8",
+          "verification": "unchanged"
+        },
+        {
+          "file": "chick-sheet-0.png",
+          "before": 41783,
+          "after": 40256,
+          "sourceSha256": "ea8d82f6876489a4a1e0000a5967a1a6a634b93258c700af02aa50c96547b309",
+          "sha256": "e13760c5813646f895d500eb3e6ca0db130c42a5de2f50e44063f089f36277b5",
+          "verification": "exact-decoded-RGBA"
+        },
+        {
+          "file": "chick-sheet-0.png.meta",
+          "before": 997,
+          "after": 997,
+          "sourceSha256": "4965e1d28b6c101a6078ff42344136a0ca0fb4a3a84a7c11113fc88bff900118",
+          "sha256": "4965e1d28b6c101a6078ff42344136a0ca0fb4a3a84a7c11113fc88bff900118",
+          "verification": "unchanged"
+        },
+        {
+          "file": "core-sheet-0.png",
+          "before": 234553,
+          "after": 177617,
+          "sourceSha256": "96cfeb052838b6add59492889def3a3ec645e60b078c08b38e0d84b0f9562a94",
+          "sha256": "52eb7ecb97d8fb65928ecc5988e734ad3854f3c73870d63f81ca254a4570a97a",
+          "verification": "exact-decoded-RGBA"
+        },
+        {
+          "file": "core-sheet-0.png.meta",
+          "before": 996,
+          "after": 996,
+          "sourceSha256": "6452dcf1daa32dc8a26f49604b3bf2101d38a4546cfa056a2bb2c2dd931c3bb2",
+          "sha256": "6452dcf1daa32dc8a26f49604b3bf2101d38a4546cfa056a2bb2c2dd931c3bb2",
+          "verification": "unchanged"
+        },
+        {
+          "file": "plate-frame-map.json",
+          "before": 52379,
+          "after": 24877,
+          "sourceSha256": "0d07f8340bb4330af7a120aecb9ae872d2cd5afe1d319236b05804077c106bdb",
+          "sha256": "c7eb3596a8fc90eca38ecff9cce537b56bb9b658251ea6010cf0097304422abf",
+          "verification": "identical-JSON-values"
+        },
+        {
+          "file": "plate-frame-map.json.meta",
+          "before": 179,
+          "after": 179,
+          "sourceSha256": "63387c2f6ac86ef2e48c5fe937c849cf54484470a962954b629ccb528196f4b4",
+          "sha256": "63387c2f6ac86ef2e48c5fe937c849cf54484470a962954b629ccb528196f4b4",
+          "verification": "unchanged"
+        },
+        {
+          "file": "plate-runtime-manifest.json",
+          "before": 188804,
+          "after": 94414,
+          "sourceSha256": "69bf8635dc2585bfa25d704de1510dd927318035954a85441c88b6db6f28e545",
+          "sha256": "069a477ec7a56adf7926fcd663aa651e670ed09ad88b8a71f461e5071c392ed0",
+          "verification": "identical-JSON-values"
+        },
+        {
+          "file": "plate-runtime-manifest.json.meta",
+          "before": 179,
+          "after": 179,
+          "sourceSha256": "6a254ef6d65b42fed0994158eb916995280ab4fae2926ce6f3d8cde678c4df20",
+          "sha256": "6a254ef6d65b42fed0994158eb916995280ab4fae2926ce6f3d8cde678c4df20",
+          "verification": "unchanged"
+        },
+        {
+          "file": "plate-title.png",
+          "before": 17791,
+          "after": 14331,
+          "sourceSha256": "196664345cc572e6796cd4542d99cca01a762936926ec7fc122d967a9d5be266",
+          "sha256": "57bb7661c8c755a717bce4c4933ee1dab37ae61ca43878bcf51c382fba4488e5",
+          "verification": "exact-decoded-RGBA"
+        },
+        {
+          "file": "plate-title.png.meta",
+          "before": 995,
+          "after": 995,
+          "sourceSha256": "e46b9c1c65ce0ed2e8c2e164271f1d4648b11b0f0a26225561fb5fe9740d6c65",
+          "sha256": "e46b9c1c65ce0ed2e8c2e164271f1d4648b11b0f0a26225561fb5fe9740d6c65",
+          "verification": "unchanged"
+        },
+        {
+          "file": "secondary-sheet-0.png",
+          "before": 80571,
+          "after": 66139,
+          "sourceSha256": "b7ff04f54c25a1c2dd54f3346ddabfe3516afecefcadc5c9dca79bfc2dc7fb4f",
+          "sha256": "0b3c1cdfbdddcada29481184098fd48308f46aa9db5a02bd2f91fc6ea83e90ec",
+          "verification": "exact-decoded-RGBA"
+        },
+        {
+          "file": "secondary-sheet-0.png.meta",
+          "before": 1001,
+          "after": 1001,
+          "sourceSha256": "b3b131f2cbc2ec5452bab63538ad17e12d779e2fa5345b9eb77cc99e2aa03b87",
+          "sha256": "b3b131f2cbc2ec5452bab63538ad17e12d779e2fa5345b9eb77cc99e2aa03b87",
+          "verification": "unchanged"
+        }
+      ]
+    }
+  ],
+  "before": 616316,
+  "after": 418069
+}

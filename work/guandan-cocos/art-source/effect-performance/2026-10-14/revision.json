@@ -1,0 +1,41 @@
+{
+  "purpose": "Single-owner latency and authored runtime optimization; original artwork and time unchanged",
+  "files": [
+    {
+      "path": "assets/scripts/effects/EffectPlaybackCoordinator.ts",
+      "archive": "art-source/effect-performance/2026-10-14/before/EffectPlaybackCoordinator.ts",
+      "sha256": "ba45175615c6a9aaad8f344c6d4e70978fbead59fd4e1b4c73495be4f8a00b84",
+      "currentSha256": "6311c5563c4265fafe1fffc279833ed2427f95476542e0f859ff595c610f9698"
+    },
+    {
+      "path": "assets/scripts/effects/EffectController.ts",
+      "archive": "art-source/effect-performance/2026-10-14/before/EffectController.ts",
+      "sha256": "ead29256608d7e154215d6e9f7227e15bf172877da44982b7e7938f841d9be2d",
+      "currentSha256": "de5e976b38a88cb305ea2d7e07ebfd53e0de2e231047bfba4c7c7620fc594184"
+    },
+    {
+      "path": "assets/scripts/effects/StraightFlushEffectRenderer.ts",
+      "archive": "art-source/effect-performance/2026-10-14/before/StraightFlushEffectRenderer.ts",
+      "sha256": "b531dc5d03d64e832b8b00140a00a23c9819c339bef4915c6e7c01f2721b637c",
+      "currentSha256": "ee5f823408067a74cffbf72e16d140b65c45137a2ee49b7db8cb3a3686bed727"
+    },
+    {
+      "path": "assets/scripts/effects/authored/AuthoredEffectManifestValidator.ts",
+      "archive": "art-source/effect-performance/2026-10-14/before/authored/AuthoredEffectManifestValidator.ts",
+      "sha256": "05087262d86d808487ae826e97e0d58ae74d7744b25a0bc4759d98948d3a13bd",
+      "currentSha256": "2d3884fe318bd1c2a043e7d2c632ddfe7a66adef2c5189df5373fda57152cbdb"
+    },
+    {
+      "path": "assets/scripts/effects/authored/AuthoredEffectRuntime.ts",
+      "archive": "art-source/effect-performance/2026-10-14/before/authored/AuthoredEffectRuntime.ts",
+      "sha256": "dc1f5ec6cb5c21bad708297d345377bb095cd0bcf7d1e5403918cd0382b6a7ae",
+      "currentSha256": "2481a9ed22060eae824b96bdd3a81f9fdd4b69bf015c5d625b327d2ec9f378bf"
+    },
+    {
+      "path": "assets/scripts/development/ProgramEffectsPreview.ts",
+      "archive": "art-source/effect-performance/2026-10-14/before/development/ProgramEffectsPreview.ts",
+      "sha256": "a12cc87e89af90a27cc904f6d8e8c8739363dbfd6123d29a05fee0f37f0c1481",
+      "currentSha256": "953be8b3c774b686d7d3017954fc5313cafeb87686d7cad2463674653088beb2"
+    }
+  ]
+}

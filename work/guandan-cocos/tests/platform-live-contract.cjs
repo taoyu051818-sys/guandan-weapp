@@ -79,6 +79,14 @@ const close = runtime => new Promise(resolve => runtime.server.close(resolve))
 
     const profile = await gateways[0].auth.getProfile()
     assert.equal(profile.displayName, '契约玩家1')
+    assert.equal(await gateways[0].matchmaking.getActive(), null)
+    const retainedQueue = await gateways[0].matchmaking.joinQueue('quick')
+    assert.deepEqual(await gateways[0].matchmaking.getActive(), {
+      ticketId: retainedQueue.ticketId, roomKind: 'match', queueId: 'quick', status: 'matching',
+    }, 'real HTTP lookup exposes the old queue for a different quick-start mode')
+    assert.equal(await gateways[1].matchmaking.getActive(), null, 'another authenticated account sees only its own active match')
+    await gateways[0].matchmaking.cancel(retainedQueue.ticketId)
+    assert.equal(await gateways[0].matchmaking.getActive(), null)
     assert.equal((await gateways[0].wallet.getWallet()).points, 10_000)
 
     // Send the real Cocos form's complete settings through HTTP, not just the server normalizer.

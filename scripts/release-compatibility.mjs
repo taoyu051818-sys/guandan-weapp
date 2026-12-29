@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 // Major contract versions, not feature-open switches. Bump on incompatible changes.
-export const requiredContracts = Object.freeze({ lobbyServices: 1, messages: 1, feedback: 1 })
+export const requiredContracts = Object.freeze({ lobbyServices: 1, messages: 1, feedback: 1, matchmakingRecovery: 1 })
 
 export function validateApiBase (value, allowLoopback = false) {
   const url = new URL(value)
@@ -26,7 +26,7 @@ export async function verifyCompatibility (base, { fetcher = fetch, allowLoopbac
   }
   const capabilities = await get('/api/v1/capabilities')
   for (const [name, version] of Object.entries(requiredContracts)) assert.equal(capabilities?.contracts?.[name], version, `Incompatible contract: ${name}`)
-  for (const id of Object.keys(requiredContracts).filter(id => id !== 'lobbyServices').concat('membership')) {
+  for (const id of ['messages', 'feedback', 'membership']) {
     const notice = await get(`/api/v1/lobby/services/${id}`)
     assert.ok(notice?.id === id && ['open', 'closed', 'maintenance'].includes(notice.status) &&
       typeof notice.title === 'string' && notice.title.trim() && notice.title.length <= 40 &&

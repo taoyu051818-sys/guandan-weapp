@@ -1,0 +1,2379 @@
+{
+  "schemaVersion": 1,
+  "effectId": "sample-effect",
+  "designWidth": 1280,
+  "designHeight": 720,
+  "fps": 30,
+  "totalFrames": 34,
+  "durationMs": 1133.3333333333333,
+  "coordinateSpace": "impact-local",
+  "layers": [
+    {
+      "id": "static",
+      "kind": "sprite",
+      "runtime": true,
+      "order": 40,
+      "enabledQualities": [
+        "full",
+        "reduced"
+      ],
+      "contentSize": [
+        64,
+        48
+      ],
+      "anchor": [
+        0.1875,
+        0.8333333333333334
+      ],
+      "startFrame": 0,
+      "endFrame": 34,
+      "samples": [
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        }
+      ],
+      "assetId": "mock.sprite"
+    },
+    {
+      "id": "sequence",
+      "kind": "sequence",
+      "runtime": true,
+      "order": 20,
+      "enabledQualities": [
+        "full",
+        "reduced"
+      ],
+      "contentSize": [
+        64,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "startFrame": 0,
+      "endFrame": 34,
+      "samples": [
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 2
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 3
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 5
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 6
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 8
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 8
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 8
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 5
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 3
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 2
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        },
+        {
+          "position": [
+            30,
+            -3
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true,
+          "sourceFrame": 0
+        }
+      ],
+      "sequenceId": "mock.sequence"
+    },
+    {
+      "id": "fade",
+      "kind": "sprite",
+      "runtime": true,
+      "order": 10,
+      "enabledQualities": [
+        "full"
+      ],
+      "contentSize": [
+        64,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "startFrame": 0,
+      "endFrame": 34,
+      "samples": [
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 7.727272727272727,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 15.454545454545453,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 23.18181818181818,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 30.909090909090857,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 38.63636363636376,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 46.36363636363642,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 54.090909090909065,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 61.81818181818171,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 69.54545454545462,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 77.27272727272727,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 84.99999999999991,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 92.72727272727283,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 100.45454545454545,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 108.18181818181813,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 115.90909090909103,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 123.63636363636368,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 131.36363636363632,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 139.09090909090898,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 146.81818181818187,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 154.54545454545453,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 162.27272727272717,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 170.00000000000009,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 177.72727272727275,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 185.4545454545454,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 193.18181818181827,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 200.9090909090909,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 208.6363636363636,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 216.36363636363626,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 224.09090909090915,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 231.8181818181818,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 239.54545454545445,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 247.27272727272737,
+          "visible": true
+        },
+        {
+          "position": [
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "rotationDeg": 0,
+          "opacity": 255,
+          "visible": true
+        }
+      ],
+      "assetId": "mock.sprite"
+    },
+    {
+      "id": "move",
+      "kind": "sprite",
+      "runtime": true,
+      "order": 30,
+      "enabledQualities": [
+        "full",
+        "reduced"
+      ],
+      "contentSize": [
+        64,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "startFrame": 0,
+      "endFrame": 34,
+      "samples": [
+        {
+          "position": [
+            -427.02985310043783,
+            137.6454232732441
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -424.91730915040944,
+            134.75779481450462
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -422.80097540833265,
+            131.86501394768715
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -420.6923208801368,
+            128.9826706641438
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -418.57986314419503,
+            126.09516094430845
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -416.4673557252164,
+            123.20758179675025
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -414.35473041636806,
+            120.31984337424151
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -412.24214865425347,
+            117.43215995520396
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -410.12637398820704,
+            114.54014086218669
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -408.01076692117937,
+            111.64835016127185
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -405.89791607926736,
+            108.76030155911033
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -403.7877564423387,
+            105.87591516229881
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -401.67854342356605,
+            102.99281662995887
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -399.56732768217813,
+            100.10699015118084
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -397.45467562928843,
+            97.21921071073018
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -395.342290798526,
+            94.33179743856746
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -393.2302027177592,
+            91.44479071119537
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -391.118196053675,
+            88.55789619733741
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -389.00597563314284,
+            85.67071042587605
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -386.89332713485,
+            82.78294043468225
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -384.7802822265052,
+            79.89462949527487
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -382.66729893790153,
+            77.00640449745367
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -380.55719944161655,
+            74.12210058745111
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -378.4485873040908,
+            71.23981492297949
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -376.33802642207024,
+            68.35488144803114
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -374.2239154918689,
+            65.46512545131517
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -372.1072568912277,
+            62.571900875944806
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -369.99227818710943,
+            59.680962759035225
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -367.8798981128459,
+            56.79355611740067
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -365.7673687277626,
+            53.905947251629584
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -363.657119728293,
+            51.02143832796247
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -361.5475068804334,
+            48.13779517867104
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -359.4297648803108,
+            45.24309970640951
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        },
+        {
+          "position": [
+            -357.3172864194301,
+            42.355559978421155
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 255,
+          "visible": true
+        }
+      ],
+      "assetId": "mock.sprite"
+    },
+    {
+      "id": "null-marker",
+      "kind": "null",
+      "runtime": true,
+      "order": 0,
+      "enabledQualities": [
+        "full",
+        "reduced"
+      ],
+      "contentSize": [
+        100,
+        100
+      ],
+      "anchor": [
+        0,
+        1
+      ],
+      "startFrame": 0,
+      "endFrame": 34,
+      "samples": [
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        },
+        {
+          "position": [
+            -530,
+            217
+          ],
+          "scale": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "rotationDeg": -14.999999999999998,
+          "opacity": 0,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "impact",
+      "frame": 6
+    },
+    {
+      "name": "finish-marker",
+      "frame": 34
+    }
+  ]
+}

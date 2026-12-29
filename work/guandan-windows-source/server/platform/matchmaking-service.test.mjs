@@ -5,6 +5,63 @@ import { FriendRoomService } from './friend-room-service.js'
 import { MatchmakingService } from './matchmaking-service.js'
 import { createInitialRating } from './rating.js'
 import { createEmptyPlatformState, MemoryPlatformStore } from './storage.js'
+import { lifecycleFixture } from './platform-lifecycle-test-fixture.mjs'
+import { createServer } from 'node:http'
+import { createPlatformHttpHandler } from './http.js'
+
+// Reproduce a cold restart with an abandoned quick queue and a different
+// quick-start mode. Active lookup must expose the old queue without joining twice.
+const retained = lifecycleFixture(3)
+assert.equal(await retained.service.getActiveMatch('u0'), null)
+const retainedQueue = await retained.service.joinMatch('u0', { mode: 'quick' })
+await retained.restart()
+assert.equal(await retained.service.recoverActiveMatch('u0', { recoveryAttemptId: 'retained-recovery-attempt-0001' }), null)
+assert.deepEqual(await retained.service.getActiveMatch('u0'), {
+  ticketId: retainedQueue.matchId, status: 'matching', roomKind: 'match', queueId: 'quick',
+})
+await assert.rejects(retained.service.joinMatch('u0', { mode: 'classic_50' }), e => e.code === 'ALREADY_MATCHING')
+assert.equal(await retained.service.getActiveMatch('u1'), null, 'lookup cannot return another user\'s queue')
+await retained.service.cancelMatch('u0', retainedQueue.matchId)
+assert.equal(await retained.service.getActiveMatch('u0'), null, 'confirmed cancellation releases the old queue')
+const resumed = await retained.service.joinMatch('u0', { mode: 'classic_50' })
+retained.setTime(retained.now() + 60_000)
+const beforeWallet = await retained.store.read(s => s.wallets.u0)
+assert.deepEqual(await retained.service.getActiveMatch('u0'), {
+  ticketId: resumed.matchId, status: 'matched', roomKind: 'match', queueId: 'classic_50',
+})
+assert.ok(await retained.service.recoverActiveMatch('u0', { recoveryAttemptId: 'retained-recovery-attempt-0002' }), 'aged queue advances before issuing signed room recovery')
+assert.deepEqual(await retained.store.read(s => s.wallets.u0), beforeWallet, 'lookup never changes points')
+await retained.store.transaction(s => retained.service.markMatchPlaying(s, s.matches[resumed.matchId], retained.now()))
+retained.setTime(retained.now() + 100_000)
+assert.equal((await retained.service.getActiveMatch('u0')).status, 'playing', 'an expired entry ticket does not erase a playing match')
+const friend = await retained.service.createFriendRoom('u1', { entryAttemptId: 'retained-friend-attempt-0001' })
+assert.deepEqual(await retained.service.getActiveMatch('u1'), { ticketId: friend.matchId, roomKind: 'friend', status: 'matching' })
+
+const activeServer = createServer(createPlatformHttpHandler({ service: retained.service, now: retained.now, logger: { error () {} } }))
+await new Promise(resolve => activeServer.listen(0, '127.0.0.1', resolve))
+try {
+  const base = `http://127.0.0.1:${activeServer.address().port}/api/v1/match/active`
+  assert.equal((await fetch(base)).status, 401, 'active lookup requires authentication')
+  const { accessToken: token } = retained.service.accessTokens.issue('u2')
+  const response = await fetch(`${base}?userId=u0&matchId=${resumed.matchId}`, { headers: { authorization: `Bearer ${token}` } })
+  assert.equal(response.status, 200)
+  assert.equal((await response.json()).data.match, null, 'caller-controlled IDs cannot widen active lookup ownership')
+} finally { activeServer.closeAllConnections(); await new Promise(resolve => activeServer.close(resolve)) }
+
+const expiry = lifecycleFixture(1)
+await expiry.service.joinMatch('u0', { mode: 'quick' })
+expiry.setTime(expiry.now() + 3000)
+assert.equal((await expiry.service.getActiveMatch('u0')).status, 'matched')
+expiry.setTime(expiry.now() + 90_001)
+assert.equal(await expiry.service.getActiveMatch('u0'), null, 'expired, unstarted tables release their active index')
+
+const failing = lifecycleFixture(1)
+const waitingBeforeFault = await failing.service.joinMatch('u0', { mode: 'quick' })
+failing.setTime(failing.now() + 60_000)
+failing.store.failNext = true
+await assert.rejects(failing.service.getActiveMatch('u0'), /synthetic persist failure/)
+assert.equal(await failing.store.read(s => s.matches[waitingBeforeFault.matchId].status), 'matching', 'failed preflight cannot publish uncommitted room assignments')
+assert.equal((await failing.service.getActiveMatch('u0')).status, 'matched', 'the same queue can advance on retry after persistence recovers')
 
 let now = 1_700_000_000_000
 const state = createEmptyPlatformState()

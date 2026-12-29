@@ -1,0 +1,934 @@
+{
+  "compression": "lossless RGBA crop + duplicate reuse + PNG optimization; original timing/canvas retained",
+  "groups": [
+    {
+      "group": "triple-with-pair",
+      "frames": 36,
+      "uniqueVisibleFrames": 26,
+      "originalPngBytes": 711585,
+      "atlasPngBytes": 558238,
+      "runtimeBytes": 560686,
+      "savedPercent": 21.21,
+      "originalDecodedRgbaBytes": 18874368,
+      "atlasDecodedRgbaBytes": 6291456,
+      "pages": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "verification": "all timeline frames: exact alpha and visible RGBA pixels",
+      "sources": [
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00000.png",
+          "sha256": "0e5720f772d7ecb78104836206ad43f6be6a1a1e39bcac57dda14448abbdc310",
+          "bytes": 657
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00001.png",
+          "sha256": "0e5720f772d7ecb78104836206ad43f6be6a1a1e39bcac57dda14448abbdc310",
+          "bytes": 657
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00002.png",
+          "sha256": "0e5720f772d7ecb78104836206ad43f6be6a1a1e39bcac57dda14448abbdc310",
+          "bytes": 657
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00003.png",
+          "sha256": "0e5720f772d7ecb78104836206ad43f6be6a1a1e39bcac57dda14448abbdc310",
+          "bytes": 657
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00004.png",
+          "sha256": "0ec38d09e4380ba0c21db5faf7fcabdaa942f1cfe633e29f548a6d68d29ead39",
+          "bytes": 10820
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00005.png",
+          "sha256": "9481902626ce385e32d21a97a5cb590303d0cbe9a8b15fc859ac491727412c79",
+          "bytes": 16134
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00006.png",
+          "sha256": "26272ec3d226d04d47746c383a048f61f96bf8d2653ea76ae6b91cb07ac784ef",
+          "bytes": 29231
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00007.png",
+          "sha256": "b1dc7c56c78a1ff822083f5ae34c6ef4a056a32b255eb5294a021f23b12761d0",
+          "bytes": 33980
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00008.png",
+          "sha256": "de0b6643a1ca78cad1346565afb4c1d1815c4af6d9ed9db3e5f7e330b8609b73",
+          "bytes": 39701
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00009.png",
+          "sha256": "0c41e1c125c67b049bc138aab3b339d050225cefb4aca1e391ce51c0c4503874",
+          "bytes": 42052
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00010.png",
+          "sha256": "9d1ac2ac111c5a765515b93bddb1d1cb772c3939a16de5de0956ec06e158165e",
+          "bytes": 44751
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00011.png",
+          "sha256": "019b8ff5cc07030a214a506706c5c873c8d2dab0a030923aa5708d82c53b29a3",
+          "bytes": 45072
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00012.png",
+          "sha256": "33869a08f76d08bcdcca0dda3c29af011d49ee3ce66dc43355f2d20fa14889a3",
+          "bytes": 45526
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00013.png",
+          "sha256": "be775cd1bdfc12ffe685b361db833c940c128ddb858c3c44db37b24e394f020b",
+          "bytes": 45155
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00014.png",
+          "sha256": "0a29d3579ab535fd976b2d4838f76c9a66602ee5f632801caa58c249935ad1ae",
+          "bytes": 40859
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00015.png",
+          "sha256": "8ed5d09d10eaa344960449e74a2ca49c89c4562bf50a992e05711a27f7c23e5d",
+          "bytes": 35910
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00016.png",
+          "sha256": "9a4d2721ccea76c33df6395e0d38e26eb7253e5ef8221915fe252db8a2e60143",
+          "bytes": 32731
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00017.png",
+          "sha256": "3003ee0f81e0a841315327d6eace70814fe73b73f03654ac54891ba00cfd2d65",
+          "bytes": 30252
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00018.png",
+          "sha256": "897bcca9dd3cbd6476bef693d51d44106f3bbd9158a8d3946b8b64bc6b4bc611",
+          "bytes": 22988
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00019.png",
+          "sha256": "c423f167ef908a4a63218d4e1c1a80fe095f274da675e0c03b39790b35aef4d3",
+          "bytes": 15018
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00020.png",
+          "sha256": "6d0ce5edcd6d8ebf049e44e105ee0672cf5cb752abc4388d47d75a156ab3fda0",
+          "bytes": 12833
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00021.png",
+          "sha256": "6d0ce5edcd6d8ebf049e44e105ee0672cf5cb752abc4388d47d75a156ab3fda0",
+          "bytes": 12833
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00022.png",
+          "sha256": "6d0ce5edcd6d8ebf049e44e105ee0672cf5cb752abc4388d47d75a156ab3fda0",
+          "bytes": 12833
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00023.png",
+          "sha256": "6d0ce5edcd6d8ebf049e44e105ee0672cf5cb752abc4388d47d75a156ab3fda0",
+          "bytes": 12833
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00024.png",
+          "sha256": "6d0ce5edcd6d8ebf049e44e105ee0672cf5cb752abc4388d47d75a156ab3fda0",
+          "bytes": 12833
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00025.png",
+          "sha256": "6d0ce5edcd6d8ebf049e44e105ee0672cf5cb752abc4388d47d75a156ab3fda0",
+          "bytes": 12833
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00026.png",
+          "sha256": "1028c346c27abc830e2159b40440f0e8bbb5c45e1ab431ada9618149cd2ad576",
+          "bytes": 12958
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00027.png",
+          "sha256": "e377417072d77f327854c5b00b2bf2ac040eebfe21596f42294aced10eeaa38d",
+          "bytes": 13168
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00028.png",
+          "sha256": "84196b2dd8a68bc596c546ccb57974fbd4c2e364090b8bdef781e9e9885b2be7",
+          "bytes": 13202
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00029.png",
+          "sha256": "2de5dbf4fbd8a51ab3ffa00e36c93c82bfa5c1249a3478bc31c7d0196a816d3a",
+          "bytes": 12889
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00030.png",
+          "sha256": "82f51b8ccab546973b4b2becebab60b83c6ff1bd8a0d4d0152213380a3444794",
+          "bytes": 12294
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00031.png",
+          "sha256": "948481f51312315c34d91ec7d913c98e0f92671da1e18cdcdac5c233b37a42c1",
+          "bytes": 11831
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00032.png",
+          "sha256": "305d083c7e979e53836f392d056e71586870f687c32bdb87707ba7d426cc4358",
+          "bytes": 11000
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00033.png",
+          "sha256": "012ee2ef7bacf8ba3b1b994cf77bb7b4d9cc4281368badf62fb23d4befc8cb75",
+          "bytes": 9331
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00034.png",
+          "sha256": "a30dfd9d46f734bb5f5c89c69e21e7d495dfb05aac96d4fa4ec63cb44fd2ed72",
+          "bytes": 4449
+        },
+        {
+          "path": "delivery_triple_with_pair_centerflow_v01/png_sequence/fx_triple_with_pair_centerflow_v01_00035.png",
+          "sha256": "0e5720f772d7ecb78104836206ad43f6be6a1a1e39bcac57dda14448abbdc310",
+          "bytes": 657
+        }
+      ]
+    },
+    {
+      "group": "plate",
+      "frames": 30,
+      "uniqueVisibleFrames": 20,
+      "originalPngBytes": 1740706,
+      "atlasPngBytes": 1168758,
+      "runtimeBytes": 1171316,
+      "savedPercent": 32.71,
+      "originalDecodedRgbaBytes": 66355200,
+      "atlasDecodedRgbaBytes": 13631488,
+      "pages": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "verification": "all timeline frames: exact alpha and visible RGBA pixels",
+      "sources": [
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0000.png",
+          "sha256": "61a8ec10b0ed4ab6fc7167ef42ca8ae5286c23eba04c1699ed864e33854aa10a",
+          "bytes": 6854
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0001.png",
+          "sha256": "c306ba851c3ca8388e95745898477ebaf42119c8508acb53e8439e499993bdb5",
+          "bytes": 29366
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0002.png",
+          "sha256": "ed2f2e7aff190351d065b4852e0095d7d663d3cb1d7648fc2c048c606083450e",
+          "bytes": 25928
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0003.png",
+          "sha256": "e54003a58a73fce72958de8473a83de1e33db0bca88570e00b8b11ff57e02cfb",
+          "bytes": 26495
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0004.png",
+          "sha256": "e54003a58a73fce72958de8473a83de1e33db0bca88570e00b8b11ff57e02cfb",
+          "bytes": 26495
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0005.png",
+          "sha256": "4ad44583875e66ed4b1f7da805ebc5cf6ff847ebebb3724c16a0d955924227dc",
+          "bytes": 62534
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0006.png",
+          "sha256": "0b54568b4eb43d0ac326444b1cbf7d8df7df80481a89e47dd7c743dbef48334f",
+          "bytes": 63064
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0007.png",
+          "sha256": "4ac33ba11100acbe9a57c475e48a78b4efac029bd9f8510b591606204ceef840",
+          "bytes": 66471
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0008.png",
+          "sha256": "2ea268e6fea565ae4b79324763a061aba7a269d0cc274a644355cf4685efb76a",
+          "bytes": 74241
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0009.png",
+          "sha256": "ec9e7632aeeef551cdee42e83a7060ca696d4c2022b78391ee4416b26fab9dfc",
+          "bytes": 77153
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0010.png",
+          "sha256": "0669d5e70b12bcdc836c1086d76edd2e47f884ace60ab41294d8d6341ae17f0f",
+          "bytes": 90442
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0011.png",
+          "sha256": "d6222c3481e7aad07bce8b1f7867bf2ef87e495f0cb423a9e6eb70947c955d75",
+          "bytes": 110777
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0012.png",
+          "sha256": "320309cca5b681e7d36816b988598aca8de092c617a539b3db0b0a8eff5364e3",
+          "bytes": 107033
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0013.png",
+          "sha256": "a70c64979aee79d45e988cdaba9ca6f8b844c93d3cbcfcccb5450fd998062699",
+          "bytes": 94989
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0014.png",
+          "sha256": "3c5537880b51bc0a48b83641528f20fadef33a4be0f53d53449b9c390ef03dbb",
+          "bytes": 88730
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0015.png",
+          "sha256": "f8cfa3d19fc3ab319a9ca2dd711df76a357ded62733e9bfdad7829c0c0fac70a",
+          "bytes": 79629
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0016.png",
+          "sha256": "c037407eba9accad07d2d0da7b09bc80ae476774e2528ac2a792d4a661580298",
+          "bytes": 63251
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0017.png",
+          "sha256": "931b533d8c1ff5ac3461eea1d3b020950db6150113fba442dc1f29d77db92686",
+          "bytes": 61874
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0018.png",
+          "sha256": "74059a64a1544864104db0df71eeb52b0143064248bf7b6a1082bd728cb0e334",
+          "bytes": 61590
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0019.png",
+          "sha256": "74059a64a1544864104db0df71eeb52b0143064248bf7b6a1082bd728cb0e334",
+          "bytes": 61590
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0020.png",
+          "sha256": "74059a64a1544864104db0df71eeb52b0143064248bf7b6a1082bd728cb0e334",
+          "bytes": 61590
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0021.png",
+          "sha256": "74059a64a1544864104db0df71eeb52b0143064248bf7b6a1082bd728cb0e334",
+          "bytes": 61590
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0022.png",
+          "sha256": "74059a64a1544864104db0df71eeb52b0143064248bf7b6a1082bd728cb0e334",
+          "bytes": 61590
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0023.png",
+          "sha256": "74059a64a1544864104db0df71eeb52b0143064248bf7b6a1082bd728cb0e334",
+          "bytes": 61590
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0024.png",
+          "sha256": "74059a64a1544864104db0df71eeb52b0143064248bf7b6a1082bd728cb0e334",
+          "bytes": 61590
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0025.png",
+          "sha256": "74059a64a1544864104db0df71eeb52b0143064248bf7b6a1082bd728cb0e334",
+          "bytes": 61590
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0026.png",
+          "sha256": "5ab0f463588c18c0b1b6c221031ec992fab85dd02c386dca9540195b32a19734",
+          "bytes": 60727
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0027.png",
+          "sha256": "be3db0df0ccbdf20d089ef97c5160d897f3f5953d4df84365d2c26f0840f1cea",
+          "bytes": 27347
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0028.png",
+          "sha256": "fd8347dd7a8bf0bdad57975ec9974c8552476a094cae08eab5460ab686664808",
+          "bytes": 2293
+        },
+        {
+          "path": "钢板_Plate_Final_Delivery/01_Runtime_Alpha_PNG/plate_0029.png",
+          "sha256": "fd8347dd7a8bf0bdad57975ec9974c8552476a094cae08eab5460ab686664808",
+          "bytes": 2293
+        }
+      ]
+    },
+    {
+      "group": "tap",
+      "frames": 104,
+      "uniqueVisibleFrames": 88,
+      "originalPngBytes": 737832,
+      "atlasPngBytes": 521916,
+      "runtimeBytes": 528343,
+      "savedPercent": 28.39,
+      "originalDecodedRgbaBytes": 109051904,
+      "atlasDecodedRgbaBytes": 4194304,
+      "pages": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "verification": "all timeline frames: exact alpha and visible RGBA pixels",
+      "sources": [
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/01_Spade/tap_01_spade_0001.png",
+          "sha256": "6a05a41f05da628c2d6d429738c688c9116b693de78ea68c4dad2648b772254f",
+          "bytes": 1165
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/01_Spade/tap_01_spade_0002.png",
+          "sha256": "5d020629cfccd2252e793063f01dcc152b29e2b158c61872e4c6a0d5ce09beb0",
+          "bytes": 5039
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/01_Spade/tap_01_spade_0003.png",
+          "sha256": "92370280c1b1d6b99f52d54e8670fefb4a7e08699daa14e0bf9949eea0d6f88a",
+          "bytes": 5866
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/01_Spade/tap_01_spade_0004.png",
+          "sha256": "ad5f2b6b47ddeeffe62926b5ef4367f6d2f5d729c4d4a8b53cc0154ae2650c93",
+          "bytes": 5909
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/01_Spade/tap_01_spade_0005.png",
+          "sha256": "384241fd2162c9200bb83e6b2555d60cc61091675390b5e9b712a63b7dc2411a",
+          "bytes": 5798
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/01_Spade/tap_01_spade_0006.png",
+          "sha256": "a1c7cc501f72bf9c3ef9676f4905b4a3c70bd45871f2636116b557994a76d01e",
+          "bytes": 5851
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/01_Spade/tap_01_spade_0007.png",
+          "sha256": "a145c0bb22e482d92eb42c164f6d5fd8fc7221a827cf47c0341fe23c11cc5a8b",
+          "bytes": 5688
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/01_Spade/tap_01_spade_0008.png",
+          "sha256": "6ddae7208ee0dd0e2241d37ca3a62ee0063a1a3afa224062d1de29f9f33d0f2b",
+          "bytes": 5637
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/01_Spade/tap_01_spade_0009.png",
+          "sha256": "957e5d64de5cd14509276edb815d6f41f57d6c953535a9eeef1c14c666e5961f",
+          "bytes": 5461
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/01_Spade/tap_01_spade_0010.png",
+          "sha256": "1a99c337a411fbc1e9d61def6de5347b245d54d2219cd73b12f98cbffc30b208",
+          "bytes": 5245
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/01_Spade/tap_01_spade_0011.png",
+          "sha256": "ae49f1faaadd82dbf3d3a00216d0b4ec139e86dbe47e50c93606270543fd6acf",
+          "bytes": 5003
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/01_Spade/tap_01_spade_0012.png",
+          "sha256": "246a8900208ed78912cf34f68b211026911d1b784bd78730b8da4d646219992f",
+          "bytes": 4777
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/01_Spade/tap_01_spade_0013.png",
+          "sha256": "6a05a41f05da628c2d6d429738c688c9116b693de78ea68c4dad2648b772254f",
+          "bytes": 1165
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/02_Heart/tap_02_heart_0001.png",
+          "sha256": "6a05a41f05da628c2d6d429738c688c9116b693de78ea68c4dad2648b772254f",
+          "bytes": 1165
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/02_Heart/tap_02_heart_0002.png",
+          "sha256": "e900db68042054bd5ff7dec47b386c4b62ece768439c9b040ca1421286527c3e",
+          "bytes": 4863
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/02_Heart/tap_02_heart_0003.png",
+          "sha256": "570ab5d3643351369fc905fd3edbf431295331e4f66fa03c4ccb0f7479f618ae",
+          "bytes": 5698
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/02_Heart/tap_02_heart_0004.png",
+          "sha256": "0309a44c087d094dfd3dc548cad22215e2703423b976d18c2a3ec2d9063b5201",
+          "bytes": 5743
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/02_Heart/tap_02_heart_0005.png",
+          "sha256": "4877009b2b24f20f721a2525ce7f1962e6b3dc58d2b151e5d37c3f89cc392454",
+          "bytes": 5582
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/02_Heart/tap_02_heart_0006.png",
+          "sha256": "292908ba087148f2551af4d880b4f601360838a9b79bedfb951376074cce9669",
+          "bytes": 5589
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/02_Heart/tap_02_heart_0007.png",
+          "sha256": "efc4846c2911a166a0f5e86c508b2c33f7c95be6c53b533e3a0f710025260fb5",
+          "bytes": 5467
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/02_Heart/tap_02_heart_0008.png",
+          "sha256": "ef4d6b52841a34298d524904abf4bbe768509641d182b2940191eb64244aa66c",
+          "bytes": 5354
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/02_Heart/tap_02_heart_0009.png",
+          "sha256": "4919208651f08c0a4bae9985864c0f1c7a229db6e922c84dd15e0ffba8da8c97",
+          "bytes": 5272
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/02_Heart/tap_02_heart_0010.png",
+          "sha256": "ab26642785f2a0790179bc19f9e04c5917b46757f0ecfb3953c17a415e7ab0b2",
+          "bytes": 5122
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/02_Heart/tap_02_heart_0011.png",
+          "sha256": "7489eddcaef6ddd279f974d82e293a41664bf39b8abe77a1e219e4abc51ae3b7",
+          "bytes": 5034
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/02_Heart/tap_02_heart_0012.png",
+          "sha256": "0c438c895164d7622938e69e087d2f50d5141f248f02ea9df267e133026608ff",
+          "bytes": 4585
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/02_Heart/tap_02_heart_0013.png",
+          "sha256": "6a05a41f05da628c2d6d429738c688c9116b693de78ea68c4dad2648b772254f",
+          "bytes": 1165
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/03_Club/tap_03_club_0001.png",
+          "sha256": "6a05a41f05da628c2d6d429738c688c9116b693de78ea68c4dad2648b772254f",
+          "bytes": 1165
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/03_Club/tap_03_club_0002.png",
+          "sha256": "1ca17ff65da615fe1803dc54fadb73d302d3a43969c29ddfe7f3471e2e9208a3",
+          "bytes": 5358
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/03_Club/tap_03_club_0003.png",
+          "sha256": "bd43743911c52b3f49f162923369af0c3d51364786b8bbdde9307453813eb241",
+          "bytes": 6327
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/03_Club/tap_03_club_0004.png",
+          "sha256": "12fcefb611d3e1d8c32ae928462c3cbfbcc1e2720c488be4a4a41d285dfd61bf",
+          "bytes": 6479
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/03_Club/tap_03_club_0005.png",
+          "sha256": "7aed762d9846b2a182e8b1857c0f518a3d8810ef47a3f7273c9af94dee58460b",
+          "bytes": 6227
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/03_Club/tap_03_club_0006.png",
+          "sha256": "073ebdf4dbf74f10a8de4f1d0bd6ed5a594263396883a29ef48b783252a05203",
+          "bytes": 6169
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/03_Club/tap_03_club_0007.png",
+          "sha256": "358e1fcbc5511b1b27fc7eeacbc43fa4a0c84cf1dc51c2206d5b53a17a6f1462",
+          "bytes": 6026
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/03_Club/tap_03_club_0008.png",
+          "sha256": "0b8bcd180264bdd83eec1d5951f9f6834bcec35c1e09a0a00f99f6bbee670b8f",
+          "bytes": 6029
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/03_Club/tap_03_club_0009.png",
+          "sha256": "7b884ffbf6b9393e6292e5a855320c8d1e422071b95a57c2427782a929aa49cb",
+          "bytes": 5930
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/03_Club/tap_03_club_0010.png",
+          "sha256": "6c874639aef20ae1a5258c9061a5000a26cb599ced4a47789c38492a72368972",
+          "bytes": 5669
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/03_Club/tap_03_club_0011.png",
+          "sha256": "cf6b08df8aaf63e8db6216a8ec0ee1febd178f50ec113fcd848635b297a00c09",
+          "bytes": 5507
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/03_Club/tap_03_club_0012.png",
+          "sha256": "4cc950f214ee9ba3f0679b4d81b4e5e722bd588b903123618169a6df4da4dab6",
+          "bytes": 5008
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/03_Club/tap_03_club_0013.png",
+          "sha256": "6a05a41f05da628c2d6d429738c688c9116b693de78ea68c4dad2648b772254f",
+          "bytes": 1165
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/04_Diamond/tap_04_diamond_0001.png",
+          "sha256": "6a05a41f05da628c2d6d429738c688c9116b693de78ea68c4dad2648b772254f",
+          "bytes": 1165
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/04_Diamond/tap_04_diamond_0002.png",
+          "sha256": "00e628fe6846c15fc53467b9d08c10a39329cf15a9bbbe213dd3f3f182fe26e5",
+          "bytes": 4485
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/04_Diamond/tap_04_diamond_0003.png",
+          "sha256": "897df044ee896bd4920ba31b6418907efb2f972d9a996319c76f39d4af3bf913",
+          "bytes": 5133
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/04_Diamond/tap_04_diamond_0004.png",
+          "sha256": "88b7ef4a882ad1451a306a97f9c80c633bdf61ca76145f4b1a8a0fa71c062dfd",
+          "bytes": 5195
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/04_Diamond/tap_04_diamond_0005.png",
+          "sha256": "bf4585111f1ebef6227f0d01e56238ccbd5cef6e761c0624582611bbc30360a0",
+          "bytes": 5235
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/04_Diamond/tap_04_diamond_0006.png",
+          "sha256": "e605be3140c9432a60645a8eb088cce7c23c835efe2c5dc0b5e05e01f8ac743e",
+          "bytes": 5172
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/04_Diamond/tap_04_diamond_0007.png",
+          "sha256": "32dd24c41932eb867029ad7204be0e312a00808bec25d5edba7f0c018d71003c",
+          "bytes": 5120
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/04_Diamond/tap_04_diamond_0008.png",
+          "sha256": "8a6f5275fef0aafcb25c76cf7e6eac3292074aa33b9c49845dea22927839fdaa",
+          "bytes": 4989
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/04_Diamond/tap_04_diamond_0009.png",
+          "sha256": "ddb07a1e7162b13d2e146959d3b21b8f439d83b4f0a37f3b38f671ac0bb5abba",
+          "bytes": 4846
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/04_Diamond/tap_04_diamond_0010.png",
+          "sha256": "b215438122c2d8c29b0c184708492b8fc06f1b8773b6cd4f596c60d583f0f5dd",
+          "bytes": 4678
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/04_Diamond/tap_04_diamond_0011.png",
+          "sha256": "8c201b276dc1bbb834fac8b5c2cd29bd7ba2217864cbefe027823e68397d8137",
+          "bytes": 4524
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/04_Diamond/tap_04_diamond_0012.png",
+          "sha256": "cfc391f71cd9a84b2814f11d0bbd3f0ec03644d0f95b65ed9fee998b89727059",
+          "bytes": 4254
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/04_Diamond/tap_04_diamond_0013.png",
+          "sha256": "6a05a41f05da628c2d6d429738c688c9116b693de78ea68c4dad2648b772254f",
+          "bytes": 1165
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/05_Fa/tap_05_fa_0001.png",
+          "sha256": "6a05a41f05da628c2d6d429738c688c9116b693de78ea68c4dad2648b772254f",
+          "bytes": 1165
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/05_Fa/tap_05_fa_0002.png",
+          "sha256": "41090c41bea9d7f9638762e23763064fc5e86ed5c75a34a1322b1142adec1a78",
+          "bytes": 11600
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/05_Fa/tap_05_fa_0003.png",
+          "sha256": "3a882169a29d7e4bf086ee1959668cdd48a7a0171cfb0276ee453219009a7ee8",
+          "bytes": 15878
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/05_Fa/tap_05_fa_0004.png",
+          "sha256": "a15976bcb68364df40e815dca4b3f0c8fa59dcc810f792c779f94ebdb9db90e5",
+          "bytes": 15563
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/05_Fa/tap_05_fa_0005.png",
+          "sha256": "00884a027b95ae73912882506e830b8790de3ffd59e3708840a7292aaa2dde95",
+          "bytes": 14433
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/05_Fa/tap_05_fa_0006.png",
+          "sha256": "8f287f46e233b1a96ebc697d70d09fbb88cf61bf39e2729281e26eb42e15b725",
+          "bytes": 14405
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/05_Fa/tap_05_fa_0007.png",
+          "sha256": "48dac846024cf9e9210c0d617f6321c98225c37158fed6d3692b6fd823f17a15",
+          "bytes": 14295
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/05_Fa/tap_05_fa_0008.png",
+          "sha256": "c858c1e31373779c64e653647b6a0c49cdceaf3fdc22f4132feac6042f7c309f",
+          "bytes": 14180
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/05_Fa/tap_05_fa_0009.png",
+          "sha256": "bb6e2fa1d88134429dd2e0752d231183068a5decf797c2b9274b9380b7bd5cfe",
+          "bytes": 13977
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/05_Fa/tap_05_fa_0010.png",
+          "sha256": "ebc21794e240e9ac29fc807fbf785a95e907233a7f9ea1bba6781ba57aa6e34b",
+          "bytes": 13611
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/05_Fa/tap_05_fa_0011.png",
+          "sha256": "ddecafe22431f86cad0b7573a15f353a42352d7abcfd41f43320a9b4db0288b0",
+          "bytes": 13009
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/05_Fa/tap_05_fa_0012.png",
+          "sha256": "32a591df0f80bb74aa68b7e7bdc3d98e211ad7385ec3aee47afd33b6e3f28b32",
+          "bytes": 12051
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/05_Fa/tap_05_fa_0013.png",
+          "sha256": "6a05a41f05da628c2d6d429738c688c9116b693de78ea68c4dad2648b772254f",
+          "bytes": 1165
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/06_Fu/tap_06_fu_0001.png",
+          "sha256": "6a05a41f05da628c2d6d429738c688c9116b693de78ea68c4dad2648b772254f",
+          "bytes": 1165
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/06_Fu/tap_06_fu_0002.png",
+          "sha256": "f671d0e767a8518ac3bd0dcf89b26844d347a660661f6b7500d2328be40ef7f2",
+          "bytes": 9492
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/06_Fu/tap_06_fu_0003.png",
+          "sha256": "8a580a512bf9ddc3ed06067a99b1c7595f7ba5cf667aa4ff394f62408db37c57",
+          "bytes": 12883
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/06_Fu/tap_06_fu_0004.png",
+          "sha256": "95d6c3ab4d02fe78d020c92ace1bc245bff2da85ba8542f1b3dbb633148784ec",
+          "bytes": 12434
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/06_Fu/tap_06_fu_0005.png",
+          "sha256": "579197888d44ef4d6a3e22e9db25ec20e5384be46625b2421766d9615b37b9ef",
+          "bytes": 12032
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/06_Fu/tap_06_fu_0006.png",
+          "sha256": "ea2b41986d0779bdb093477c032b448e3a174bd350741c2021886e06dda391ab",
+          "bytes": 12030
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/06_Fu/tap_06_fu_0007.png",
+          "sha256": "44743f744a37aad79613ca371eee81f3bd96a917e14275fc4f9a9f500eb2813c",
+          "bytes": 11961
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/06_Fu/tap_06_fu_0008.png",
+          "sha256": "572a8f1020c577ab179cba8e57a942d10e227ee62adb15f4d2ed3ef779cafe69",
+          "bytes": 11835
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/06_Fu/tap_06_fu_0009.png",
+          "sha256": "25637b1431b12e717b3768ee85732b2cd8bace3ecd60a67a0a58b3a387fccd8c",
+          "bytes": 11620
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/06_Fu/tap_06_fu_0010.png",
+          "sha256": "f154d90e2213dc961e331d9639745cbd98d9d79f38e9ab58040fddb63f89459f",
+          "bytes": 11434
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/06_Fu/tap_06_fu_0011.png",
+          "sha256": "7d4174ea4b9b87d71d8b56b465f69be5f0529074f7b4fb1375ab52fc9b312edf",
+          "bytes": 10842
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/06_Fu/tap_06_fu_0012.png",
+          "sha256": "88007597b0a0a558de7043f1ba60250d63682fa5f80081efd23cea59608e62f5",
+          "bytes": 10080
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/06_Fu/tap_06_fu_0013.png",
+          "sha256": "6a05a41f05da628c2d6d429738c688c9116b693de78ea68c4dad2648b772254f",
+          "bytes": 1165
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/07_Ji/tap_07_ji_0001.png",
+          "sha256": "6a05a41f05da628c2d6d429738c688c9116b693de78ea68c4dad2648b772254f",
+          "bytes": 1165
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/07_Ji/tap_07_ji_0002.png",
+          "sha256": "8dcbef2866071a529e863850cea3fa951f5230149d2751d1b6c7f74029ee459d",
+          "bytes": 6725
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/07_Ji/tap_07_ji_0003.png",
+          "sha256": "298613694d5c4c11dfb3ec3c3401a20da066eff0254694af8403297c2f640e48",
+          "bytes": 8601
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/07_Ji/tap_07_ji_0004.png",
+          "sha256": "878df8e97cdaf86b5196a0d21d05a5a8477a0bbdf116eef1b9b7f001e3d4eedf",
+          "bytes": 8474
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/07_Ji/tap_07_ji_0005.png",
+          "sha256": "baf5c97fd15f6db10e56b3a0dd7af480871434a18f915fd5714e050d99a645e8",
+          "bytes": 8177
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/07_Ji/tap_07_ji_0006.png",
+          "sha256": "a03bd439d74ba6430fb3997c2dce7ec278facedbaad26bd96d58f0071276fc0a",
+          "bytes": 8216
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/07_Ji/tap_07_ji_0007.png",
+          "sha256": "6de6a3ac65541c8bec05a74e24d376b8bd8680fd08bc6cdd906fa577c0b8b6aa",
+          "bytes": 8067
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/07_Ji/tap_07_ji_0008.png",
+          "sha256": "26cbdae795f956399b7c653f1ec761ae5bc49b556b11450d0c8ae0c7f90cc6aa",
+          "bytes": 8011
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/07_Ji/tap_07_ji_0009.png",
+          "sha256": "8d0506e0f3f37995eb5fdd46002b37d5eb7ba2a097d8d832b27c21ee5a61ed13",
+          "bytes": 7912
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/07_Ji/tap_07_ji_0010.png",
+          "sha256": "9e6b4ff27b5a4a0c404008bfda3d4935de25df1bd803d5e8e3d7398764fdc15b",
+          "bytes": 7705
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/07_Ji/tap_07_ji_0011.png",
+          "sha256": "9a999256a803bba7e657712501acec53a8b5561beb1423096f4ebdcd58a57dbd",
+          "bytes": 7149
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/07_Ji/tap_07_ji_0012.png",
+          "sha256": "5c0c0b26d8cc2188c4382a004114d5eaf16c0a5923656113dba7edacdbf1ac45",
+          "bytes": 6842
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/07_Ji/tap_07_ji_0013.png",
+          "sha256": "6a05a41f05da628c2d6d429738c688c9116b693de78ea68c4dad2648b772254f",
+          "bytes": 1165
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/08_Cai/tap_08_cai_0001.png",
+          "sha256": "6a05a41f05da628c2d6d429738c688c9116b693de78ea68c4dad2648b772254f",
+          "bytes": 1165
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/08_Cai/tap_08_cai_0002.png",
+          "sha256": "3c538e670dadd06da10148721d981de4a22eed02217270b073b5fbb999909010",
+          "bytes": 8800
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/08_Cai/tap_08_cai_0003.png",
+          "sha256": "92d292d9580a0e3ce48fefb93a6daae1496922a8950c0ba49a4c54e6f93780d0",
+          "bytes": 11804
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/08_Cai/tap_08_cai_0004.png",
+          "sha256": "95cae1f4b1b99cd058777cd4545b91f9af1ce24557d605e82335c5d3ad7fe7a9",
+          "bytes": 11715
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/08_Cai/tap_08_cai_0005.png",
+          "sha256": "e14bea71f32a4ed8f9bf503b3f86bfb63ae72a1729c84f3c80e514c39d6429c5",
+          "bytes": 11087
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/08_Cai/tap_08_cai_0006.png",
+          "sha256": "e4824d9eef4ea370f99fd296ddb39c9fa80417584572b1888bfbf6b6540c499e",
+          "bytes": 11089
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/08_Cai/tap_08_cai_0007.png",
+          "sha256": "28e6e6bb084838b33fc6774e9e2917756bcf0c18a6db6d4c792ffe48ba2493ab",
+          "bytes": 11017
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/08_Cai/tap_08_cai_0008.png",
+          "sha256": "edface933de8c9271a7cd930d06688f8c1fc4cff149af059b15dbc20cc64ffaf",
+          "bytes": 10842
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/08_Cai/tap_08_cai_0009.png",
+          "sha256": "5452b5896c643cc77b172006db5a58246648ac561421c76cb20fcf32b79f32ec",
+          "bytes": 10660
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/08_Cai/tap_08_cai_0010.png",
+          "sha256": "d91b32040c8c356bd74adda65aef2c436663bbbe387dc725d0975bbb953c5d37",
+          "bytes": 10544
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/08_Cai/tap_08_cai_0011.png",
+          "sha256": "52198bf084491de31a45d309cffd3436741bf24e0b62bd79200dbecadf855902",
+          "bytes": 9774
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/08_Cai/tap_08_cai_0012.png",
+          "sha256": "4667f92afd9333033f8a79cd44359107ef16af2e4654557393e3465faac3b951",
+          "bytes": 9393
+        },
+        {
+          "path": "Tap_Cycle_03_Final_Delivery/01_For_Developer/PNG_Sequence/08_Cai/tap_08_cai_0013.png",
+          "sha256": "6a05a41f05da628c2d6d429738c688c9116b693de78ea68c4dad2648b772254f",
+          "bytes": 1165
+        }
+      ]
+    }
+  ],
+  "originalPngBytes": 3190123,
+  "runtimeBytes": 2260345,
+  "savedPercent": 29.15
+}

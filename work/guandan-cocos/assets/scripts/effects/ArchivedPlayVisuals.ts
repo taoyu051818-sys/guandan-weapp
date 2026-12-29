@@ -1,10 +1,7 @@
 import { PlayType } from '../core/generated'
 
 export const COMMERCIAL_BOMB_EFFECT_KEYS = Object.freeze([
-  'bomb-small',
-  'bomb-medium',
   'bomb-large',
-  'six-bomb',
 ] as const)
 
 export type CommercialBombEffectKey = typeof COMMERCIAL_BOMB_EFFECT_KEYS[number]
@@ -89,8 +86,11 @@ const REJECTED_PLAY_TYPE_SET: ReadonlySet<PlayType> = new Set(
 export const isCommercialBombEffectKey = (key: string): key is CommercialBombEffectKey =>
   COMMERCIAL_BOMB_EFFECT_KEY_SET.has(key)
 
+// Superseded supplied art is archived even if someone tries to register its old key.
+export const RETIRED_PLAY_EFFECT_KEYS = Object.freeze(['bomb-medium', 'five-bomb-v3', 'bomb-small', 'six-bomb', 'authored-triple-with-pair-v1', 'authored-straight-v02', 'four-bomb-v06', 'authored-plate-v19'] as const)
+
 export const isRejectedNonCommercialEffectKey = (key: string): boolean =>
-  REJECTED_EFFECT_KEY_SET.has(key) || key.startsWith('flow:')
+  REJECTED_EFFECT_KEY_SET.has(key) || RETIRED_PLAY_EFFECT_KEYS.some(old => old === key) || key.startsWith('flow:')
 
 export const isArchivedPlayVisual = (type: PlayType, profileKey = ''): boolean =>
   REJECTED_PLAY_TYPE_SET.has(type) || isRejectedNonCommercialEffectKey(profileKey)

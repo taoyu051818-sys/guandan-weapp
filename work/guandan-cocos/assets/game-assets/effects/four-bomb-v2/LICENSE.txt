@@ -1,0 +1,8 @@
+Four Bomb V09 asset provenance
+
+Explosion: License verification required.
+User-supplied cartoon explosion GIF from the recorded filename “卡通特效-爆炸_爱给网_aigei_com.gif”. Original SHA-256: 9694448ae36a07a28a1abe1a3f61ad22b69a539a92922f4c0b25e5c3cbd5bd44. The source processing report records 750x750/25fps -> 1500x1500/60fps processing, but no commercial licence grant. This delivery does not assign CC0 or grant third-party rights.
+
+Title, smoke, motes, impact flash/sparks/ring/afterglow: project internal artwork exported from the user-approved V08 -> V09 AE master. No additional public licence is asserted.
+Timeline and frame-map JSON: project integration data sampled/exported from that master.
+Only 19 approved explosion source frames are included, with exact source-frame track references and trim metadata.

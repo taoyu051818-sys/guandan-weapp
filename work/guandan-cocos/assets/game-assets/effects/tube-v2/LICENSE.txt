@@ -1,0 +1,7 @@
+Tube / Center Flow v01
+
+All runtime title/shape/highlight/ring/fragment artwork is project internal artwork exported from the human-approved C AE master. No public licence (including CC0) is asserted. PingFangSC title was authored in the project and is distributed here only as raster artwork; no font software is bundled. Timeline/frame-map JSON is internal integration data.
+
+Source collected AEP SHA-256: a2d4bffa123f118d5d66c6bdbd87ca157241801979a2866cecac82d214160258
+Approved comp: fx_tube_centerflow_v01
+Only effect-local pixels are exported. Preview background and real playing-card artwork are excluded.

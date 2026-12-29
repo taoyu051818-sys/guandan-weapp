@@ -260,6 +260,34 @@ const assertMalformedTicket = async (ticket, expectedPattern, config = {}) => {
   })
 }
 
+const testActiveMatchLookup = async () => {
+  let active = null
+  const calls = []
+  const gateways = runtimeModule.exports.createHttpGateways({ baseUrl: 'https://platform.example', deviceId: 'active-fixture', accessToken: 'synthetic-token' }, {
+    request: async input => { calls.push(input); return ok({ match: active }) },
+  })
+  assert.equal(await gateways.matchmaking.getActive(), null)
+  for (const room of [
+    { ticketId: 'prior-queue', roomKind: 'match', queueId: 'quick', status: 'matching' },
+    { ticketId: 'prior-table', roomKind: 'match', queueId: 'classic_50', status: 'playing' },
+    { ticketId: 'prior-friend', roomKind: 'friend', status: 'matching' },
+  ]) {
+    active = { ...room, expiresAt: Date.now() - 1, gameTicket: 'not-a-recovery-ticket' }
+    assert.deepEqual(await gateways.matchmaking.getActive(), room, 'active identity never imports an expired entry credential')
+  }
+  for (const call of calls) {
+    assert.equal(call.method, 'GET')
+    assert.equal(call.url, 'https://platform.example/api/v1/match/active')
+    assert.equal(call.headers.Authorization, 'Bearer synthetic-token')
+    assert.equal(call.body, undefined)
+  }
+  for (const malformed of [undefined, {}, { ticketId: 'x', roomKind: 'match', queueId: 'unknown', status: 'matching' },
+    { ticketId: 'x', roomKind: 'friend', status: 'completed' }, { ticketId: ' ', roomKind: 'friend', status: 'matching' }]) {
+    active = malformed
+    await assert.rejects(gateways.matchmaking.getActive(), e => e instanceof PlatformApiError && e.code === 'MALFORMED_RESPONSE')
+  }
+}
+
 const testDevelopmentTournamentState = async () => {
   const gateway = new DevelopmentTournamentGateway()
   const tournaments = await gateway.listTournaments()
@@ -1078,6 +1106,7 @@ const testMalformedCollections = async () => {
   await testErrorMetadata()
   await testConcurrentUnauthorizedRefresh()
   await testTicketValidation()
+  await testActiveMatchLookup()
   await testMatchRecoveryGateway()
   await testWechatRecoveryRandomness()
   await testFriendRoomGateway()

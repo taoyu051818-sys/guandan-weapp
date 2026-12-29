@@ -135,6 +135,7 @@ export class FrontPageController {
         this.restoreMatchOrigin(ticket.roomId ?? null, ticket.queueId)
         this.host.enterMatchedGame(ticket)
       },
+      recoverActiveMatch: () => this.lobby.recoverActiveMatch(),
       showMenu: () => this.lobbyPage.showMenu(),
       showOnlinePlay: () => this.lobbyPage.showOnlinePlay(),
       showClassicRooms: () => this.lobbyPage.showClassicRooms(),

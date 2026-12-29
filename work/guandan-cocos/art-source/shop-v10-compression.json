@@ -1,0 +1,487 @@
+{
+  "group": "shop-v10",
+  "frames": 90,
+  "uniqueVisibleFrames": 90,
+  "originalPngBytes": 9767976,
+  "atlasPngBytes": 3143660,
+  "runtimeBytes": 3187757,
+  "savedPercent": 67.37,
+  "originalDecodedRgbaBytes": 94371840,
+  "atlasDecodedRgbaBytes": 16777216,
+  "pages": [
+    [
+      2048,
+      2048
+    ]
+  ],
+  "verification": "all 90 atlas frames have exact alpha and visible RGBA versus the 256px resampled reference",
+  "sources": [
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0001.png",
+      "sha256": "5940b87c74f27c8cc6a84a4583ec399f0d808ddb37e24ab0e63884d933bc3e0e",
+      "bytes": 107280
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0002.png",
+      "sha256": "30d61df6a4049a389027dab326e4f1200eb5d73b74643ba196f4036c62f23eef",
+      "bytes": 107593
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0003.png",
+      "sha256": "05f7c4a323e6f22dca382fc4fc155b596a81ad1444afc8f4593dea610b880419",
+      "bytes": 107354
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0004.png",
+      "sha256": "609244624d3e7ec860a7c99d643456b683624f01876e35ce4c48aaf40a725580",
+      "bytes": 107478
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0005.png",
+      "sha256": "22e05fc02d4ea847dbcd2226582c81ecdadaa37d3f881844a8b130bb2c443a03",
+      "bytes": 107517
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0006.png",
+      "sha256": "6862aea7d103e058a9af8f503ce5f46d2781b78f6b339765ea8307d3a325bfa5",
+      "bytes": 107866
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0007.png",
+      "sha256": "3ad332ebd4e5a26f0b95ec627d952c90f12d65af834aab5bb12505cb761f9033",
+      "bytes": 107474
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0008.png",
+      "sha256": "3e2036b7c804dd6b56100b3c802a4d2936ae6e49fbce6010594736f1e88e8f0d",
+      "bytes": 107633
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0009.png",
+      "sha256": "ef76c8c32899bec5f9026c475c9454bd8172c98581db5e42b4b1cb0b827d9096",
+      "bytes": 107584
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0010.png",
+      "sha256": "2a42e1bd8b3fb19b34599e16c65d02a256831b4cafcc8f97c33b969a31e07145",
+      "bytes": 107524
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0011.png",
+      "sha256": "19d9e8f346c0cb5f99aa0b331ce7ec869df8c4d0ccea47c54c63b861cde123b5",
+      "bytes": 107810
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0012.png",
+      "sha256": "5b6eacffdb3d5088ee33f1e2c1c0b6af0d3f390635c775256a7f5b1fcd310200",
+      "bytes": 107627
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0013.png",
+      "sha256": "2eda3513b7c0e5a5778811642a5af8fdb7e6b0afd2859bd86ed777f46c668757",
+      "bytes": 107445
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0014.png",
+      "sha256": "25c2d7b42af77d686ef5a7e8a74c29a5e690cc38f6e1d5155b992342831ba0bd",
+      "bytes": 107692
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0015.png",
+      "sha256": "92e3214b5109be4cc3329cd7bcdb3541c9ef3a0d98ecb080b20173bfb5b317f6",
+      "bytes": 107770
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0016.png",
+      "sha256": "136f615330d38a07d9c470adbd96b8ac0a6870c2e4bdbf879a523870c94578d0",
+      "bytes": 107711
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0017.png",
+      "sha256": "4afc8241fabfa39cfa49a9a36474721d79dfc53c43491bf53a6d3747d24188a2",
+      "bytes": 107949
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0018.png",
+      "sha256": "3d9df0bd983b1aabfa7c12b217ed2a258a772c07e6fac9a734ee9c967bee06ad",
+      "bytes": 107562
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0019.png",
+      "sha256": "b4f276e77c8b28205eba6d3d6ada53a0cc92a5318e1a0ed11da4c324d15297d3",
+      "bytes": 107840
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0020.png",
+      "sha256": "7b7848f2126414e9dcf5b7de9e9efa0c15837936dcafcc2c999ec7e6a0091077",
+      "bytes": 107963
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0021.png",
+      "sha256": "2dcd852442fa2a5dbe4c3c83b722443c7570ef43eb5ac5a0d149e5f7d068f6f4",
+      "bytes": 107774
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0022.png",
+      "sha256": "becce3fb7559fab9c63656dc7269ff85a87ded73fa1bfc444228639b6c0dc092",
+      "bytes": 107946
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0023.png",
+      "sha256": "e7c123c344484021a67bd873b612f3fa8ba89070c80a5f172c99d4a5d669f4ee",
+      "bytes": 107793
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0024.png",
+      "sha256": "bb07c9b0362a7c8c31bb049db1da0445d18d8ce0ebdf3d21de3c187ce2f2798d",
+      "bytes": 107840
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0025.png",
+      "sha256": "c55bc22820cb0ee101805bf98f6891ca04927f26c9b718bddcce52489691303b",
+      "bytes": 108029
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0026.png",
+      "sha256": "84ec87f9e0d84df8a6da5b0096525b5d44a26e7ffe68b9d61d963f947da7f6b8",
+      "bytes": 107843
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0027.png",
+      "sha256": "fe45c89d457c0b82305d42c83ba8e95fd8a8b53bd99a00ad2f979c00a2dae86b",
+      "bytes": 108060
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0028.png",
+      "sha256": "a6ce1117a10ab0a1f1a6be8636746fa79d86bdeba5148bdc7ecbd1f281a7b718",
+      "bytes": 107980
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0029.png",
+      "sha256": "c2bcf6865719bf504f5b47ba1cbb38995959a40592b43a517c5a78b27a056f9f",
+      "bytes": 107694
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0030.png",
+      "sha256": "0d9b14cec667317d04b272c783c2f993b0807f81ba5fc79460add8c44599441c",
+      "bytes": 108048
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0031.png",
+      "sha256": "6bc74c38f1ed6b4d678af6e7cd5bfbcf51c920200e4d0f2724ac41eaac8643cd",
+      "bytes": 107924
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0032.png",
+      "sha256": "6f091eac69141d242270d81f0a5e2a93eaf2af177568e315b9d94d6547f66787",
+      "bytes": 107984
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0033.png",
+      "sha256": "66f1a2f3def85440336bf372414c7676de20ff37b87007dac0d4f33fa9324dae",
+      "bytes": 107960
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0034.png",
+      "sha256": "6ce91ca730ed5163b9c319cbbaa9e40e90eba5bb32cd8546e255e0e012e68ac1",
+      "bytes": 107756
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0035.png",
+      "sha256": "8678fd99f24aedaa24455f7bea6effca34ff41c4760d9bf06269f3b344883710",
+      "bytes": 108045
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0036.png",
+      "sha256": "bb893661731c2c4b558d77bbf542ae172679d06144c17b72d5ff9384621eae40",
+      "bytes": 108066
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0037.png",
+      "sha256": "6acb1897b879b544dbd20c2919f0ce0ea12f6d725e1ff02fc3612e9ea6f5f8e5",
+      "bytes": 107767
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0038.png",
+      "sha256": "527f41513be24a71bc11f2884636fc5d748a83fd589e5236956a0aa1e4892475",
+      "bytes": 107912
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0039.png",
+      "sha256": "b1f5ee81c41156e13a464b36af8a64036cc6394c60d11ba4f758ae131df4425c",
+      "bytes": 108062
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0040.png",
+      "sha256": "74fdc11ebe9322a2696dc1c46db09f4c333a8344afb8a1e3b60c5a268eec3834",
+      "bytes": 108428
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0041.png",
+      "sha256": "13909023d1fa4e64af3c2ea0e288c69bdff51d9db64e69895c2b162dc2774993",
+      "bytes": 109085
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0042.png",
+      "sha256": "543d1a357754ccd483bcf0462fac395e91c92a8ab12da162d7635411cb5d111a",
+      "bytes": 109315
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0043.png",
+      "sha256": "aab97fec97de7163166c95ce5e891d03c07e84f2ababe72f5bcaecee451121d5",
+      "bytes": 109668
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0044.png",
+      "sha256": "f6e3b7feb54fa84f00b163cfd9a97c8d68349798c46a7cde1e16bf00f832420c",
+      "bytes": 110553
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0045.png",
+      "sha256": "cbef715110dfb74b5a81c9a5e435c4c6330ef8f0fdfb039429816ec3d8246826",
+      "bytes": 111570
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0046.png",
+      "sha256": "cf33d4b5566d4cda4937c98d12d713673239cd59be27157de5e0e815a194150e",
+      "bytes": 111971
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0047.png",
+      "sha256": "27a6d02d7f074f2219fdbcc716ae89e3fae677abfd754c41da2618a7c7a5ba20",
+      "bytes": 112169
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0048.png",
+      "sha256": "fe82cbcc1afbd97e733fd84f431836245d185de6dbd14d3a6e8a504f07a4cd9f",
+      "bytes": 112245
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0049.png",
+      "sha256": "84372837c9d9df4772ea8247978ebe0d24b02354fecb247786b7e2fea97f9567",
+      "bytes": 112319
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0050.png",
+      "sha256": "b2ebbd8f41d33d78a0444fd7708c9fc87878d05f77e54400369aa291f5c2a581",
+      "bytes": 112150
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0051.png",
+      "sha256": "f9433da5a0306acc36032091f0cd4ab523b61f9b7b3b89bf8f7cd7ad101387eb",
+      "bytes": 112284
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0052.png",
+      "sha256": "80a3f7bf389c7edddb3991985c004cec27bf4c3453c7c35f27344fa46cb7ff43",
+      "bytes": 112403
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0053.png",
+      "sha256": "650504499c799be73e01cd3433d2a944bfdf63e1cada5525d29c06669867574e",
+      "bytes": 112446
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0054.png",
+      "sha256": "5cf31ad873183c44768f7189b2261cf7124d7b8d31cc758b69515740e7ce058b",
+      "bytes": 112448
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0055.png",
+      "sha256": "32b07ef2739f34738a0ae6908115f3939f8bbd53e320f42fc5a17607d5dcd44b",
+      "bytes": 112262
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0056.png",
+      "sha256": "f683179cd1ab8540460deb91e6271906e0ade52b1f56a0a223a08501c58364a0",
+      "bytes": 111847
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0057.png",
+      "sha256": "845f2c3da56c8be380a0748fd5aa5f5416c804592ed6567784dc7319913e4cee",
+      "bytes": 111958
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0058.png",
+      "sha256": "13df58d58ad257638d7bfc46b2084166b9a2695944c9a90f7b4c24aaa5741217",
+      "bytes": 112192
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0059.png",
+      "sha256": "92b5a9e16dada502c2397d9e8d146ca2efdc60fd771a5d6c1213b0465c719e63",
+      "bytes": 111760
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0060.png",
+      "sha256": "e038a6bca8042a7c825053e0e350ae122a40cb1cfcd1413709efebe708bed80d",
+      "bytes": 111330
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0061.png",
+      "sha256": "b3cb5becb55802eb57cc7776fbf3019cde6a95f6e2eaf31cdd865458fc07f7f7",
+      "bytes": 110775
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0062.png",
+      "sha256": "51e7895d059d5d5335dd6ca259c1a896eeb6b11443f55518780c3c8acd663264",
+      "bytes": 108082
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0063.png",
+      "sha256": "8bd9418c8551c1ff13edb8d482c11a512c4b114ec60e824186f364ee889c551c",
+      "bytes": 106982
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0064.png",
+      "sha256": "e2d48563809aed97727bd692dc221584cc878f959fd6a59d48cd0a0c7c30c5b0",
+      "bytes": 107454
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0065.png",
+      "sha256": "5eb6128d6aa3355b93280eb0b9808562950f01ef8dc9a9c563597e2dda08c8dc",
+      "bytes": 107246
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0066.png",
+      "sha256": "2a042d5d7e6550002e1e6256587123638bdc46a587e5ba53a8e77d85b622ad9f",
+      "bytes": 106876
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0067.png",
+      "sha256": "4a7b90388e88b8f8fee57c6e226eec7bf89900b031fda876607cfa221599b9f6",
+      "bytes": 107202
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0068.png",
+      "sha256": "1fe97a30a6e0020ccbae13600f4578231600523c941bdf5a4d093d092fc572d5",
+      "bytes": 107132
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0069.png",
+      "sha256": "a58c44690d0d7ccdba7ad08e12fc88011fe7eca625167e60caa3b49cf16f5838",
+      "bytes": 107188
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0070.png",
+      "sha256": "60d98beeebac6047e43ad6052136fcdbb31a84f8895ebb8c7c7cdafdd01b3ad2",
+      "bytes": 107229
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0071.png",
+      "sha256": "28f63f3471b9d7471e96cfa4ee0bc3f56ee51fbaec4739fdb70f5b184bf077a1",
+      "bytes": 106907
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0072.png",
+      "sha256": "341cb466986f2eb1badb63d403ae55306b003656ab645c1926fb07c3722d4039",
+      "bytes": 107377
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0073.png",
+      "sha256": "cc07c7174ba36b98cef4f864c8bf75ea50ff7b8b421166e51a92002dd90511b6",
+      "bytes": 107667
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0074.png",
+      "sha256": "6cf34d1483cb115cbdc6cb64bd98e80f49fcedcd07cf32d8a370c4115824f6ed",
+      "bytes": 107291
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0075.png",
+      "sha256": "41831123a7e673d4d9294e770d9f708011a6a5648b951089de82e154f4e2379d",
+      "bytes": 107020
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0076.png",
+      "sha256": "333051f526ee0df441799139b3b8fdff9b9120c569265ac531727c55db8f8606",
+      "bytes": 107372
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0077.png",
+      "sha256": "359e93595e3123673b383b07894fd9ac106a7536a998b96ae8db697e8021c45e",
+      "bytes": 107293
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0078.png",
+      "sha256": "c3e56048bf470cbde91a094e3677e2c8c3e6144c1dedbb403dd56db3b8c5239a",
+      "bytes": 107531
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0079.png",
+      "sha256": "a0d67a65a2eb05ae40103a5271aea4b767d8b8f1e4b8cb5eeeaabb62dccefda6",
+      "bytes": 107600
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0080.png",
+      "sha256": "a494684560b7d50cc2869c07899ee3ef1068c75484fcf7555b83d3324ed928b9",
+      "bytes": 107300
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0081.png",
+      "sha256": "d97582038737511a15f31ce188d2f0e5ad4e3f97748048a866bf89c061deabfd",
+      "bytes": 107234
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0082.png",
+      "sha256": "fe25c4d7e96f3e14f33554a36da8e0902df234756f62804a23f7fa9349eb582b",
+      "bytes": 107471
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0083.png",
+      "sha256": "539bf158eef225db5cc192eb90c2e587e89079f39c01c1645d19e473eb79defb",
+      "bytes": 107440
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0084.png",
+      "sha256": "cbae87f751d230e59787ffec56e1b14c75921a93131c6257a67fcf571e342d93",
+      "bytes": 107728
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0085.png",
+      "sha256": "70777598b55dc7a56efc1433b5babf2a8febce0253867e727e621eea7e7e4b13",
+      "bytes": 107687
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0086.png",
+      "sha256": "414e26ddd4f4929e176d8a11dfc8fbd8c2a4343477145db07b31a9451982d000",
+      "bytes": 107544
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0087.png",
+      "sha256": "6ee4d23802fc04a51096eab98c2e95c6bfbdb02e9eeade47d288e98bfb3bf362",
+      "bytes": 107386
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0088.png",
+      "sha256": "c9f7217b265dbc00cc4d4fe9257efb2f9a7cbbd29f0651da1fcb2bc403adb278",
+      "bytes": 107611
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0089.png",
+      "sha256": "ce335a7d177dce540ad14e32c881f1c125cdb3a0c1c1b056bc30cb36fd0c8dab",
+      "bytes": 107392
+    },
+    {
+      "path": "商城小鸡_v10_老板交付/PNG序列/shop_idle_0090.png",
+      "sha256": "d8e99beac727a9481b481cd0b665f5669055fd88f665711113e3a7b5e59128b8",
+      "bytes": 107401
+    }
+  ],
+  "sourceArchive": "商城小鸡_v10_深卡其_老板交付.zip",
+  "sourceArchiveSha256": "ae576877a28f0f1d9f9bcdaec59b9195f3ec45eeb822c86ad1afbb5788be134d",
+  "sourceSize": [
+    512,
+    512
+  ],
+  "runtimeSize": [
+    256,
+    256
+  ],
+  "fps": 30,
+  "durationSeconds": 3,
+  "loop": true,
+  "resizing": "premultiplied-alpha Lanczos 512 to 256; spatially lossy, all 90 timeline frames retained",
+  "pillowVersion": "12.3.0",
+  "posterBytes": 37943,
+  "posterSha256": "0394002ae26a85278b3ecb4372c0319b1e23cd32b4a212d45f31180cd849d5cb"
+}

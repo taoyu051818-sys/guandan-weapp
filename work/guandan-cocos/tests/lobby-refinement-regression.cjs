@@ -38,14 +38,14 @@ const load = relative => {
         const r = layout[e.kind]; const node = ui.panel(e.name, r.x, r.y, r.width, r.height, {})
         Object.assign(node, { art: e.art, action: e.action })
       }),
-      renderLobbyShop: (ui, layout, art, action) => {
+      renderLobbyShop: (ui, layout, action) => {
         const r = layout.shop
-        Object.assign(ui.panel('ShopChickArtwork', r.x, r.y, r.width, r.height, {}), { art, action })
+        Object.assign(ui.panel('ShopChickArtwork', r.x, r.y, r.width, r.height, {}), { art: 'approved-shop', action })
       },
       lobbyLabel: (ui, text, x, y, size, width, scale, parent, color, outline, bold = true) =>
         Object.assign(ui.outlinedLabel(text, x, y, size * scale, { width, height: size * scale, parent, color }), { isBold: bold }),
     }
-    if (name === './LobbyPageCatalog') return { LOBBY_ART: { entryClassic: 'classic', entryFriend: 'friend', entryTournament: 'tournament', shopChick: 'original-chick' } }
+    if (name === './LobbyPageCatalog') return { LOBBY_ART: { entryClassic: 'classic', entryFriend: 'friend', entryTournament: 'tournament', shopChick: 'approved-shop' } }
     return {}
   })
   return module.exports.LobbyPageDomain
@@ -118,7 +118,7 @@ for (const [width, height] of [[960, 600], [1280, 589], [1280, 720], [1600, 720]
     assert.equal(quick.width, 210 * scale)
     assert.equal(quick.height, 46 * scale)
     assert.equal(after.nodes.find(n => n.name === 'ShopChickArtwork').width, 70 * scale)
-    assert.deepEqual(after.nodes.filter(n => n.art).map(n => n.art), ['classic', 'friend', 'tournament', 'original-chick'])
+    assert.deepEqual(after.nodes.filter(n => n.art).map(n => n.art), ['classic', 'friend', 'tournament', 'approved-shop'])
     const title = after.labels.find(n => n.text === '快速开始'), subtitle = after.labels.find(n => n.text === '随机级牌 · 单局对战')
     assert.equal(title.fontSize, 23 * scale)
     assert.equal(subtitle.fontSize, 12 * scale)

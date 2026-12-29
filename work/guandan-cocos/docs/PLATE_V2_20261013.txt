@@ -1,0 +1,45 @@
+钢板 Plate V2 程序交付接入 · 2026-10-13
+
+来源与内容
+PLATE_V2_PROGRAM_DELIVERY.zip 的 137 项 SHA256 校验全部一致。
+程序包沿用 V19 人工冻结母版：黄色小鸡、草帽蓝衣、两姿态持锤、灰色钢板、撞击 FX 和金色标题。
+30 fps、30 帧、1 秒；第 8 帧（0.266667 秒）落锤，最后一帧透明并保留到 1 秒结束。
+导入指定的 PlateAssetManifest / PlateEffectRenderer / PlateVfxConfig 及资源和钢板专项测试。
+未执行交付 JSX/Python/打补丁脚本，未导入 AE、参考牌桌、参考牌、HUD 或离线报告到运行目录。
+交付补丁基线落后于本项目，采用按职责合并；五套效果仍共享已有 authored 运行时。
+
+压缩
+运行资源 616316 → 418069 bytes（约减少 32.2%，不含 meta）。
+scripts/compress-program-effects.py --groups plate-v2：PNG 经 Zopfli 无损重编码并比较完整 RGBA，
+JSON 去空白后比较解析值；完整哈希在 art-source/plate-v2-compression.json。
+这是相对本次交付程序素材的无损压缩。交付者已对母版角色做缩小采样，不声称与 AE 原片逐像素相同。
+Full 解码纹理估算 13.90 MiB；Reduced 冷加载 3.70 MiB。已有 Full 缓存不因切到 Reduced 立即释放。
+
+唯一状态所有权
+PlayType.Plate 只映射 plate-v2，仅注册 PlateEffectRenderer 一次。
+六张真实牌、飞行、落牌和一次报牌仍由现有出牌协调器管理。
+钢板共享运行时的 hammer-impact 事件独占 F8 反馈：Full 轻震动一次，Reduced 无震动；
+无炸弹音、无炸裂牌面、无额外震屏。重复到达回调不会创建第二个效果。
+取消/后台/恢复使旧代际失效；小鸡/锤子为装饰资源，不写入游戏状态。
+
+替换与归档
+旧 assets/game-assets/effects/authored-v1/plate（4 张图集）、PlateSequenceRenderer 及 meta 均移出 assets。
+旧钢板定位、映射辅助代码已删除；SequenceAtlasStore / SequenceFramePlayer 仅服务点击和商城。
+art-source/retired-plate-v19/2026-10-13/archive-manifest.json 保存 13 个移除文件、6 个合并前快照及哈希。
+authored-plate-v19 键永久拒绝注册。归档不进入微信构建，回退必须整体切换，不得并行启用。
+
+预览与验证
+ProgramEffectsPreview 增加第五个“钢板”按钮，使用正式 EffectController + PlayAreaController，
+可在自己/左家/对家/右家、完整/精简间切换，支持重播和停止。只统计声音回调，不播放声音。
+沿用本地预览地址 http://127.0.0.1:19733/。正式微信构建仍仅使用 Game 场景。
+钢板专项 68 项检查包含图层/轴点/F8、Full/Reduced/Off、四座位适配、取消、资源释放、重复到达与哈希。
+默认回归链增加钢板脚本，图片清单保持 125 张，共 18633579 bytes，已归档图片总数增至 17。
+构建检查与上传结果另存工作区 outputs/钢板V2_*。本记录本身不代表手机 GPU/性能/触感验收。
+
+本次已完成核验
+116/116 个回归入口通过，其中钢板专项 68 项；实际 Cocos 引擎检查未跳过。
+portable / ci-core TypeScript、296 模块架构边界、443 文件健康清单均通过。
+Cocos 3.8.8 浏览器预览实测自己/左家/对家/右家、精简和停止，控制台无 error；截图保存在工作区 outputs。
+Cocos 微信构建成功（CLI 成功码 36、Finished），最终包检查、构建代码行为与资源清单检查通过。
+本地构建体积：主包 3481852 bytes，资源分包 23110703 bytes，总计 26592555 bytes。
+正式入口仍为 Game；预览场景未进入微信包。手机微信实际表现和触感仍待真机验收。

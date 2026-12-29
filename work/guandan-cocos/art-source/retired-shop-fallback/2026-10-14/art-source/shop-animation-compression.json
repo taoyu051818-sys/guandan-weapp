@@ -1,0 +1,486 @@
+{
+  "group": "shop",
+  "frames": 90,
+  "uniqueVisibleFrames": 90,
+  "originalPngBytes": 9951712,
+  "atlasPngBytes": 3162656,
+  "runtimeBytes": 3206755,
+  "savedPercent": 67.78,
+  "originalDecodedRgbaBytes": 94371840,
+  "atlasDecodedRgbaBytes": 16777216,
+  "pages": [
+    [
+      2048,
+      2048
+    ]
+  ],
+  "verification": "all 90 atlas frames have exact alpha and visible RGBA versus the 256px resampled reference",
+  "sources": [
+    {
+      "path": "PNG/商城_00000.png",
+      "sha256": "8923fdcdf897cdcfd8465fb43b568a198f0eaf685940570dc40d4db7f3609223",
+      "bytes": 109358
+    },
+    {
+      "path": "PNG/商城_00001.png",
+      "sha256": "0b922a1a37a462b85212cb2a30b96b69801a02c0437d8635e9d863b885845af9",
+      "bytes": 109615
+    },
+    {
+      "path": "PNG/商城_00002.png",
+      "sha256": "34fa4745941a12e8038595d08b79281ee8b8c402c62eb3ac22a414c0ef7470dd",
+      "bytes": 109609
+    },
+    {
+      "path": "PNG/商城_00003.png",
+      "sha256": "6548a2e731292e8cd3ab3a9395e844b3d35a5bc0d5b8693567e722a5e233db6b",
+      "bytes": 109603
+    },
+    {
+      "path": "PNG/商城_00004.png",
+      "sha256": "ec5891bbf92565a8a9d865cef594b83ff96c965d8499a03144f58da4da741411",
+      "bytes": 109515
+    },
+    {
+      "path": "PNG/商城_00005.png",
+      "sha256": "bea60e016248dd324eb5dbe6043bb7742e78f459bf92d1886caa9252b6f3d8a5",
+      "bytes": 109780
+    },
+    {
+      "path": "PNG/商城_00006.png",
+      "sha256": "07c9465b780a7e5d9313c369d725e6a1b96e1428d7f9fc82bb4f919b7abe30be",
+      "bytes": 109872
+    },
+    {
+      "path": "PNG/商城_00007.png",
+      "sha256": "8bcbb6003bed70988c707f5fadba956d775d1114b8b365cbcb94af3d8c739ca2",
+      "bytes": 109805
+    },
+    {
+      "path": "PNG/商城_00008.png",
+      "sha256": "b3e9820370e5e751983e56a353280fdfca03e367b85e1cebbea04fc9d1614e58",
+      "bytes": 109781
+    },
+    {
+      "path": "PNG/商城_00009.png",
+      "sha256": "43c34ea2df8ff0eefada5b619bab8593033a2328d02b2aaabf0e271346a6fd16",
+      "bytes": 109582
+    },
+    {
+      "path": "PNG/商城_00010.png",
+      "sha256": "19fe175e8cd2198a4a1d3b6bcff835b65f1e7b77a56c7fa01a65719b37816076",
+      "bytes": 109804
+    },
+    {
+      "path": "PNG/商城_00011.png",
+      "sha256": "686e23e3449d75fda8cf08c0f61f9a7e6d618c03b3af9abb87d8a3da2adb8575",
+      "bytes": 109770
+    },
+    {
+      "path": "PNG/商城_00012.png",
+      "sha256": "c5e77a1d801f8be50b1a2565cd4b5a71adc4b054c5d5f9f3c60fae79d51acf87",
+      "bytes": 109708
+    },
+    {
+      "path": "PNG/商城_00013.png",
+      "sha256": "0f94dba89255d3836ba94b7e501fdbe753a3532347ec74d6b74564c99bd677a4",
+      "bytes": 109568
+    },
+    {
+      "path": "PNG/商城_00014.png",
+      "sha256": "8ba426eacc83a540caf7c573bb150bea0ad7f3800de6eb954cb63392527ad12c",
+      "bytes": 109620
+    },
+    {
+      "path": "PNG/商城_00015.png",
+      "sha256": "ab3578fb6cdba583fb849c0449659a335e35cc3f2bbe2f38ec2525727c82234d",
+      "bytes": 109650
+    },
+    {
+      "path": "PNG/商城_00016.png",
+      "sha256": "a1d2a06a9d16e2c8bd9701950eafb39b169631a6ea5a3016e5a7b343ac3fa745",
+      "bytes": 109677
+    },
+    {
+      "path": "PNG/商城_00017.png",
+      "sha256": "4f9a49df42b87c015e9d614ea3575acb483d402dc880c5ca6cbf254c82ed7d54",
+      "bytes": 109674
+    },
+    {
+      "path": "PNG/商城_00018.png",
+      "sha256": "efade0498c1cc1f2099547e1df6eb23d8e2737f12cbfa31b5096c60422e4e824",
+      "bytes": 109667
+    },
+    {
+      "path": "PNG/商城_00019.png",
+      "sha256": "ebd41412a139e1bd9ce30284d50f3aa740f42cec7f52c96adb7f0cba11c85b5b",
+      "bytes": 109943
+    },
+    {
+      "path": "PNG/商城_00020.png",
+      "sha256": "bc8c9902da0437301d08f8b96a1b5fbc90ec7596e310e02025a4e0418f154a21",
+      "bytes": 109884
+    },
+    {
+      "path": "PNG/商城_00021.png",
+      "sha256": "874d00dcb0486b69ce896eb072bdd2449f5f586e79cf3a8eb24cd4c0fe7d5dcf",
+      "bytes": 109841
+    },
+    {
+      "path": "PNG/商城_00022.png",
+      "sha256": "438afecf5fec54a30932d571c850697c349633fc1a7606121bd453713e40da7b",
+      "bytes": 109848
+    },
+    {
+      "path": "PNG/商城_00023.png",
+      "sha256": "abd3a8edf484eb4216976b0efa2a05b5ee1c0d5e16d39516f7d5bbbfd8baa85d",
+      "bytes": 109859
+    },
+    {
+      "path": "PNG/商城_00024.png",
+      "sha256": "c31aa8659af193add4b48f56c142b28cf95dfb53064f097a4dfebd2dd93a6529",
+      "bytes": 109920
+    },
+    {
+      "path": "PNG/商城_00025.png",
+      "sha256": "f568aff82fb1d6e94ab455fcfcf42e797a2b158e05376307fc8922f9ffdbdf48",
+      "bytes": 110020
+    },
+    {
+      "path": "PNG/商城_00026.png",
+      "sha256": "ab1876d301e0f6d0e598c495e2ad7ef1e19a02a9c22b78556a7deeffc9ccb18d",
+      "bytes": 110076
+    },
+    {
+      "path": "PNG/商城_00027.png",
+      "sha256": "5daaa23d765556548dae1e6ffe1c78a880d63b7c3638e694ea012d532333f990",
+      "bytes": 109825
+    },
+    {
+      "path": "PNG/商城_00028.png",
+      "sha256": "00abcce1edd8c6eba10464213315a038a2a9bac58037c0789dc1a27b057aa9ff",
+      "bytes": 109863
+    },
+    {
+      "path": "PNG/商城_00029.png",
+      "sha256": "d0ba3f7a5a97dcce1001d1e46e27ab8d73c01742e783a0a9a6f83ac7ca7849b5",
+      "bytes": 109803
+    },
+    {
+      "path": "PNG/商城_00030.png",
+      "sha256": "d05a897081b19bf6043396e0a2f5d741de366b71234fa03dd8ecaabaa12ceb50",
+      "bytes": 109838
+    },
+    {
+      "path": "PNG/商城_00031.png",
+      "sha256": "0f5f5aa2fe119d8abac8dee352b9b060a6a8a17d30e8528b998dcadcd54f2ba1",
+      "bytes": 109817
+    },
+    {
+      "path": "PNG/商城_00032.png",
+      "sha256": "d379d1295a7af6d900cf50094e8fed7ebd37ecb5aa54092b0ca95e0eafbc1c48",
+      "bytes": 109911
+    },
+    {
+      "path": "PNG/商城_00033.png",
+      "sha256": "d88e23d36f13d42f24988cd3ffa8acd3cf3d231879571a2acbc2e544075294ad",
+      "bytes": 110017
+    },
+    {
+      "path": "PNG/商城_00034.png",
+      "sha256": "5a8248205905476206958479fb658a8866ba06fa2afb2171e4c012a4f2f0c435",
+      "bytes": 110089
+    },
+    {
+      "path": "PNG/商城_00035.png",
+      "sha256": "88494c9972c4f26c139ee54a396da47a045829c597ee261d277d6cc4771d7b99",
+      "bytes": 110138
+    },
+    {
+      "path": "PNG/商城_00036.png",
+      "sha256": "16f06dc75c9afc58130d1ba276bef387bfbbbfca9e757512b09b9a17bec2abca",
+      "bytes": 109804
+    },
+    {
+      "path": "PNG/商城_00037.png",
+      "sha256": "6799ee65e3e4f3da8eac75ac11389f59949a78e35779ceb9f3053b9d746974fd",
+      "bytes": 110014
+    },
+    {
+      "path": "PNG/商城_00038.png",
+      "sha256": "4787ff13dd51f8386d735126441368edfa4ba57d677fd948c4e43327195df5d5",
+      "bytes": 110247
+    },
+    {
+      "path": "PNG/商城_00039.png",
+      "sha256": "fff6315f76198aa773fe2213d2fba84cb9eead5892655ab27f2687bfb44e4856",
+      "bytes": 110754
+    },
+    {
+      "path": "PNG/商城_00040.png",
+      "sha256": "03dfe8394f5c966c7456722daea6311dd12eadfdc3e6d080be2e0ffe166e3c4a",
+      "bytes": 110844
+    },
+    {
+      "path": "PNG/商城_00041.png",
+      "sha256": "a07cfd877cad83f88bca37e5979796c7e62a633194b5b017f19f273c8cbb7338",
+      "bytes": 111234
+    },
+    {
+      "path": "PNG/商城_00042.png",
+      "sha256": "5a5c3777643fed10d6b104f21ff4acba6fdf1b8ba07bd887baf5fef11be952b3",
+      "bytes": 111709
+    },
+    {
+      "path": "PNG/商城_00043.png",
+      "sha256": "854aa8c321d0f6cb37613ff801a5be3ecf6446b63798ae36d1ca2c56d4cfd7c2",
+      "bytes": 112636
+    },
+    {
+      "path": "PNG/商城_00044.png",
+      "sha256": "c52542bfedf8bee482bc06a3b85e2086d8005aba57f699d598fc1cdeaad47197",
+      "bytes": 113391
+    },
+    {
+      "path": "PNG/商城_00045.png",
+      "sha256": "6aad05a44cab271b01243fd13c994dd6e07506180f84d5be101db8b6307582d0",
+      "bytes": 113876
+    },
+    {
+      "path": "PNG/商城_00046.png",
+      "sha256": "f1f76949ca647010b284f04e16420697f63322d2a84161f582123946182c1950",
+      "bytes": 114097
+    },
+    {
+      "path": "PNG/商城_00047.png",
+      "sha256": "93e34dd832f41a7070e74450e1e1d469ac14ee7660e034ba286d9a9cad7acaae",
+      "bytes": 114030
+    },
+    {
+      "path": "PNG/商城_00048.png",
+      "sha256": "8b2a38017d6c23bafad9ea7454ef1136393913ee0cd8b6de7f5b5429d901d651",
+      "bytes": 114368
+    },
+    {
+      "path": "PNG/商城_00049.png",
+      "sha256": "30eccfc2a0a5e7dd4855e2fca02ca78c6894de3b85fe82259ec6660df0a03d47",
+      "bytes": 114100
+    },
+    {
+      "path": "PNG/商城_00050.png",
+      "sha256": "9cf90449de226eec1fc68992ed5dd685e15a1baa8ed0f16c16deaf62dd1696b7",
+      "bytes": 113960
+    },
+    {
+      "path": "PNG/商城_00051.png",
+      "sha256": "c2ea7d49f236e30f4dc15825462e280c0cdb4cf9b21fdadf61fd246add56d9b9",
+      "bytes": 113965
+    },
+    {
+      "path": "PNG/商城_00052.png",
+      "sha256": "25cad71c3555ce8917411b6a33572ab3219ca74bdd1b88cc8163142c2ae7c7c6",
+      "bytes": 114097
+    },
+    {
+      "path": "PNG/商城_00053.png",
+      "sha256": "24a2cd5373d3e2decc8d45b52b3c2639645946d4589cacd55f9cd8cb4db219e1",
+      "bytes": 114022
+    },
+    {
+      "path": "PNG/商城_00054.png",
+      "sha256": "333b9fc13938e28a4357d53d132c5962a564a2a37135d746d0f3d52e0dbccca3",
+      "bytes": 114092
+    },
+    {
+      "path": "PNG/商城_00055.png",
+      "sha256": "46a0d49ad7178b5f128c201611cbf4868b4e6491838ccf69adce65fe38350700",
+      "bytes": 113658
+    },
+    {
+      "path": "PNG/商城_00056.png",
+      "sha256": "113fdc47b2ab803246a9158600562023975afd9fd2bb50ca3345d2b170823b17",
+      "bytes": 113742
+    },
+    {
+      "path": "PNG/商城_00057.png",
+      "sha256": "a5c19b1461a7a7e5c92cf5056116b802e36eef37d85142ebc3dc059f56b3dbdc",
+      "bytes": 113772
+    },
+    {
+      "path": "PNG/商城_00058.png",
+      "sha256": "7d2a6e02fa335eb01030db38d6616bc1cb5cc2e921023f4229689ca17bce8068",
+      "bytes": 113564
+    },
+    {
+      "path": "PNG/商城_00059.png",
+      "sha256": "d792f4e195f0147e31a172393798b5f5b0385e9795839a761d6cdbf4aeab4af1",
+      "bytes": 113494
+    },
+    {
+      "path": "PNG/商城_00060.png",
+      "sha256": "a1326ca93de3db5da91d8828fa3be6a1d45a5ce64690268083886f456cdd1e01",
+      "bytes": 112780
+    },
+    {
+      "path": "PNG/商城_00061.png",
+      "sha256": "ff98e13eb3a72afe8441ea8150c99abd6bf43a7c89e03567adf92a98ca079e00",
+      "bytes": 110582
+    },
+    {
+      "path": "PNG/商城_00062.png",
+      "sha256": "6f2443aaf3b8711973cd34e4b1d17c6a7d5f943c5b2b4f3294ae54575f6a43ae",
+      "bytes": 109390
+    },
+    {
+      "path": "PNG/商城_00063.png",
+      "sha256": "6b50f156c2e88e283bbf60bea75a464c73be8e7a860e23a9296da0a8d70441fa",
+      "bytes": 109352
+    },
+    {
+      "path": "PNG/商城_00064.png",
+      "sha256": "7963f389f1c179c4b246cc6b0db574cfa49867b3773ede5dc000a0c9dd486dfc",
+      "bytes": 109269
+    },
+    {
+      "path": "PNG/商城_00065.png",
+      "sha256": "5b0e43335d2ada4749c1f5e65b9d8f4279d75d0ebcb034127f26d31939edc838",
+      "bytes": 109369
+    },
+    {
+      "path": "PNG/商城_00066.png",
+      "sha256": "2659310019c1ab97bd509fc158efc63e9711fcf75efb9dcbeeed6d94e1a3050b",
+      "bytes": 109457
+    },
+    {
+      "path": "PNG/商城_00067.png",
+      "sha256": "2a0a3be41eb31def7b0c018c7b3bdcba1499bbd7e664d9b0753b7dd02ceca612",
+      "bytes": 109287
+    },
+    {
+      "path": "PNG/商城_00068.png",
+      "sha256": "5d3848ba6e1cdf08a56080cacb30b020287072fa667608e59110725ee793643d",
+      "bytes": 109316
+    },
+    {
+      "path": "PNG/商城_00069.png",
+      "sha256": "3fd23f5f885b54007158d77881b34a07329dab626f9d3c1cdff9da099f57a554",
+      "bytes": 109545
+    },
+    {
+      "path": "PNG/商城_00070.png",
+      "sha256": "4d5cac4237b8adfa4ca4da2d7034231fd03378590ffd8642437e4f733a66a0f2",
+      "bytes": 109425
+    },
+    {
+      "path": "PNG/商城_00071.png",
+      "sha256": "27a0e5c0a1aa4b8f59a2da68984a62a342216769773de486406a7a6f4828c0a4",
+      "bytes": 109463
+    },
+    {
+      "path": "PNG/商城_00072.png",
+      "sha256": "216cbaa19bb13d8d15f436bdeba1a94127c63b81e586fb1f8511d9a040f8ec29",
+      "bytes": 109601
+    },
+    {
+      "path": "PNG/商城_00073.png",
+      "sha256": "03954ee9ed3f1c811da382b068987233198599ccfdd1325eea5799fa14ad88d4",
+      "bytes": 109613
+    },
+    {
+      "path": "PNG/商城_00074.png",
+      "sha256": "2b1a5945a5731efc206405be54c8dd9cbb8c19e571bfd3524d3d60c9c1ad5efe",
+      "bytes": 109430
+    },
+    {
+      "path": "PNG/商城_00075.png",
+      "sha256": "60fffbe53252fb6438b45d69d4e3aed3e1a487fc8d75fa17d57640f7b5651c7a",
+      "bytes": 109440
+    },
+    {
+      "path": "PNG/商城_00076.png",
+      "sha256": "413744e03cff99b26e0673e0ba14092225ce3f4ed09f3e4a4c9995426bb2aafe",
+      "bytes": 109599
+    },
+    {
+      "path": "PNG/商城_00077.png",
+      "sha256": "f3490029f399e04c933a18c469769b61434693cab7819fc0841c7210a56e0c4b",
+      "bytes": 109783
+    },
+    {
+      "path": "PNG/商城_00078.png",
+      "sha256": "c272e9950d2e85be77d4f9b1107a3c33cad00b62fc05a6952ff7d36cbac5827c",
+      "bytes": 109483
+    },
+    {
+      "path": "PNG/商城_00079.png",
+      "sha256": "07d8427fc3585fe3d90744e19d61262d33ffd177f7498e594e55aece49dda62a",
+      "bytes": 109519
+    },
+    {
+      "path": "PNG/商城_00080.png",
+      "sha256": "f96e078d264441d676bdff073d68095ef0dcd2113f2ecf4640ab81f056b0e14b",
+      "bytes": 109366
+    },
+    {
+      "path": "PNG/商城_00081.png",
+      "sha256": "d86af62b2601caf1fc61ae1fa3f7c0e31cec8ae7f490409bb4a88e08bfec7afa",
+      "bytes": 109659
+    },
+    {
+      "path": "PNG/商城_00082.png",
+      "sha256": "83e740be36b8600c1afa0a3a256b9a5af7c4bb5ec1dbbd9d45faa8eb202eb034",
+      "bytes": 109493
+    },
+    {
+      "path": "PNG/商城_00083.png",
+      "sha256": "b9393dd96da7c502bf8248a92ff8b853867a679ee727485ca2856bb654ef1085",
+      "bytes": 109656
+    },
+    {
+      "path": "PNG/商城_00084.png",
+      "sha256": "a33d00d0acbf17833b34561f9971899eed810d45a0bab25db0deb5930e8ec538",
+      "bytes": 109610
+    },
+    {
+      "path": "PNG/商城_00085.png",
+      "sha256": "c6d4ff9af4fb02b73a5433b7f6ebca12bf99d338e9978d3445789d61026fe4b9",
+      "bytes": 109529
+    },
+    {
+      "path": "PNG/商城_00086.png",
+      "sha256": "df32df0207716401d554405c462c151802a1dc9c4ad1f161318dac9ccc2231d0",
+      "bytes": 109751
+    },
+    {
+      "path": "PNG/商城_00087.png",
+      "sha256": "fa522bca692291b09386eeb260e080b7f578bcb0bb66cccd721167e4926ff85c",
+      "bytes": 109951
+    },
+    {
+      "path": "PNG/商城_00088.png",
+      "sha256": "a4647940d8730f8cc0e52c978ebfe6fba7a2c873e6cb25b09c45b4ec03069af5",
+      "bytes": 109579
+    },
+    {
+      "path": "PNG/商城_00089.png",
+      "sha256": "a0d97e8b7a687656f89324d278d6e2f1d547824b6db65b9dfc7f90d1363ac272",
+      "bytes": 109595
+    }
+  ],
+  "sourceArchive": "商城动画_正式透明PNG_90帧.zip",
+  "sourceSize": [
+    512,
+    512
+  ],
+  "runtimeSize": [
+    256,
+    256
+  ],
+  "fps": 30,
+  "durationSeconds": 3,
+  "loop": true,
+  "resizing": "premultiplied-alpha Lanczos 512 to 256; spatially lossy, all 90 timeline frames retained",
+  "pillowVersion": "12.3.0",
+  "posterBytes": 37949,
+  "posterSha256": "286973c487a86da04d171bd612dfb30f6ae8259969cca41507385c0e6f96bc07"
+}

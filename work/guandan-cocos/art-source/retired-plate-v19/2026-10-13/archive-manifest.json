@@ -1,0 +1,103 @@
+{
+  "date": "2026-10-13",
+  "reason": "Plate V19 sequence replaced by plate-v2 using the single shared authored runtime",
+  "removed": [
+    {
+      "path": "assets/game-assets/effects/authored-v1/plate/atlas-0.png",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/game-assets/effects/authored-v1/plate/atlas-0.png",
+      "sha256": "6ece814cc4efefc4694485a012db602429aff7da616f9cf52fe951d5bab6b927"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/plate/atlas-1.png",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/game-assets/effects/authored-v1/plate/atlas-1.png",
+      "sha256": "00cc40fd21d34f30bba405097a977b842fca751dd3f620b760ca28cc7b7dd38a"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/plate/atlas-3.png",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/game-assets/effects/authored-v1/plate/atlas-3.png",
+      "sha256": "70c29b7f0284840d33510e37955d49d8cd4fc742704801e5c9d798fe5f8d65b6"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/plate/atlas-2.png",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/game-assets/effects/authored-v1/plate/atlas-2.png",
+      "sha256": "76ad7f3fd4f6349a632853130822ef3675da7e397369ac1d6df0f80b59f89612"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/plate/atlas-1.png.meta",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/game-assets/effects/authored-v1/plate/atlas-1.png.meta",
+      "sha256": "b361f2ae7a78ca5e101a447e1ed136d8979ad804f3bf3e4f581d2058687a8262"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/plate/atlas-0.png.meta",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/game-assets/effects/authored-v1/plate/atlas-0.png.meta",
+      "sha256": "8051c171d4a612f14e349ad6d7b1567bb93673e6eb732f33252aa0b6f35e85a7"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/plate/sequence.json.meta",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/game-assets/effects/authored-v1/plate/sequence.json.meta",
+      "sha256": "76737fdd3774b51b9261332399f99f920c0ba01340ca62e4deab957f1d96cbe7"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/plate/atlas-2.png.meta",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/game-assets/effects/authored-v1/plate/atlas-2.png.meta",
+      "sha256": "101d48b6a01ebe4290a94824c4216f595e2b78e0e13ada6040468d695ddb0bdd"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/plate/atlas-3.png.meta",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/game-assets/effects/authored-v1/plate/atlas-3.png.meta",
+      "sha256": "d0aef3836bbfe217d5028504e0295ae483e16523499ec39d69618b089279b296"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/plate/sequence.json",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/game-assets/effects/authored-v1/plate/sequence.json",
+      "sha256": "d8bb4134fc308e8dd07e1ed6ae88e9c9ca622b9e07513d96f1a9f288fe65a5b9"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/plate.meta",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/game-assets/effects/authored-v1/plate.meta",
+      "sha256": "69c37ae994eaf4612d87329f3563501f47dd8127027d9434f576bd564c86173a"
+    },
+    {
+      "path": "assets/scripts/effects/PlateSequenceRenderer.ts",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/scripts/effects/PlateSequenceRenderer.ts",
+      "sha256": "9e25d44695394370b2d33542b8368dd8f9cc122899444e3750acf78b4e105506"
+    },
+    {
+      "path": "assets/scripts/effects/PlateSequenceRenderer.ts.meta",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/scripts/effects/PlateSequenceRenderer.ts.meta",
+      "sha256": "81b4f35b177080e0023648f7806ec2a8277ecc1049495d717b48c475755f98b7"
+    }
+  ],
+  "beforeMergeSnapshots": [
+    {
+      "path": "assets/scripts/effects/AuthoredEffectPolicy.ts",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/scripts/effects/AuthoredEffectPolicy.ts",
+      "sha256": "3ea42d5e3592725a7038a293949d1ef2fec60b39960e58f0fb7a476533dc0c32"
+    },
+    {
+      "path": "assets/scripts/effects/EffectController.ts",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/scripts/effects/EffectController.ts",
+      "sha256": "23f8ea9f60274588380aa07fedc7ca345b6f4729ab06d95d1b63e2513c850105"
+    },
+    {
+      "path": "assets/scripts/effects/EffectPlaybackCoordinator.ts",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/scripts/effects/EffectPlaybackCoordinator.ts",
+      "sha256": "44c8643001947a958194ae4ba0cd3b48d28dc0c021c8d12de1ce25f535f74f9f"
+    },
+    {
+      "path": "assets/scripts/effects/EffectProfileResolver.ts",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/scripts/effects/EffectProfileResolver.ts",
+      "sha256": "aef329098f25ba3a1f51cf96f2be0e0e73482fe7fde8aa056edc281ec8b126af"
+    },
+    {
+      "path": "tests/authored-effects-regression.cjs",
+      "archive": "art-source/retired-plate-v19/2026-10-13/tests/authored-effects-regression.cjs",
+      "sha256": "855bb4f8560810de02352527ea1d2e35a9fb2ee761b15d1582501e04f34099b2"
+    },
+    {
+      "path": "tests/program-effects-integration-regression.cjs",
+      "archive": "art-source/retired-plate-v19/2026-10-13/tests/program-effects-integration-regression.cjs",
+      "sha256": "6296814669ef9c858c4a54f1808d87f3a858b2cf866f87316f8911787ae57817"
+    }
+  ]
+}

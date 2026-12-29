@@ -1,0 +1,178 @@
+{
+  "date": "2026-10-13",
+  "reason": "Replaced with one registered renderer per pattern and one shared authored runtime",
+  "removed": [
+    {
+      "path": "assets/game-assets/effects/authored-v1/triple-with-pair/atlas-0.png",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/triple-with-pair/atlas-0.png",
+      "sha256": "04ae3c6fc5da2849f6df96c33d5ce5e98baf25d9a23db82e4c4ca3751355055f"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/triple-with-pair/atlas-0.png.meta",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/triple-with-pair/atlas-0.png.meta",
+      "sha256": "3faed4c92a09e1ba452a1f2509d691d20320a4660f3df65b4b3ca1283fcaa8e0"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/triple-with-pair/atlas-1.png",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/triple-with-pair/atlas-1.png",
+      "sha256": "b3bce915353061f31de546295bdf769de3a960f72464a1b01a8b60a5e414aae5"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/triple-with-pair/atlas-1.png.meta",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/triple-with-pair/atlas-1.png.meta",
+      "sha256": "ab32542e6c7588a426eeaaa719c989e313b73d6278cdec334de3077fbda6137a"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/triple-with-pair/sequence.json",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/triple-with-pair/sequence.json",
+      "sha256": "f27550861a05b4197987d65dac1a8063f08eefd0a352329074404d27a2283863"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/triple-with-pair/sequence.json.meta",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/triple-with-pair/sequence.json.meta",
+      "sha256": "2a5a9665a29088524243ab6209d74133eca8d69803761461d387f955bee45d8c"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/triple-with-pair.meta",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/triple-with-pair.meta",
+      "sha256": "ca74b4b49ad03d27cb5e4628db52b23e4254a765b0a1e9a746e16d0bb4eb88ce"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/straight/atlas-0.png",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/straight/atlas-0.png",
+      "sha256": "c8103da0e151f568195e419c512109663d70e64c876108a43907b49687f0577c"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/straight/atlas-0.png.meta",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/straight/atlas-0.png.meta",
+      "sha256": "d3c0d65cd8ea9c1226d378c6dac651d20b3a238dfc7b940485a68d0b73d9e29a"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/straight/atlas-1.png",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/straight/atlas-1.png",
+      "sha256": "6ca4827a48353ff3e414a5be07356d2b1fe5046fb7a5600e68d51e70e37b5ec1"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/straight/atlas-1.png.meta",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/straight/atlas-1.png.meta",
+      "sha256": "5177ade0bf1d8485aaac1227ae68ff7bc9a9966419f0f033f9e3385eb2657e5d"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/straight/sequence.json",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/straight/sequence.json",
+      "sha256": "c0f7cd637465a48f22e79c082273551cd6537db1078efec81142118bb08638a7"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/straight/sequence.json.meta",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/straight/sequence.json.meta",
+      "sha256": "b29aeaf2c089f590b821bf2d182e97320c74abf06647325f62e2eb10d916137e"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/straight.meta",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/straight.meta",
+      "sha256": "bbe3fbf3caff7edb4eebf03a909678b90b926093e48db31ef464378e75f0ca5f"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/four-bomb-v06/atlas-0.png",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/four-bomb-v06/atlas-0.png",
+      "sha256": "91a22e0c76792d2fa229d7e6a274d87ab3fc6be967a7c2f06e01952dceda7480"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/four-bomb-v06/atlas-0.png.meta",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/four-bomb-v06/atlas-0.png.meta",
+      "sha256": "d0ca2322acbb356b6c48c9901784228b62b8b78ed5ec5c8dc82238d2714cbf65"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/four-bomb-v06/sequence.json",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/four-bomb-v06/sequence.json",
+      "sha256": "0e001c9be1313cc1f63a92cba7804e86fff477b002de63a7359522fce2ff7879"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/four-bomb-v06/sequence.json.meta",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/four-bomb-v06/sequence.json.meta",
+      "sha256": "054e6af4a382f80033f64e5e745891784b61570c3a2429fd3aae6bdf0ff1132c"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/four-bomb-v06.meta",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/four-bomb-v06.meta",
+      "sha256": "c1accd870218085f05e3935b07494365b48e82c0c768c198bd95b5448730369d"
+    },
+    {
+      "path": "assets/scripts/development/FourBombV06Preview.ts",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/scripts/development/FourBombV06Preview.ts",
+      "sha256": "931cf040563b22e07bed02a73b649a20bbd51bedcb06c10eeca271e421b4159b"
+    },
+    {
+      "path": "assets/scripts/development/FourBombV06Preview.ts.meta",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/scripts/development/FourBombV06Preview.ts.meta",
+      "sha256": "ad70649673cee7cd97fb775586bfb74a0e6b378fb69d4702b3453ca5c28897f2"
+    },
+    {
+      "path": "assets/scenes/FourBombV06Preview.scene",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/scenes/FourBombV06Preview.scene",
+      "sha256": "13a22489a252b6de4a7dc714b7df0b6710379f0028c2afeae2475afcda2ca7a6"
+    },
+    {
+      "path": "assets/scenes/FourBombV06Preview.scene.meta",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/scenes/FourBombV06Preview.scene.meta",
+      "sha256": "1865892b6a5d0546658d55ba115e847dc75d192f502698b77111f5f0b8639b41"
+    },
+    {
+      "path": "scripts/prepare-four-bomb-v06-preview.py",
+      "archive": "art-source/retired-program-effects/2026-10-13/scripts/prepare-four-bomb-v06-preview.py",
+      "sha256": "c995d2a93b8d7863a6921e40550761d388e0269f5c6534306a0e0ea0816e1217"
+    },
+    {
+      "path": "scripts/four-bomb-v06-preview.build.json",
+      "archive": "art-source/retired-program-effects/2026-10-13/scripts/four-bomb-v06-preview.build.json",
+      "sha256": "639a228b792d5e2f78f3a877ec93e674f8650c065514229fda7ea3213d579aa6"
+    }
+  ],
+  "beforeMergeSnapshots": [
+    {
+      "path": "assets/scripts/effects/AuthoredEffectPolicy.ts",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/scripts/effects/AuthoredEffectPolicy.ts",
+      "sha256": "40e1f4182a91cd1249154caf6820a8a2969c538bd135144802a7527bf565d2d3"
+    },
+    {
+      "path": "assets/scripts/effects/AuthoredPlayEffectRenderer.ts",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/scripts/effects/AuthoredPlayEffectRenderer.ts",
+      "sha256": "2d7f4799d1d51fa5616bf2e562c72117f6b06207d8f2ddf084fbd45d20ffe7c1"
+    },
+    {
+      "path": "assets/scripts/effects/EffectController.ts",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/scripts/effects/EffectController.ts",
+      "sha256": "762dba75625fbb30d714bb63d59d76d5163822744564a9c8aa256abeafd1d567"
+    },
+    {
+      "path": "assets/scripts/effects/EffectPlaybackCoordinator.ts",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/scripts/effects/EffectPlaybackCoordinator.ts",
+      "sha256": "3cea9c33f5dbe3140b01103eccea744e0cfc1e8f033d279f529fc4d482d288b5"
+    },
+    {
+      "path": "assets/scripts/effects/EffectProfileResolver.ts",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/scripts/effects/EffectProfileResolver.ts",
+      "sha256": "3403bb1c64de75007272d52d21cf141a390b706a825f6ae708a829508caed31d"
+    },
+    {
+      "path": "tests/authored-effects-regression.cjs",
+      "archive": "art-source/retired-program-effects/2026-10-13/tests/authored-effects-regression.cjs",
+      "sha256": "3cf4161c5811532157bcc11e52e545499b07ddb49874ce69af152ef36e9110bd"
+    },
+    {
+      "path": "tests/audio-effects-regression.cjs",
+      "archive": "art-source/retired-program-effects/2026-10-13/tests/audio-effects-regression.cjs",
+      "sha256": "16a8a7af8820b9b84dd3ee60171c38b44be05c1408addf71969d1b28ef863c5e"
+    },
+    {
+      "path": "tests/effect-renderer-migration-regression.cjs",
+      "archive": "art-source/retired-program-effects/2026-10-13/tests/effect-renderer-migration-regression.cjs",
+      "sha256": "6a87732580350d42c526e93eb127d212b1a0399c97368c5053cad5c7de5bf589"
+    },
+    {
+      "path": "assets/scripts/effects/AuthoredPlayEffectRenderer.ts.meta",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/scripts/effects/AuthoredPlayEffectRenderer.ts.meta",
+      "sha256": "81b4f35b177080e0023648f7806ec2a8277ecc1049495d717b48c475755f98b7"
+    }
+  ]
+}

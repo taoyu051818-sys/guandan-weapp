@@ -1,0 +1,4 @@
+Straight reference-match V02.
+Title and sweep artwork authored inside this project. Chick parts are the exact user-supplied project assets from Downloads/顺子小鸡, incorporated in the approved AEP; no separate third-party licence evidence was found. Project use authorized by the owner request; no CC0 or other public redistribution grant asserted. No font software included.
+Source AEP SHA-256: 7465661114720765f63a657111d3d73a3913dc328784e1b6b62131f5e0288928
+Only effect-local art; no preview imagery.

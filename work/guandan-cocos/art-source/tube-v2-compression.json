@@ -1,0 +1,95 @@
+{
+  "method": "lossless-PNG-and-JSON-minification",
+  "groups": [
+    {
+      "group": "tube-v2",
+      "sourcePackage": "TUBE_CENTERFLOW_PROGRAM_DELIVERY",
+      "before": 228022,
+      "after": 184923,
+      "files": [
+        {
+          "file": "LICENSE.txt",
+          "before": 613,
+          "after": 613,
+          "sourceSha256": "56cc87c1470c770565ad14243b227faeb46044814307329f0123c0c323479dee",
+          "sha256": "56cc87c1470c770565ad14243b227faeb46044814307329f0123c0c323479dee",
+          "verification": "unchanged"
+        },
+        {
+          "file": "LICENSE.txt.meta",
+          "before": 179,
+          "after": 179,
+          "sourceSha256": "1bfaf404c9623c0350ccbeabb926a0464e3b3f551cca015ca2a2627a967283c3",
+          "sha256": "1bfaf404c9623c0350ccbeabb926a0464e3b3f551cca015ca2a2627a967283c3",
+          "verification": "unchanged"
+        },
+        {
+          "file": "tube-flow-sheet.png",
+          "before": 198793,
+          "after": 169282,
+          "sourceSha256": "54576181557cf0586c04434de8e91916550098820de3d1b769029e8888fa3be2",
+          "sha256": "8042adaea3c5c3577d2e70889610909ed93047ff179f14e6c1809e0d8c4f36b1",
+          "verification": "exact-decoded-RGBA"
+        },
+        {
+          "file": "tube-flow-sheet.png.meta",
+          "before": 999,
+          "after": 999,
+          "sourceSha256": "8a7b7ca456c87c7aa9a103eb683fadc59fcc1e99a7530a3b49d41c92888f838d",
+          "sha256": "8a7b7ca456c87c7aa9a103eb683fadc59fcc1e99a7530a3b49d41c92888f838d",
+          "verification": "unchanged"
+        },
+        {
+          "file": "tube-frame-map.json",
+          "before": 9845,
+          "after": 4341,
+          "sourceSha256": "7f01bb2256557a2ffa15e35def45ef9f630cc35d9b52e2c9dcfa8088bc5eff3d",
+          "sha256": "542586897c5af45d38c08b189b2ba598c681650bf2f173a4e2be449cfc997a7e",
+          "verification": "identical-JSON-values"
+        },
+        {
+          "file": "tube-frame-map.json.meta",
+          "before": 179,
+          "after": 179,
+          "sourceSha256": "66e28bb20bc4046c4c7fb5d7a4366fc0d08a3bdfd0a41964c26461bda158679a",
+          "sha256": "66e28bb20bc4046c4c7fb5d7a4366fc0d08a3bdfd0a41964c26461bda158679a",
+          "verification": "unchanged"
+        },
+        {
+          "file": "tube-runtime-manifest.json",
+          "before": 10214,
+          "after": 4098,
+          "sourceSha256": "e5cb1ea75370ac60ff6e7e0be3476e928af7b8114c3c1408d5b3e90b0b521432",
+          "sha256": "0bf8d2f6ebed0cd68b6ed70850de61d3a674949e084342ca1b0b5e5938db0568",
+          "verification": "identical-JSON-values"
+        },
+        {
+          "file": "tube-runtime-manifest.json.meta",
+          "before": 179,
+          "after": 179,
+          "sourceSha256": "d68db719a43658e3973241a6a01d30ebec37cb47c90269545e5ec70309089029",
+          "sha256": "d68db719a43658e3973241a6a01d30ebec37cb47c90269545e5ec70309089029",
+          "verification": "unchanged"
+        },
+        {
+          "file": "tube-title.png",
+          "before": 8557,
+          "after": 6589,
+          "sourceSha256": "0ef89c8959def262160b86b82145bdd1147c25392698fc513688e7fe46415122",
+          "sha256": "159fce0dec513013b38f04347756d9120f3638b489841ec073f943dcbc7d71d2",
+          "verification": "exact-decoded-RGBA"
+        },
+        {
+          "file": "tube-title.png.meta",
+          "before": 994,
+          "after": 994,
+          "sourceSha256": "023ebdfde2ad6a293b4872a0f1356ab3aaccb179ecea337808397cefcef258a9",
+          "sha256": "023ebdfde2ad6a293b4872a0f1356ab3aaccb179ecea337808397cefcef258a9",
+          "verification": "unchanged"
+        }
+      ]
+    }
+  ],
+  "before": 228022,
+  "after": 184923
+}

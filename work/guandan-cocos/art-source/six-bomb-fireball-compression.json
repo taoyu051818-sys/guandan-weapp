@@ -1,0 +1,1686 @@
+{
+  "method": "mobile downsample and RGBA16-to-RGBA8; exact atlas encoding after conversion",
+  "losslessToOriginal": false,
+  "sourceSize": [
+    1500,
+    1500
+  ],
+  "runtimeSize": [
+    512,
+    512
+  ],
+  "fps": 60,
+  "frames": 56,
+  "durationMs": 933.3333333333334,
+  "uniqueAtlasCells": 52,
+  "sourcePngBytes": 66102050,
+  "atlasPngBytes": 2302685,
+  "decodedAtlasBytes": 14680064,
+  "pages": [
+    {
+      "file": "fireball-sheet-0.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 973957,
+      "sha256": "fbc6c5d8203acd2464bebad4bd17158d8ad2a5399f24c947963bc4ff9e1d062b"
+    },
+    {
+      "file": "fireball-sheet-1.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 880389,
+      "sha256": "03c1b0d341d0ff0833216160bed4cb3dafd85b5924f911ff91a4519522a1417d"
+    },
+    {
+      "file": "fireball-sheet-2.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 339738,
+      "sha256": "48f70e3eca6a64be7508ad981017848620847a75d33218c5450d3bc6ebb1e80b"
+    },
+    {
+      "file": "fireball-sheet-3.png",
+      "size": [
+        1024,
+        512
+      ],
+      "bytes": 108601,
+      "sha256": "ae5daaabfaeaee5f8b2327ba43b1b1df1e30f8f442a078d8b6c5a4d19c3ed5be"
+    }
+  ],
+  "verification": "all 56 frames: exact alpha and visible RGBA versus mobile resampled reference",
+  "sources": [
+    {
+      "frame": 0,
+      "name": "炸弹5爆炸火球_0000.png",
+      "bytes": 1721522,
+      "sha256": "2aef88a093d81d2e3b05b3d3c40455e9235ccbfbcde651c3afae49805a3eefa7"
+    },
+    {
+      "frame": 1,
+      "name": "炸弹5爆炸火球_0001.png",
+      "bytes": 1734568,
+      "sha256": "7709cdfeeaef50ead4377ef31433bed902d493b4e412613dd10d97738c4122d3"
+    },
+    {
+      "frame": 2,
+      "name": "炸弹5爆炸火球_0002.png",
+      "bytes": 1765913,
+      "sha256": "eb96ba53f9ed1e8f7869af7627f9dcb7bba8cd64a7cd30ab53258a6c00a9acc5"
+    },
+    {
+      "frame": 3,
+      "name": "炸弹5爆炸火球_0003.png",
+      "bytes": 2061741,
+      "sha256": "9336652925e44cf42d75f4d057a4275e524292ba2923788f194684068067a6dc"
+    },
+    {
+      "frame": 4,
+      "name": "炸弹5爆炸火球_0004.png",
+      "bytes": 2073351,
+      "sha256": "eead9c15f386000898f62c9b75db814cf44a6472b16dc3568e7459fb4ff1633f"
+    },
+    {
+      "frame": 5,
+      "name": "炸弹5爆炸火球_0005.png",
+      "bytes": 2096571,
+      "sha256": "47d03354719bf229a2453da3e8565ec52e6be95447aea9d49b613518f236b9d2"
+    },
+    {
+      "frame": 6,
+      "name": "炸弹5爆炸火球_0006.png",
+      "bytes": 2134741,
+      "sha256": "c48c12c8891bc25902983836b37b0bf3fee111bfeb0db00d3940f197ffe2148f"
+    },
+    {
+      "frame": 7,
+      "name": "炸弹5爆炸火球_0007.png",
+      "bytes": 2158805,
+      "sha256": "d7f956b9b0678e609cf52ad315f2fbcab6f399a23ab5f0c4387e48a898263575"
+    },
+    {
+      "frame": 8,
+      "name": "炸弹5爆炸火球_0008.png",
+      "bytes": 2142349,
+      "sha256": "148333ae8740302d5eb6f758a50db2c4536bbf7329f7895e30461dbd2ee93c7a"
+    },
+    {
+      "frame": 9,
+      "name": "炸弹5爆炸火球_0009.png",
+      "bytes": 2147924,
+      "sha256": "1679a0c259e3f77f6ce6ce1c955b24fe810c534537009e973d5d3ae0d04f1a4f"
+    },
+    {
+      "frame": 10,
+      "name": "炸弹5爆炸火球_0010.png",
+      "bytes": 2160260,
+      "sha256": "1e908b2034d36fa6fe76e9db30c94cb3f5f2c3a1ecc2baffdbea1c5b56fe7a2a"
+    },
+    {
+      "frame": 11,
+      "name": "炸弹5爆炸火球_0011.png",
+      "bytes": 2116945,
+      "sha256": "6e1911a0800501d12b8db12af0e015d4b70d88bc03baf581d3ab5b68233f0d61"
+    },
+    {
+      "frame": 12,
+      "name": "炸弹5爆炸火球_0012.png",
+      "bytes": 2111931,
+      "sha256": "0f5aeb5784d39105a306927a10fe6d044ba416051578f38e140863cc7281b195"
+    },
+    {
+      "frame": 13,
+      "name": "炸弹5爆炸火球_0013.png",
+      "bytes": 2120032,
+      "sha256": "d18cc9bbc69196d437fd3cd2a62484d7183232b6911171144b31476380825e12"
+    },
+    {
+      "frame": 14,
+      "name": "炸弹5爆炸火球_0014.png",
+      "bytes": 2120726,
+      "sha256": "f914ab2620e229227bb0a1a67cc1de77bef04d9fafcf5fd6f87246fefc685f00"
+    },
+    {
+      "frame": 15,
+      "name": "炸弹5爆炸火球_0015.png",
+      "bytes": 2079523,
+      "sha256": "2a380ef9999bb1a61494c60addd6c5e7ebcbc10cc92e77d9fb0ab4f33e194b79"
+    },
+    {
+      "frame": 16,
+      "name": "炸弹5爆炸火球_0016.png",
+      "bytes": 2063851,
+      "sha256": "f5e39f3e338c7f3b91b45e5475fa454b4963a048e9b0f2552be7897fee047862"
+    },
+    {
+      "frame": 17,
+      "name": "炸弹5爆炸火球_0017.png",
+      "bytes": 2037345,
+      "sha256": "6ae535e4eba4c883e02b240dbbb251d14233145462876fc01671c1e07598df6a"
+    },
+    {
+      "frame": 18,
+      "name": "炸弹5爆炸火球_0018.png",
+      "bytes": 1980235,
+      "sha256": "9b4562347878e6de85369df5ba733f81f475930d96da48def9034ffed6ade220"
+    },
+    {
+      "frame": 19,
+      "name": "炸弹5爆炸火球_0019.png",
+      "bytes": 1949188,
+      "sha256": "69f6bfc6202e927ca2ca87b98b4b6bffe9fbfa43d74a0124ab2d49ce47ab0c8a"
+    },
+    {
+      "frame": 20,
+      "name": "炸弹5爆炸火球_0020.png",
+      "bytes": 1876619,
+      "sha256": "085ef52b3216a26babc3ac5ed50a9e246fac045ec5086193a4caa98ae67391ce"
+    },
+    {
+      "frame": 21,
+      "name": "炸弹5爆炸火球_0021.png",
+      "bytes": 1813826,
+      "sha256": "b166113965c4c4306460d8c5d8620805fcf433f1f3735e5beefb261bc529cfbb"
+    },
+    {
+      "frame": 22,
+      "name": "炸弹5爆炸火球_0022.png",
+      "bytes": 1664245,
+      "sha256": "927a7fa0df0e69c2ccae3f90d0c289385e39006d89e4d835af13e65a77e14e50"
+    },
+    {
+      "frame": 23,
+      "name": "炸弹5爆炸火球_0023.png",
+      "bytes": 1625800,
+      "sha256": "f36aad93f408c174b2a87f3ce4261698b4f94363616e237a36ab9ea6d42a8428"
+    },
+    {
+      "frame": 24,
+      "name": "炸弹5爆炸火球_0024.png",
+      "bytes": 1522085,
+      "sha256": "dcb070a0415000fb16cf43b204a2691b557924fa65beed4b5d31e1e4582803c8"
+    },
+    {
+      "frame": 25,
+      "name": "炸弹5爆炸火球_0025.png",
+      "bytes": 1272536,
+      "sha256": "abd747fa8fb36d1c5cd4f43b798ffc8cce0a4edd5356a7b71f7ae8ace063f5c8"
+    },
+    {
+      "frame": 26,
+      "name": "炸弹5爆炸火球_0026.png",
+      "bytes": 1196370,
+      "sha256": "1247e5f76efb9a9607d587eef747cf90858321267aea49e904c8ba36fdf53480"
+    },
+    {
+      "frame": 27,
+      "name": "炸弹5爆炸火球_0027.png",
+      "bytes": 1035873,
+      "sha256": "1d57865941d6936410f557d477187c0be2a46785161ffe1635149ed112b61dd8"
+    },
+    {
+      "frame": 28,
+      "name": "炸弹5爆炸火球_0028.png",
+      "bytes": 1005761,
+      "sha256": "1d7f77311df274ae9e3ee702132eae9e3d148c1cefb8ebf2cde5aa9e7a9901a8"
+    },
+    {
+      "frame": 29,
+      "name": "炸弹5爆炸火球_0029.png",
+      "bytes": 881567,
+      "sha256": "0987129255ec162543af74526eb5dcf2f7ad6a20baaca01cfe6a11bc61382477"
+    },
+    {
+      "frame": 30,
+      "name": "炸弹5爆炸火球_0030.png",
+      "bytes": 874274,
+      "sha256": "bb05fb1e734bf7f54adfcbd7264330f8bc0191785bf5483bbeade71cee0f5115"
+    },
+    {
+      "frame": 31,
+      "name": "炸弹5爆炸火球_0031.png",
+      "bytes": 833242,
+      "sha256": "195f32044b31507b8e20eaea9c474cca128042acd9a302229165d1bf1a8cde45"
+    },
+    {
+      "frame": 32,
+      "name": "炸弹5爆炸火球_0032.png",
+      "bytes": 764160,
+      "sha256": "156c45a4ed147ed544e5fb2fac3fc5d1558d4477365ba44c255daa178638aa4c"
+    },
+    {
+      "frame": 33,
+      "name": "炸弹5爆炸火球_0033.png",
+      "bytes": 712360,
+      "sha256": "e9f419ad035ed71142729a2a0b1517bf56c75217c6b8193f431f1f55136eb194"
+    },
+    {
+      "frame": 34,
+      "name": "炸弹5爆炸火球_0034.png",
+      "bytes": 692213,
+      "sha256": "77a0a0261760424a2807213170a63f436d2806a5f118bc209b9f167a879d0e81"
+    },
+    {
+      "frame": 35,
+      "name": "炸弹5爆炸火球_0035.png",
+      "bytes": 634651,
+      "sha256": "65533037d46dbcd74d3b013354601d1f7f89064b3c28ee4473eefdc8d39e06cf"
+    },
+    {
+      "frame": 36,
+      "name": "炸弹5爆炸火球_0036.png",
+      "bytes": 611996,
+      "sha256": "c7398d914c068ff07e0e084733956398b0e0f5bf1f9d7552a6ae3fc2248d76c4"
+    },
+    {
+      "frame": 37,
+      "name": "炸弹5爆炸火球_0037.png",
+      "bytes": 603573,
+      "sha256": "2c7d39ccb871b8eeabaa9f8b106204ff14c3fe9c04c5f92a3ff7d4ca77083370"
+    },
+    {
+      "frame": 38,
+      "name": "炸弹5爆炸火球_0038.png",
+      "bytes": 588841,
+      "sha256": "b040346c7e3bd49bc2b39a6a5e8a51e295649941e80e9bc98eb078c1d290c494"
+    },
+    {
+      "frame": 39,
+      "name": "炸弹5爆炸火球_0039.png",
+      "bytes": 572616,
+      "sha256": "2dbd47321c6c679782a8ad578e77a7d9fe16f7fa73de6798a3be4ed285a95171"
+    },
+    {
+      "frame": 40,
+      "name": "炸弹5爆炸火球_0040.png",
+      "bytes": 534133,
+      "sha256": "09907decb524577a0fe0e93b737efbebec3383cfd6598de44f98c681f9e770e8"
+    },
+    {
+      "frame": 41,
+      "name": "炸弹5爆炸火球_0041.png",
+      "bytes": 517148,
+      "sha256": "956f11475658705a869b895591060527b15d305cf6a57568195b89b92854951e"
+    },
+    {
+      "frame": 42,
+      "name": "炸弹5爆炸火球_0042.png",
+      "bytes": 470921,
+      "sha256": "4545959845190c76bd5e579bf843c86a072bd4ab3ccef112706685e8e571901a"
+    },
+    {
+      "frame": 43,
+      "name": "炸弹5爆炸火球_0043.png",
+      "bytes": 442750,
+      "sha256": "7be0f37f8cba519377eacad31f92a627ef5ce4ea7f0eeda4eec1570346e67869"
+    },
+    {
+      "frame": 44,
+      "name": "炸弹5爆炸火球_0044.png",
+      "bytes": 381877,
+      "sha256": "ab0be2fb93f8f5e9aba0d49a74ee0ed9503db594c6e35ff96835420df53837b5"
+    },
+    {
+      "frame": 45,
+      "name": "炸弹5爆炸火球_0045.png",
+      "bytes": 206272,
+      "sha256": "b7b01c3256d629eae1e1ee85b060dc4122452521b7b856a692ae39e8a7bef428"
+    },
+    {
+      "frame": 46,
+      "name": "炸弹5爆炸火球_0046.png",
+      "bytes": 196910,
+      "sha256": "d789fb1eae37b7a8bec382bc32e43a1b30077250e48b2121edd4cd9e587445eb"
+    },
+    {
+      "frame": 47,
+      "name": "炸弹5爆炸火球_0047.png",
+      "bytes": 248128,
+      "sha256": "94a48447127add83a0990afae127470d3e26021bf78e8c06fdb63f1d42860562"
+    },
+    {
+      "frame": 48,
+      "name": "炸弹5爆炸火球_0048.png",
+      "bytes": 268951,
+      "sha256": "56a277f6a25acd566e5619a7e9cacce7348d5ed09c8b400fcc34f1a947422cdb"
+    },
+    {
+      "frame": 49,
+      "name": "炸弹5爆炸火球_0049.png",
+      "bytes": 251050,
+      "sha256": "d8a47d11c7fbaca8928e08a3f1d4a82c84328fcd52ccf78b2b52f050d3177b93"
+    },
+    {
+      "frame": 50,
+      "name": "炸弹5爆炸火球_0050.png",
+      "bytes": 251050,
+      "sha256": "d8a47d11c7fbaca8928e08a3f1d4a82c84328fcd52ccf78b2b52f050d3177b93"
+    },
+    {
+      "frame": 51,
+      "name": "炸弹5爆炸火球_0051.png",
+      "bytes": 251050,
+      "sha256": "d8a47d11c7fbaca8928e08a3f1d4a82c84328fcd52ccf78b2b52f050d3177b93"
+    },
+    {
+      "frame": 52,
+      "name": "炸弹5爆炸火球_0052.png",
+      "bytes": 251050,
+      "sha256": "d8a47d11c7fbaca8928e08a3f1d4a82c84328fcd52ccf78b2b52f050d3177b93"
+    },
+    {
+      "frame": 53,
+      "name": "炸弹5爆炸火球_0053.png",
+      "bytes": 235437,
+      "sha256": "9aece1d95e3c0619d6a0ceafa7084b5ac782f4329f85e544dbab0ef42f97e34b"
+    },
+    {
+      "frame": 54,
+      "name": "炸弹5爆炸火球_0054.png",
+      "bytes": 17597,
+      "sha256": "c56963af344aa179a065e444e5317b337cef92d4228b1eab08044530c3ae35b6"
+    },
+    {
+      "frame": 55,
+      "name": "炸弹5爆炸火球_0055.png",
+      "bytes": 17597,
+      "sha256": "c56963af344aa179a065e444e5317b337cef92d4228b1eab08044530c3ae35b6"
+    }
+  ],
+  "frameMap": [
+    {
+      "frame": 0,
+      "page": 1,
+      "rect": [
+        289,
+        237,
+        264,
+        227
+      ],
+      "trimOffset": [
+        139,
+        145
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.0,
+        -2.5
+      ],
+      "referenceRgbaSha256": "197e967c94913d191132dc53979da695ab3b7b0c9e1fab6fc6dbce21bcdeaad4"
+    },
+    {
+      "frame": 1,
+      "page": 1,
+      "rect": [
+        557,
+        237,
+        266,
+        225
+      ],
+      "trimOffset": [
+        137,
+        145
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        14.0,
+        -1.5
+      ],
+      "referenceRgbaSha256": "15b360be84e2b54224757553761b97751798f33543d566aaad9260d995cec5f4"
+    },
+    {
+      "frame": 2,
+      "page": 2,
+      "rect": [
+        2,
+        2,
+        266,
+        224
+      ],
+      "trimOffset": [
+        137,
+        145
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        14.0,
+        -1.0
+      ],
+      "referenceRgbaSha256": "f7ff47b443157588404c2bb88e0d76baacc45296aef8ce6b230fefee68d08e21"
+    },
+    {
+      "frame": 3,
+      "page": 1,
+      "rect": [
+        561,
+        694,
+        267,
+        224
+      ],
+      "trimOffset": [
+        136,
+        145
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        13.5,
+        -1.0
+      ],
+      "referenceRgbaSha256": "bb4373bbde964cfa9aafd1051d3005f3bcdca7c3f31a91cbc6b951b502aa5a5b"
+    },
+    {
+      "frame": 4,
+      "page": 1,
+      "rect": [
+        560,
+        466,
+        271,
+        224
+      ],
+      "trimOffset": [
+        132,
+        144
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        11.5,
+        0.0
+      ],
+      "referenceRgbaSha256": "a4c331c42ce685f6638063d8c9db61698b243e9aaaadd79e0f6bfc0a90d39e59"
+    },
+    {
+      "frame": 5,
+      "page": 1,
+      "rect": [
+        284,
+        472,
+        272,
+        228
+      ],
+      "trimOffset": [
+        131,
+        141
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        11.0,
+        1.0
+      ],
+      "referenceRgbaSha256": "85e0179d41886bf75f89e88c391618caed554d66690941980461faf903ea3310"
+    },
+    {
+      "frame": 6,
+      "page": 1,
+      "rect": [
+        283,
+        707,
+        274,
+        229
+      ],
+      "trimOffset": [
+        129,
+        140
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        10.0,
+        1.5
+      ],
+      "referenceRgbaSha256": "c27bfec04dae7cbe7f89624ae0d1e6fe20e7688f3e4b22816aa97f9d1f0762ad"
+    },
+    {
+      "frame": 7,
+      "page": 1,
+      "rect": [
+        2,
+        707,
+        277,
+        229
+      ],
+      "trimOffset": [
+        126,
+        140
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        8.5,
+        1.5
+      ],
+      "referenceRgbaSha256": "3f70d52f0c003fcc46b005950f61d014739c51fb97f08c6cb96dfc2c684f1e5a"
+    },
+    {
+      "frame": 8,
+      "page": 1,
+      "rect": [
+        2,
+        472,
+        278,
+        231
+      ],
+      "trimOffset": [
+        125,
+        138
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        8.0,
+        2.5
+      ],
+      "referenceRgbaSha256": "1c717e3366884037d221498a8461e21b0f9ee972e0abc9c2547c31db7263cc1b"
+    },
+    {
+      "frame": 9,
+      "page": 0,
+      "rect": [
+        574,
+        718,
+        278,
+        233
+      ],
+      "trimOffset": [
+        125,
+        135
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        8.0,
+        4.5
+      ],
+      "referenceRgbaSha256": "2e071803c0a3d4aa9c354be8af9e2a47b8736189c0e0c314d3b96b85e9a407f9"
+    },
+    {
+      "frame": 10,
+      "page": 0,
+      "rect": [
+        574,
+        481,
+        280,
+        233
+      ],
+      "trimOffset": [
+        123,
+        135
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        7.0,
+        4.5
+      ],
+      "referenceRgbaSha256": "783779eef46cfc5881e521f9da79886cd66827b6bc2402dd92dc631bb563e5a9"
+    },
+    {
+      "frame": 11,
+      "page": 0,
+      "rect": [
+        289,
+        722,
+        281,
+        233
+      ],
+      "trimOffset": [
+        122,
+        135
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        6.5,
+        4.5
+      ],
+      "referenceRgbaSha256": "7c3f61c9f1c10257939116efc0e1183516f284b2d8023c62b2d3a78c14d23a16"
+    },
+    {
+      "frame": 12,
+      "page": 0,
+      "rect": [
+        289,
+        244,
+        281,
+        233
+      ],
+      "trimOffset": [
+        122,
+        135
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        6.5,
+        4.5
+      ],
+      "referenceRgbaSha256": "0a6ecc4d850098da39864eafcee80b0b47ca9d3cda0e089058aeb2e87e003dbe"
+    },
+    {
+      "frame": 13,
+      "page": 0,
+      "rect": [
+        288,
+        485,
+        282,
+        233
+      ],
+      "trimOffset": [
+        121,
+        135
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        6.0,
+        4.5
+      ],
+      "referenceRgbaSha256": "2f4e83bb88526253cc3f332a81b574a0dff4d9e432ec1f7dee91f1de6680c06e"
+    },
+    {
+      "frame": 14,
+      "page": 1,
+      "rect": [
+        577,
+        2,
+        283,
+        231
+      ],
+      "trimOffset": [
+        120,
+        137
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.5,
+        3.5
+      ],
+      "referenceRgbaSha256": "f613ac25c255162386039bb2ab752e33057056e34711c414c30fc952307e8c0c"
+    },
+    {
+      "frame": 15,
+      "page": 0,
+      "rect": [
+        2,
+        725,
+        283,
+        234
+      ],
+      "trimOffset": [
+        120,
+        135
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.5,
+        4.0
+      ],
+      "referenceRgbaSha256": "3f690f802933dcd68f7063143bb5f968e380af76dcc23f8bb58178c8c6533e82"
+    },
+    {
+      "frame": 16,
+      "page": 0,
+      "rect": [
+        2,
+        244,
+        283,
+        237
+      ],
+      "trimOffset": [
+        120,
+        132
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.5,
+        5.5
+      ],
+      "referenceRgbaSha256": "096e04567011e41ed500ece796f8a6b32026e94211d824538a75f7f62a425c17"
+    },
+    {
+      "frame": 17,
+      "page": 0,
+      "rect": [
+        2,
+        2,
+        281,
+        238
+      ],
+      "trimOffset": [
+        122,
+        131
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        6.5,
+        6.0
+      ],
+      "referenceRgbaSha256": "d8ec15a8a9c11e5d0175a4b42157db23b519cce52a849dc73e12694859050260"
+    },
+    {
+      "frame": 18,
+      "page": 0,
+      "rect": [
+        571,
+        2,
+        279,
+        238
+      ],
+      "trimOffset": [
+        124,
+        130
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        7.5,
+        7.0
+      ],
+      "referenceRgbaSha256": "b90dcb15a8aab9488e8e0b06d43b1bdf5558c70e1c2bb47a7734413fc7377b19"
+    },
+    {
+      "frame": 19,
+      "page": 0,
+      "rect": [
+        287,
+        2,
+        280,
+        238
+      ],
+      "trimOffset": [
+        123,
+        131
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        7.0,
+        6.0
+      ],
+      "referenceRgbaSha256": "2507531f46070b33cd396e5562f17f8941c4b2f89fa1f3de93833255440e90c7"
+    },
+    {
+      "frame": 20,
+      "page": 0,
+      "rect": [
+        2,
+        485,
+        282,
+        236
+      ],
+      "trimOffset": [
+        121,
+        132
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        6.0,
+        6.0
+      ],
+      "referenceRgbaSha256": "5fa8456c1923906b3211ba56bab069ead72452f21854e4486f8e40d4412ce4d1"
+    },
+    {
+      "frame": 21,
+      "page": 0,
+      "rect": [
+        574,
+        244,
+        281,
+        233
+      ],
+      "trimOffset": [
+        122,
+        135
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        6.5,
+        4.5
+      ],
+      "referenceRgbaSha256": "c78b5b5c0296f9799571b620e0fc4d32c0175525643fd568a3be62d80db7a49c"
+    },
+    {
+      "frame": 22,
+      "page": 1,
+      "rect": [
+        290,
+        2,
+        283,
+        231
+      ],
+      "trimOffset": [
+        120,
+        137
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.5,
+        3.5
+      ],
+      "referenceRgbaSha256": "d7cc50e9a8e77507e4a49dcb622d2ed44a9ca89a7249588e282439674ccf0f23"
+    },
+    {
+      "frame": 23,
+      "page": 1,
+      "rect": [
+        2,
+        237,
+        283,
+        231
+      ],
+      "trimOffset": [
+        120,
+        137
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.5,
+        3.5
+      ],
+      "referenceRgbaSha256": "a2f2e9b47cada3b8b5a480aa0d140d41e76a10038e89927a771d05b306e1ff3c"
+    },
+    {
+      "frame": 24,
+      "page": 1,
+      "rect": [
+        2,
+        2,
+        284,
+        231
+      ],
+      "trimOffset": [
+        119,
+        137
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.0,
+        3.5
+      ],
+      "referenceRgbaSha256": "37a9c4caa249f078cb02bea3f630f463885e693ce30455840e2ea10cb2048897"
+    },
+    {
+      "frame": 25,
+      "page": 2,
+      "rect": [
+        555,
+        225,
+        284,
+        217
+      ],
+      "trimOffset": [
+        119,
+        150
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.0,
+        -2.5
+      ],
+      "referenceRgbaSha256": "a94a3ae7fea6e56781aeb7aa831876321f7ec16fb2b8901d6a03fe12759f20de"
+    },
+    {
+      "frame": 26,
+      "page": 2,
+      "rect": [
+        2,
+        451,
+        284,
+        216
+      ],
+      "trimOffset": [
+        119,
+        152
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.0,
+        -4.0
+      ],
+      "referenceRgbaSha256": "14982a995ecdd2a8dd41bd0c86d60aaf56f8bf7892265dd45a7382cd54dff91d"
+    },
+    {
+      "frame": 27,
+      "page": 2,
+      "rect": [
+        578,
+        446,
+        284,
+        213
+      ],
+      "trimOffset": [
+        118,
+        154
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        4.0,
+        -4.5
+      ],
+      "referenceRgbaSha256": "2fe8b91e5ed5c10ae6b7997cad35d4038fa85d73a619b292066515d991fc8219"
+    },
+    {
+      "frame": 28,
+      "page": 2,
+      "rect": [
+        568,
+        665,
+        284,
+        214
+      ],
+      "trimOffset": [
+        118,
+        153
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        4.0,
+        -4.0
+      ],
+      "referenceRgbaSha256": "b1361dfbe767130e95a7ccc3a075e2a04bca66462ab088b812f7acc82950dfd1"
+    },
+    {
+      "frame": 29,
+      "page": 2,
+      "rect": [
+        290,
+        446,
+        284,
+        215
+      ],
+      "trimOffset": [
+        118,
+        152
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        4.0,
+        -3.5
+      ],
+      "referenceRgbaSha256": "c60ab984e61179bd25000cab3b2c189515ee69787d9a38cc471e6f8484707f3e"
+    },
+    {
+      "frame": 30,
+      "page": 2,
+      "rect": [
+        2,
+        671,
+        282,
+        216
+      ],
+      "trimOffset": [
+        120,
+        151
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.0,
+        -3.0
+      ],
+      "referenceRgbaSha256": "7a6ff13a32ee9b82ba4a9a25af343e021179a51dfd51d57c03b02e60bdca6839"
+    },
+    {
+      "frame": 31,
+      "page": 2,
+      "rect": [
+        2,
+        230,
+        281,
+        217
+      ],
+      "trimOffset": [
+        121,
+        150
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        5.5,
+        -2.5
+      ],
+      "referenceRgbaSha256": "b93db5559607155aa4fc2051f64e2441feeb85faf3928b0b0171ba66d84debc3"
+    },
+    {
+      "frame": 32,
+      "page": 2,
+      "rect": [
+        272,
+        2,
+        279,
+        223
+      ],
+      "trimOffset": [
+        123,
+        143
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        6.5,
+        1.5
+      ],
+      "referenceRgbaSha256": "8ad4fd4a7bce02f0542cd1ff90be9b0ebabab307a57f7f1f494edcd1ec97f311"
+    },
+    {
+      "frame": 33,
+      "page": 2,
+      "rect": [
+        555,
+        2,
+        276,
+        219
+      ],
+      "trimOffset": [
+        126,
+        148
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        8.0,
+        -1.5
+      ],
+      "referenceRgbaSha256": "4e6ab0e14319908c0e093ad17d572bc61859d59f9970b194384cad32d00e5281"
+    },
+    {
+      "frame": 34,
+      "page": 2,
+      "rect": [
+        288,
+        671,
+        276,
+        216
+      ],
+      "trimOffset": [
+        126,
+        151
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        8.0,
+        -3.0
+      ],
+      "referenceRgbaSha256": "78d1db3b97ca3db44f4b4ec498abed7d5a439b05c0c9c80ac80b8e0917bc3b30"
+    },
+    {
+      "frame": 35,
+      "page": 3,
+      "rect": [
+        2,
+        2,
+        272,
+        157
+      ],
+      "trimOffset": [
+        130,
+        210
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        10.0,
+        -32.5
+      ],
+      "referenceRgbaSha256": "0e902827dbc1de594f1b9bbbb21324735cccc725b5e09d061ba832b2ce59f13e"
+    },
+    {
+      "frame": 36,
+      "page": 3,
+      "rect": [
+        278,
+        2,
+        262,
+        155
+      ],
+      "trimOffset": [
+        140,
+        210
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.0,
+        -31.5
+      ],
+      "referenceRgbaSha256": "767a366f16ecdeedf28f7423a236be0d928bd09f2c7d56d9ddd3b81cf19962c2"
+    },
+    {
+      "frame": 37,
+      "page": 2,
+      "rect": [
+        287,
+        229,
+        262,
+        155
+      ],
+      "trimOffset": [
+        140,
+        210
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.0,
+        -31.5
+      ],
+      "referenceRgbaSha256": "d4c15f6e4e32f6fe4edf712cb4057e570337b786b62c4ff3c3d5c3fac5dcea17"
+    },
+    {
+      "frame": 38,
+      "page": 3,
+      "rect": [
+        544,
+        2,
+        261,
+        155
+      ],
+      "trimOffset": [
+        141,
+        210
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.5,
+        -31.5
+      ],
+      "referenceRgbaSha256": "405c1dba9f2a918602d0fbffe2ad94091b10f514268221157903a142ea9b678d"
+    },
+    {
+      "frame": 39,
+      "page": 3,
+      "rect": [
+        278,
+        161,
+        260,
+        153
+      ],
+      "trimOffset": [
+        141,
+        211
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.0,
+        -31.5
+      ],
+      "referenceRgbaSha256": "e7a2ea14e2972168be4d0affeabd2d7cf9fb07ca9cc37fdba36374ec978c7562"
+    },
+    {
+      "frame": 40,
+      "page": 2,
+      "rect": [
+        259,
+        891,
+        259,
+        122
+      ],
+      "trimOffset": [
+        142,
+        241
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.5,
+        -46.0
+      ],
+      "referenceRgbaSha256": "1f473bb42fec84c23d275373e9102fc2415db6b9ca7715c51e2ce6526ca23ca8"
+    },
+    {
+      "frame": 41,
+      "page": 2,
+      "rect": [
+        522,
+        891,
+        260,
+        119
+      ],
+      "trimOffset": [
+        142,
+        241
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        16.0,
+        -44.5
+      ],
+      "referenceRgbaSha256": "d5a904bc3a5ffda8cf50d18d1fde04ac6f5d566ce339088b72d49f9506151bce"
+    },
+    {
+      "frame": 42,
+      "page": 3,
+      "rect": [
+        2,
+        163,
+        260,
+        118
+      ],
+      "trimOffset": [
+        142,
+        242
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        16.0,
+        -45.0
+      ],
+      "referenceRgbaSha256": "48cd287b21c1c1990642638b6cd7e6cbe645510401086e7de5a1e0d9ed140519"
+    },
+    {
+      "frame": 43,
+      "page": 3,
+      "rect": [
+        2,
+        285,
+        257,
+        118
+      ],
+      "trimOffset": [
+        143,
+        242
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.5,
+        -45.0
+      ],
+      "referenceRgbaSha256": "31b4487b4d26e1a2feedd12a3968c7ad610f71d8e09e1deb0d99e8a03107ab66"
+    },
+    {
+      "frame": 44,
+      "page": 3,
+      "rect": [
+        542,
+        161,
+        255,
+        118
+      ],
+      "trimOffset": [
+        144,
+        242
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.5,
+        -45.0
+      ],
+      "referenceRgbaSha256": "3b010d1c36dc1704a2e1983efbc7de2f8049e767c18dddd7effd459fe1407e05"
+    },
+    {
+      "frame": 45,
+      "page": 2,
+      "rect": [
+        2,
+        891,
+        253,
+        124
+      ],
+      "trimOffset": [
+        145,
+        242
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.5,
+        -48.0
+      ],
+      "referenceRgbaSha256": "c6e31b6cbe162bd22bcc7987ff48b09b35a12681f501f7e4ebe663b64022c7ac"
+    },
+    {
+      "frame": 46,
+      "page": 3,
+      "rect": [
+        542,
+        283,
+        244,
+        115
+      ],
+      "trimOffset": [
+        145,
+        244
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        11.0,
+        -45.5
+      ],
+      "referenceRgbaSha256": "c955ab27464e02650e2cd94e35780bd09c7a60b8ff141f9dc81a4a899bfd4401"
+    },
+    {
+      "frame": 47,
+      "page": 3,
+      "rect": [
+        263,
+        318,
+        240,
+        113
+      ],
+      "trimOffset": [
+        146,
+        245
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        10.0,
+        -45.5
+      ],
+      "referenceRgbaSha256": "ebf67ab4ed8ac61434a5c892b70092ea8315eda024dbbdbef82594e2ba8b649f"
+    },
+    {
+      "frame": 48,
+      "page": 3,
+      "rect": [
+        809,
+        2,
+        206,
+        111
+      ],
+      "trimOffset": [
+        180,
+        246
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        27.0,
+        -45.5
+      ],
+      "referenceRgbaSha256": "f059e025b1fd7211775584215877be8b44a40c2ede11ec92d8ef70fa403f2257"
+    },
+    {
+      "frame": 49,
+      "page": 3,
+      "rect": [
+        809,
+        117,
+        196,
+        110
+      ],
+      "trimOffset": [
+        183,
+        246
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        25.0,
+        -45.0
+      ],
+      "referenceRgbaSha256": "4a59d0d566dd3c1b499e0d663ef06e9129541c5b8810f8a7d6d989a2f60bd2d2"
+    },
+    {
+      "frame": 50,
+      "page": 3,
+      "rect": [
+        809,
+        117,
+        196,
+        110
+      ],
+      "trimOffset": [
+        183,
+        246
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        25.0,
+        -45.0
+      ],
+      "referenceRgbaSha256": "4a59d0d566dd3c1b499e0d663ef06e9129541c5b8810f8a7d6d989a2f60bd2d2"
+    },
+    {
+      "frame": 51,
+      "page": 3,
+      "rect": [
+        809,
+        117,
+        196,
+        110
+      ],
+      "trimOffset": [
+        183,
+        246
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        25.0,
+        -45.0
+      ],
+      "referenceRgbaSha256": "4a59d0d566dd3c1b499e0d663ef06e9129541c5b8810f8a7d6d989a2f60bd2d2"
+    },
+    {
+      "frame": 52,
+      "page": 3,
+      "rect": [
+        809,
+        117,
+        196,
+        110
+      ],
+      "trimOffset": [
+        183,
+        246
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        25.0,
+        -45.0
+      ],
+      "referenceRgbaSha256": "4a59d0d566dd3c1b499e0d663ef06e9129541c5b8810f8a7d6d989a2f60bd2d2"
+    },
+    {
+      "frame": 53,
+      "page": 0,
+      "rect": [
+        859,
+        2,
+        159,
+        108
+      ],
+      "trimOffset": [
+        192,
+        247
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        15.5,
+        -45.0
+      ],
+      "referenceRgbaSha256": "0616fb861d09608a233ae88194a88ff00e08f9eca83922fde2381bf52ec6b47d"
+    },
+    {
+      "frame": 54,
+      "page": 0,
+      "rect": [
+        854,
+        2,
+        1,
+        1
+      ],
+      "trimOffset": [
+        0,
+        0
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        -255.5,
+        255.5
+      ],
+      "referenceRgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+    },
+    {
+      "frame": 55,
+      "page": 0,
+      "rect": [
+        854,
+        2,
+        1,
+        1
+      ],
+      "trimOffset": [
+        0,
+        0
+      ],
+      "originalSize": [
+        512,
+        512
+      ],
+      "offset": [
+        -255.5,
+        255.5
+      ],
+      "referenceRgbaSha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+    }
+  ]
+}

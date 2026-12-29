@@ -5,7 +5,6 @@ import { createStarGlintSequence as sequence } from './StarGlintPolicy'
 export const LOBBY_STAR_GLINT = Object.freeze({
   quickStart: sequence(96, 1, 0, [[.06, .13], [.94, .13], [.91, .87]]),
   friend: sequence(78, .95, .55, [[.23, .34], [.52, .07], [.82, .38]]),
-  shop: sequence(46, .92, 1.1, [[.44, .44], [.62, .17], [.83, .57]]),
   trophy: sequence(68, .95, 1.65, [[.23, .21], [.43, .24], [.72, .25]]),
 })
 

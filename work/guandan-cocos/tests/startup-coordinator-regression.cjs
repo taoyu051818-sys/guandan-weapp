@@ -246,6 +246,13 @@ const createHarness = initializeApplication => {
     await settle()
     assert.equal(artworkInitializeCount, 1)
 
+    queuedBundles.push({ promise: Promise.resolve({}) })
+    let finishEffects
+    const warming = createHarness(() => new Promise(resolve => { finishEffects = resolve }))
+    warming.coordinator.markSceneStarted();warming.coordinator.begin();await settle()
+    assert.equal(warming.readyCount(),0,'loading overlay stays until effect resources finish')
+    finishEffects();await settle();assert.equal(warming.readyCount(),1)
+
     console.log('startup coordinator regression checks passed')
   } finally {
     console.error = originalConsoleError

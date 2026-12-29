@@ -80,7 +80,6 @@ export class LobbyPageDomain {
   private readonly quickGlintClock = { elapsed: 0 }
   private readonly trophyGlintClock = { elapsed: 0 }
   private readonly friendGlintClock = { elapsed: 0 }
-  private readonly shopGlintClock = { elapsed: 0 }
   private readonly classicEntryClock = { elapsed: 0, playing: false }
   private primaryAction: { node: Node, title: Label, subtitle: Label } | null = null
 
@@ -193,8 +192,8 @@ export class LobbyPageDomain {
         else entry.action()
     } })), { allowed: () => this.ambientAllowed(ui), clock: this.trophyGlintClock, friendClock: this.friendGlintClock, classicClock: this.classicEntryClock })
     this.playerProfilePresenter.render(ui, layout)
-    renderLobbyShop(ui, layout, LOBBY_ART.shopChick, this.dependencies.showShop,
-      { allowed: () => this.ambientAllowed(ui), clock: this.shopGlintClock })
+    renderLobbyShop(ui, layout, this.dependencies.showShop,
+      { allowed: () => this.ambientAllowed(ui) })
     renderLobbyServices(ui, layout, id => this.dependencies.openService(id), this.dependencies.screen.viewport.nativeCapsule)
     const { x, y, width, height } = layout.quick
     this.renderQuickStart(ui, x, y, width, height, layout.scale)

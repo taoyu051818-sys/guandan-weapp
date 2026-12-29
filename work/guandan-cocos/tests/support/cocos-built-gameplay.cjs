@@ -26,6 +26,21 @@ const own = (ranks, suit = null) => {
   })
 }
 const ordinary = own([3, 4, 5, 6, 7, 10, 10, 'Q'])
+const { EffectProfileResolver } = get('EffectProfileResolver')
+const effectResolver = new EffectProfileResolver()
+const straightCards = ordinary.slice(0, 5)
+const straightInfo = rules.getPlayInfo(straightCards, profile)
+const straightAction = { playerId: 'p1', cards: straightCards, type: straightInfo.type, resolution: straightInfo }
+assert.equal(effectResolver.resolve(straightAction, 'full').key, 'straight-v2')
+assert.equal(effectResolver.resolve(straightAction, 'reduced').durationMs, 1000)
+assert.equal(effectResolver.resolve(straightAction, 'off').key, 'none')
+const flushCards = own([3, 4, 5, 6, 7], 'club'), flushInfo = rules.getPlayInfo(flushCards, profile)
+assert.equal(effectResolver.resolve({ ...straightAction, cards: flushCards, type: flushInfo.type, resolution: flushInfo }, 'full').key, 'straight-flush-v2')
+for (const [ranks, expected] of [[[3, 3, 3, 3, 3, 3, 3], 'seven-bomb-v3-b75'], [[3, 3, 3, 3, 3], 'five-bomb-v7'], [[3, 3, 3, 3, 3, 3], 'six-bomb-fireball-v1'], [[3, 3, 4, 4, 5, 5], 'tube-v2'], [[3, 3, 3, 4, 4, 4], 'plate-v2'], [[3, 3, 3, 4, 4], 'triple-with-pair-v2'], [[3, 3, 3, 3], 'four-bomb-v2']]) {
+  const cards = own(ranks), info = rules.getPlayInfo(cards, profile)
+  assert.equal(effectResolver.resolve({ playerId: 'p1', cards, type: info.type, resolution: info }, 'full').key, expected)
+}
+console.log(`Built ${target}: all nine program effects, preserved reduced timing and visual-off passed`)
 const classic = createGame(9, 'p1', profile, createSeededRandom(260910), 'random')
 const concentrated = createGame(9, 'p1', profile, createSeededRandom(260910), 'no-shuffle')
 const fixtures = [

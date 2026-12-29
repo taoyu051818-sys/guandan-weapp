@@ -94,10 +94,9 @@ export const chooseTeamPlay = (
     const route = planner.after(cards);
     const damage = getPlayResourceDamage(view.hand, cards);
     let priority = 50;
-    // Keep controls on later free leads too: losing the first card does not
-    // make a long hand an endgame. A short tail may still justify a bomb; when
-    // every ordinary lead breaks a bomb, do not force that destructive split.
-    if (!target && bomb && (firstLead || (!urgent && intactOrdinaryLead && route.turns > 2))) {
+    // A bomb can buy the next lead, not the one after that. Keep it when
+    // the remaining hand cannot go out in one play and we can lead intact.
+    if (!target && bomb && (firstLead || (!urgent && intactOrdinaryLead && route.turns > 1))) {
       priority = 20;
       reservedLeadBomb = true;
     }

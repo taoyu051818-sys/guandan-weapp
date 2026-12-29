@@ -1,0 +1,15 @@
+{
+  "platform": "wechatgame",
+  "debug": false,
+  "sourceMaps": false,
+  "buildPath": "project://build",
+  "outputName": "wechatgame",
+  "name": "wechatgame",
+  "startScene": "fae6640e-28dc-4c35-9d4c-8fa4933f8761",
+  "scenes": [
+    {
+      "url": "db://assets/scenes/Game.scene",
+      "uuid": "fae6640e-28dc-4c35-9d4c-8fa4933f8761"
+    }
+  ]
+}

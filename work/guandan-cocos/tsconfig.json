@@ -1,5 +1,6 @@
 {
   "extends": "./temp/tsconfig.cocos.json",
+  "exclude": ["node_modules", "build", "library", "temp", "art-source"],
   "compilerOptions": {
     "lib": ["ES2019", "DOM"],
     "skipLibCheck": true,

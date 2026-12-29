@@ -1,0 +1,65 @@
+四套程序特效替换记录 · 2026-10-13
+
+运行映射
+三带二 → triple-with-pair-v2；顺子 V02 → straight-v2；
+同花顺 V33 → straight-flush-v2；四张炸弹 V09 → four-bomb-v2。
+钢板、五张及以上炸弹、点击反馈、商城入口保留现有实现。
+
+状态所有权
+EffectController 是唯一注册入口，每个新版键只注册一个 renderer。
+EffectPlaybackCoordinator 串行持有出牌、飞牌、落牌和装饰层的完成句柄。
+只有协调器释放真实落牌；重复飞牌到达不再触发第二次装饰层。
+四套程序特效共用 assets/scripts/effects/authored 内一份播放器/采样器。
+取消、恢复、切到后台、禁用和销毁均使旧代际失效；迟到的加载不能重播。
+四炸的音效/震动由 V09 impact 事件拥有，协调器只在不可用时提供一次降级声音。
+ProgramEffectsPreview 使用实际 EffectController + PlayAreaController，未另建演出状态机。
+未改动共享规则生成代码、服务器匹配逻辑和网络状态机。
+
+归档
+art-source/retired-program-effects/2026-10-13/archive-manifest.json
+记录旧资源、V06 预览代码和合并前控制器的路径与 SHA256。
+原 authored-v1/triple-with-pair、authored-v1/straight、authored-v1/four-bomb-v06
+已从 assets 删除；旧 AuthoredPlayEffectRenderer 改为仅负责钢板的 PlateSequenceRenderer。
+三种旧牌型键永久拒绝注册，防止今后回流。
+归档位于 art-source，不进入 Cocos Asset Bundle 或微信包。
+旧 V06 本地构建另移至工作区 work/archived-previews/four-bomb-v06-preview。
+历史压缩报告仅作审计保留，不是可运行入口。恢复旧版必须整体撤回对应映射，不能并行注册。
+
+压缩
+脚本 scripts/compress-program-effects.py 使用 Pillow 和 ZopfliPNG。
+仅采用不大于原文件的 PNG，逐像素校验包括透明像素 RGB 在内的 RGBA 完全相同；
+JSON 去空白后校验解析值完全相同；许可证、meta 和其他文件保留。
+三带二：190744 → 160903 bytes
+顺子：188247 → 140250 bytes
+同花顺：11409162 → 8734469 bytes
+四炸：1506636 → 1240623 bytes
+四组共 13294789 → 10276245 bytes，减少约 22.7%。不含少量共享材质文件。
+完整逐文件哈希见 art-source/program-effects-compression.json。
+贴图尺寸不变；无损文件压缩不会减少 GPU 解码内存。同花顺 full 约 43.48 MiB、
+reduced 约 35.40 MiB（原交付资源估算），仍需手机长局和低内存测试。
+压缩保证的是本次程序包素材不失真，不表示运行时与 AE 原片逐帧等价。
+
+本地预览
+用 Cocos Creator 3.8.8 打开本项目并运行 assets/scenes/ProgramEffectsPreview.scene。
+四个牌型按钮可切换；底部可重播、切换座位、完整/精简、循环/单次、停止。
+预览只计数报牌和音效回调，不播放声音，也不登录或请求匹配。
+Web 构建配置 scripts/program-effects-preview.build.json，构建后执行
+node scripts/finalize-program-effects-preview.mjs，使预览适配窄侧栏。
+本机预览地址 http://127.0.0.1:19733/，依赖本地预览服务运行。
+
+验证和发布边界
+默认测试链含 5 套交付回归与 program-effects-integration-regression，覆盖解析、时序、
+重复触发、取消、引用释放、异步加载后切后台、真实队列所有权和归档哈希。
+微信构建使用 scripts/program-effects-wechat.build.json，只包含正式 Game 场景。
+构建后运行 finalize-wechat-build.mjs --release、verify-wechat-build.mjs --package-only、
+image-resource-audit.mjs --wechat。构建包主包 3471662 bytes，资源分包 23863784 bytes，
+总包 27335446 bytes（26.07 MiB）。当前项目 PNG 总计 125 张、19503994 bytes。
+构建内规则/匹配恢复/新版四牌型映射检查使用实际 Cocos 产物，渲染和原生服务为测试替身。
+本次仅完成源码接入、本地 Cocos 预览和微信包构建；未上传微信或完成手机 GPU/多人验收。
+浏览器仍有既有 CardView 的 LabelOutline 废弃属性提示，不影响本次特效加载。
+
+最终核验：默认链 115 项退出状态全部通过；其中两项引擎测试首次因默认安装路径跳过，
+已指定本机 Creator 3.8.8 引擎目录以 --require-engine 补跑，均通过。
+TypeScript（portable-runtime / ci-core）、39 文件共享规则同步、架构、仓库边界和代码健康通过。
+实际浏览器可见四种特效，完整/精简、换座位、停止通过人工抽查；此次会话控制台无 error。
+验收截图在工作区 outputs/四套程序特效_验收截图，未进行手机性能或声音听感验收。

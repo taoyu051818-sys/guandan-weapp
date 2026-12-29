@@ -297,6 +297,24 @@ export class MatchmakingService {
     })
   }
 
+  async getActive (userId) {
+    const now = this.now()
+    return this.store.transaction(state => {
+      ensureMatchCollections(state)
+      this.expireAll(state, now)
+      this.botFill.fillExpired(state, now)
+      const matchId = state.activeMatchByUser[userId]
+      const match = matchId ? state.matches[matchId] : null
+      const participant = match?.participants.find(item => item.userId === userId)
+      if (!match || !participant || !['matching', 'matched', 'playing'].includes(match.status) || !['matching', 'matched', 'playing'].includes(participant.status)) {
+        if (matchId) delete state.activeMatchByUser[userId]
+        return null
+      }
+      return { ticketId: match.id, status: participant.status,
+        ...(match.kind === friendRoomKind ? { roomKind: 'friend' } : { roomKind: 'match', queueId: match.mode }) }
+    })
+  }
+
   async getStatus (userId, matchId) {
     const view = matches => {
       if (!matches[matchId]) throw notFound('MATCH_NOT_FOUND', '匹配记录不存在')

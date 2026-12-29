@@ -1,5 +1,5 @@
 import { MATCH_QUEUE_IDS } from '../FrontPageGatewayContracts'
-import type { MatchQueueId, MatchTicket } from '../FrontPageGatewayContracts'
+import type { ActiveMatch, MatchQueueId, MatchTicket } from '../FrontPageGatewayContracts'
 import type { GameEndpointPolicy } from './contracts'
 import { isEntryAttemptId } from '../../network/LobbyEntryAttempt'
 import { parseNetworkEndpoint, type NetworkEndpoint } from '../NetworkEndpoint'
@@ -17,6 +17,17 @@ type RawMatchTicket = Partial<MatchTicket> & {
 
 const matchStatuses: MatchTicket['status'][] = ['matching', 'matched', 'playing', 'completed', 'aborted', 'cancelled']
 const matchSeats: NonNullable<MatchTicket['seat']>[] = ['p1', 'p2', 'p3', 'p4']
+
+/** Active lookup carries no expiring credentials and never accepts an arbitrary account ID. */
+export const normalizeActiveMatch = (raw: unknown): ActiveMatch => {
+  const source = requireRecord(raw, '当前匹配')
+  const ticketId = requireNonEmptyString(source.ticketId, '当前匹配 ID')
+  if (typeof source.status !== 'string' || !['matching', 'matched', 'playing'].includes(source.status)) throw malformedResponse('当前匹配状态不合法')
+  const status = source.status as ActiveMatch['status']
+  if (source.roomKind === 'friend') return { ticketId, status, roomKind: 'friend' }
+  if (source.roomKind !== 'match' || !MATCH_QUEUE_IDS.includes(source.queueId as MatchQueueId)) throw malformedResponse('当前匹配玩法不合法')
+  return { ticketId, status, roomKind: 'match', queueId: source.queueId as MatchQueueId }
+}
 
 export const normalizeGameEndpoint = (value: unknown, policy: GameEndpointPolicy): string => {
   const endpoint = requireNonEmptyString(value, '匹配服务地址')

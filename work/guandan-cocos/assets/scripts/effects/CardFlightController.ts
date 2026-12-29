@@ -104,7 +104,7 @@ export class CardFlightController {
     return handle
   }
 
-  public skipAll (reason: EffectCancelReason = 'skipped'): void {
+  public cancelAll (reason: EffectCancelReason): void {
     const handles = Array.from(this.handles)
     this.handles.clear()
     handles.forEach(handle => handle.cancel(reason))

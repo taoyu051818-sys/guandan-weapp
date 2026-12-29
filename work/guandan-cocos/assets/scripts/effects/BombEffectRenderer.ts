@@ -352,7 +352,7 @@ export class BombEffectRenderer implements EffectRenderer {
     try { context.services?.vibrate?.(context.profile.haptic) } catch (error) { context.services?.reportError?.(`${context.profile.key}:haptic`, error) }
     try { context.services?.notifyImpact?.() } catch (error) { context.services?.reportError?.(`${context.profile.key}:impact`, error) }
     let cardReaction: EffectHandle | null = null
-    const strength = recipe.key === 'bomb-small' ? 'light' : recipe.key === 'bomb-medium' ? 'medium' : 'strong'
+    const strength = 'strong'
     try {
       cardReaction = context.services?.reactTableCards?.({
         impactWorldPosition: context.targetWorldPosition?.clone() ?? context.roots.topRoot.worldPosition.clone(),

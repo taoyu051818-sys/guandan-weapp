@@ -11,6 +11,8 @@
 3. 打开现有的 `assets/scenes/Game.scene`。场景已包含横屏 `1280×720` 设计分辨率和 `GameScene`；首次运行会自动装配 `GameSession`、牌局、座位、出牌区、菜单、大厅和音频控制器，方便在没有正式 prefab 前直接预览完整流程。
 4. 构建目标选择「微信小游戏」。横屏设计分辨率已经提交到 `settings/v2/packages/project.json`。
 
+特效预览使用 `assets/scenes/ProgramEffectsPreview.scene`，已包含六炸火球在内的七套效果。六炸本轮缩小到 512px 后打包，见 [六炸接入说明](docs/SIX_BOMB_FIREBALL_20261013.txt)。
+
 ## 架构基线
 
 当前分层与状态所有权见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)；2026-09-08 的代码清理、开发入口和风险结论见 [`docs/CODE_HEALTH.md`](docs/CODE_HEALTH.md)，逐文件清单见 [`docs/CODE_FILE_INVENTORY.md`](docs/CODE_FILE_INVENTORY.md)。专项退役与真实包体对比见 [`docs/RETIREMENT_PACKAGE_AUDIT_20260908.md`](docs/RETIREMENT_PACKAGE_AUDIT_20260908.md)。新增模块先运行 `npm run verify:architecture`、`npm run verify:health` 和 `npm run verify:retirement`；共享规则只改 `shared-core/src`，再同步到客户端。
@@ -40,7 +42,8 @@ npm run verify:wechat-build
 - `ScreenAdapter` 监听 `canvas-resize`，用真实可视尺寸和安全区重新布局牌桌、手牌、座位、操作区及托管入口，并重绘背景；
 - `assets/game-assets/backgrounds/lobby-lingshui-coast-v1.jpg` 是菜单和大厅的海滨背景，`assets/game-assets/backgrounds/table-perspective-blue-v2.jpg` 是对局牌桌背景；两者会按页面状态淡入切换，并由 `ScreenAdapter` 以等比 cover 方式适配横屏尺寸和安全区；
 - `CardSkinResolver` 用 36 张项目授权牌面组件和 1 张 NiuMa MIT 牌底组合 54 种单副牌面；手牌、桌面牌和飞牌特效只使用这一条经典 PNG 渲染链路，共用同一帧缓存。全部牌面在大厅初始化前预加载，缺图时停留在资源重试页，不再切换为文字牌面；
-- 统一 `EffectController`：规则语义解析、强度、四方飞牌、对象池及炸弹表现；非炸弹牌型以飞牌和一次女声报牌为准，不恢复级牌专属声、光环和已退役流程特效；
+- 统一 `EffectController`：规则语义解析、四方飞牌、队列和取消；三带二、顺子 V02、同花顺 V33、四炸 V09、钢板 V2、三连对 V2 使用压缩程序交付资源和一份共享播放运行时，每种牌型只注册一个播放器。旧三带二、旧顺子、四炸 V06 和钢板 V19 序列代码/素材已移至包外归档；点击与商城继续使用 UI 序列。前四套接入见 [`docs/PROGRAM_EFFECTS_20261013.txt`](docs/PROGRAM_EFFECTS_20261013.txt)，钢板替换见 [`docs/PLATE_V2_20261013.txt`](docs/PLATE_V2_20261013.txt)，三连对见 [`docs/TUBE_V2_20261013.txt`](docs/TUBE_V2_20261013.txt)；
+- 大厅商城入口采用 90 帧透明小鸡动画，30fps/3 秒循环；256×256 运行版压缩约 67.78%，按钮与标题保持原入口，关闭动效时显示首帧。见 [`docs/SHOP_ANIMATION_20261006.md`](docs/SHOP_ANIMATION_20261006.md)；
 - `AudioProfiles` 统一局开始、发牌、出牌、三种不要、0–5 倒计时、关键牌型与胜负的语义音频映射；报牌仅使用女声（NiuMa、授权单张 5 女声和钢板 TTS），资源缺失会安全回退或静默；
 - 手牌已加入错峰发牌、固定尺寸的选中/锁定反馈和重排过渡；选中、锁定与堆叠均不改变卡牌缩放或层级；正式桌面牌先显示，装饰特效不阻塞输入、AI 或网络消息；震屏仅作用于 `GameTableShakeRoot`，HUD 和返回按钮保持稳定；
 - 特效控制器保留「完整 / 精简 / 关闭」质量配置和震动策略，但没有玩家设置页或实验室入口；断线重连和跨局恢复只显示最终状态，不重放历史大特效；联机倒计时严格读取服务端 `turnDeadlineAt`，连续超时、主动托管和断线托管都由服务端权威驱动；

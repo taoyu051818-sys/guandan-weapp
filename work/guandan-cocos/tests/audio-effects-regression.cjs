@@ -154,13 +154,12 @@ assert.equal(fs.readdirSync(path.join(projectRoot, 'assets/game-assets/audio/voi
 
 const policy = loadPureTs(effectPolicyPath)
 assert.deepEqual(policy.DEFAULT_EFFECT_POLICY, {
-  maxMajorEffectCount: 1,
+  majorEffectsEnabled: true,
   allowInputDuringEffect: true,
-  replaceLowerLevelEffect: true,
 })
-assert.equal(policy.resolveEffectPolicy({ maxMajorEffectCount: 0 }).maxMajorEffectCount, 0)
-assert.equal(policy.resolveEffectPolicy({ maxMajorEffectCount: 1 }).maxMajorEffectCount, 1)
-assert.equal(policy.resolveEffectPolicy({ replaceLowerLevelEffect: false }).replaceLowerLevelEffect, false)
+assert.equal(policy.resolveEffectPolicy({ majorEffectsEnabled: false }).majorEffectsEnabled, false)
+assert.equal(policy.resolveEffectPolicy({ majorEffectsEnabled: true }).majorEffectsEnabled, true)
+assert.equal('replaceLowerLevelEffect' in policy.resolveEffectPolicy(), false)
 assert.equal(policy.resolveEffectPolicy().allowInputDuringEffect, true, 'effects must never own gameplay input')
 
 const PlayType = {
@@ -297,7 +296,9 @@ if (requireBuild) {
   assert.equal(crypto.createHash('sha256').update(fs.readFileSync(builtBattleBgmPath)).digest('hex'), '11958667ef7fcbb0c6ab10e18c04c459b996e4e86c651a8695f6c20613b5db3c')
 }
 
-const effects = loadPureTs(effectResolverPath, { '../core/generated': { PlayType } })
+const archived = loadPureTs(path.join(projectRoot, 'assets/scripts/effects/ArchivedPlayVisuals.ts'), { '../core/generated': { PlayType } })
+const authored = loadPureTs(path.join(projectRoot, 'assets/scripts/effects/AuthoredEffectPolicy.ts'), { '../core/generated': { PlayType }, './ArchivedPlayVisuals': archived })
+const effects = loadPureTs(effectResolverPath, { '../core/generated': { PlayType }, './AuthoredEffectPolicy': authored })
 const resolver = new effects.EffectProfileResolver()
 const action = (type, count = 1) => ({
   playerId: 'p1', type, cards: Array.from({ length: count }, (_, index) => ({ id: `c${index}` })), resolution: { type, maxValue: 10, length: count },
@@ -305,13 +306,18 @@ const action = (type, count = 1) => ({
 assert.equal(resolver.resolve(action(PlayType.Pass, 0), 'full').sound, 'pass', 'Pass keeps its independent baseline semantic audio')
 for (const type of Object.values(PlayType).filter(type => type !== PlayType.Pass && type !== PlayType.Bomb)) {
   const resolved = resolver.resolve(action(type, type === PlayType.Rocket ? 4 : type === PlayType.StraightFlush ? 5 : 1), 'full')
-  assert.equal(resolved.key, 'play-normal', `${type} must not restore a rejected post-flight effect profile`)
+  const expected = type === PlayType.Tube ? 'tube-v2' : type === PlayType.TripleWithPair ? 'triple-with-pair-v2' : type === PlayType.Plate ? 'plate-v2' : type === PlayType.Straight ? 'straight-v2' : type === PlayType.StraightFlush ? 'straight-flush-v2' : 'play-normal'
+  assert.equal(resolved.key, expected, `${type} must select only its approved authored effect or the normal flight`)
   assert.equal(resolved.sound, null, `${type} must rely on its single play-voice route instead of a second effect sound`)
+}
+for (const [type, duration] of [[PlayType.Tube, 1200], [PlayType.TripleWithPair, 1200], [PlayType.Plate, 1000], [PlayType.Straight, 1000]]) {
+  assert.equal(resolver.resolve(action(type), 'reduced').durationMs, duration, 'quality reduction must retain authored sequence timing')
+  assert.equal(resolver.resolve(action(type), 'off').key, 'none')
 }
 const sixBomb = resolver.resolve(action(PlayType.Bomb, 6), 'full')
 assert.equal(sixBomb.sound, 'bomb')
-assert.equal(sixBomb.key, 'six-bomb', 'exactly six cards must select the dedicated live renderer')
-assert.equal(resolver.resolve(action(PlayType.Bomb, 7), 'full').key, 'bomb-medium', 'seven cards must not reuse the six-card presentation')
+assert.equal(sixBomb.key, 'six-bomb-fireball-v1', 'exactly six cards must select the dedicated live renderer')
+assert.equal(resolver.resolve(action(PlayType.Bomb, 7), 'full').key, 'seven-bomb-v3-b75', 'seven cards must not reuse the six-card presentation')
 
 const reducedBomb = resolver.resolve(action(PlayType.Bomb, 8), 'reduced')
 assert.equal(reducedBomb.level <= 1, true, 'reduced mode must remove table-covering effects')
@@ -358,15 +364,15 @@ assert.doesNotMatch(gameSessionModel, /\['female', 'male'\]/, 'old male settings
 assert.doesNotMatch(`${effectController}\n${effectPlayback}`, /enqueueSemanticAudio/, 'pass audio must not restore the retired side queue')
 const playMethodSource = effectPlayback.slice(effectPlayback.indexOf('  public play (event: PlayEffectEvent'), effectPlayback.indexOf('  public renderPreparedContext'))
 const playStartIndex = playMethodSource.indexOf('const start = async (): Promise<void> =>')
-const qualityOffMatch = /if \(effectQuality === 'off'\)/.exec(playMethodSource)
+const qualityOffMatch = /if \(effectQuality === 'off' \|\| event\.action\.type === PlayType\.Pass\)/.exec(playMethodSource)
 assert.equal(playStartIndex >= 0, true, 'every live action must expose one queued play start')
 assert.equal(Boolean(qualityOffMatch && qualityOffMatch.index > playStartIndex), true, 'visual-off actions, including Pass, must still wait for the shared visible lane')
-assert.match(playMethodSource, /const handle = new EffectHandle[\s\S]*const start = async \(\): Promise<void> =>[\s\S]*if \(event\.action\.type === PlayType\.Pass\) \{[\s\S]*beginPresentation\(\)[\s\S]*this\.dependencies\.playSound\('pass'\)[\s\S]*handle\.complete\(\)[\s\S]*this\.startQueue = this\.startQueue\.then\(start, start\)/, 'Pass must use the outer play handle and sound only after its ticketed presentation begins in lane order')
+assert.match(playMethodSource, /const handle = new EffectHandle[\s\S]*const start = async \(\): Promise<void> =>[\s\S]*if \(effectQuality === 'off' \|\| event\.action\.type === PlayType\.Pass\) \{[\s\S]*beginPresentation\(\)[\s\S]*const sound = event\.action\.type === PlayType\.Pass \? 'pass' : profile\.sound[\s\S]*this\.dependencies\.playSound\(sound\)[\s\S]*handle\.complete\(\)[\s\S]*void start\(\)/, 'Pass must use the outer play handle and sound only after its ticketed presentation begins with its own trigger')
 assert.match(effectPlayback, /this\.dependencies\.playActionVoice\(event\.action\)/, 'incremental live actions must dispatch card announcements')
-assert.match(playMethodSource, /const start = async \(\): Promise<void> =>[\s\S]*if \(effectQuality === 'off'\) \{[\s\S]*beginPresentation\(\)[\s\S]*if \(profile\.sound\) this\.dependencies\.playSound\(profile\.sound\)[\s\S]*handle\.complete\(\)[\s\S]*return[\s\S]*const cardFramesReady = await[\s\S]*flightHandle = flight\.play\(/, 'visual-off mode must keep semantic audio and complete its queued outer handle before any prepare or flight work')
-assert.match(playMethodSource, /const renderImpact = \(\): void => \{[\s\S]*?this\.dependencies\.withQuality\(effectQuality, \(\) => \{[\s\S]*?if \(!rendererOwnsBombFlight\) this\.dependencies\.vibrate\(profile\.haptic\)[\s\S]*?impactHandle = this\.dependencies\.renderPlayImpact\(profile, playEvent, wildcardUsed\)/, 'enabled visuals must trigger haptics from the arrival-synchronised impact callback')
-assert.match(effectController, /this\.policy\.maxMajorEffectCount === 0/, 'the major-effect budget must be enforced')
-assert.match(effectController, /profile\.level > this\.majorLevel && !this\.policy\.replaceLowerLevelEffect/, 'major-effect replacement policy must be enforced')
+assert.match(playMethodSource, /const start = async \(\): Promise<void> =>[\s\S]*if \(effectQuality === 'off' \|\| event\.action\.type === PlayType\.Pass\) \{[\s\S]*beginPresentation\(\)[\s\S]*if \(sound\) this\.dependencies\.playSound\(sound\)[\s\S]*handle\.complete\(\)[\s\S]*return[\s\S]*const cardFramesReady = await[\s\S]*flightHandle = flight\.play\(/, 'visual-off mode must keep semantic audio and complete its queued outer handle before any prepare or flight work')
+assert.match(playMethodSource, /const renderImpact = \(\): void => \{[\s\S]*?this\.dependencies\.withQuality\(effectQuality, \(\) => \{[\s\S]*?if \(!rendererOwnsImpactFeedback\) this\.dependencies\.vibrate\(profile\.haptic\)[\s\S]*?impactHandle = this\.dependencies\.renderPlayImpact\(profile, playEvent, wildcardUsed\)/, 'enabled visuals must trigger haptics from the arrival-synchronised impact callback')
+assert.match(effectController, /!this\.policy\.majorEffectsEnabled/, 'future major-effect configuration remains explicit')
+assert.doesNotMatch(effectController, /replaceLowerLevelEffect|skipMajor|skipAll/, 'no manual skip or major-effect replacement path')
 assert.doesNotMatch(effectController, /showTag\(profile\.label/, 'reduced settlement must not fall back to a system-font tag')
 assert.doesNotMatch(effectController, /pauseSystemEvents|resumeSystemEvents|enabled\s*=\s*false/, 'effect playback must not disable gameplay input')
 // Countdown warning order/deduplication is exercised by table-turn-clock-controller-regression.

@@ -1,0 +1,15 @@
+{
+  "platform": "web-desktop",
+  "debug": true,
+  "sourceMaps": false,
+  "buildPath": "project://build",
+  "outputName": "four-bomb-v06-preview",
+  "name": "four-bomb-v06-preview",
+  "startScene": "fde0a52e-c5fe-5c40-bd0a-e57619a1a895",
+  "scenes": [
+    {
+      "url": "db://assets/scenes/FourBombV06Preview.scene",
+      "uuid": "fde0a52e-c5fe-5c40-bd0a-e57619a1a895"
+    }
+  ]
+}

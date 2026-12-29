@@ -1,0 +1,2070 @@
+{
+  "path": "/Users/laokeming/Downloads/爆炸地爆火_爱给网_aigei_com.gif",
+  "sha256": "fdd6e42fc78ca569fdd17b39b4b2ab1f6876093c13d041811076d9c11213f029",
+  "width": 450,
+  "height": 253,
+  "frame_count": 31,
+  "total_duration_ms": 930,
+  "initial_info": {
+    "version": "b'GIF89a'",
+    "background": 0,
+    "loop": 0,
+    "duration": 30,
+    "extension": "(b'NETSCAPE2.0', 795)"
+  },
+  "frames": [
+    {
+      "index": 0,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          83640
+        ],
+        [
+          [
+            255,
+            255,
+            255
+          ],
+          6919
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          2120
+        ],
+        [
+          [
+            255,
+            255,
+            247
+          ],
+          1090
+        ],
+        [
+          [
+            49,
+            34,
+            17
+          ],
+          1000
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 1,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          83972
+        ],
+        [
+          [
+            255,
+            255,
+            255
+          ],
+          6848
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          1951
+        ],
+        [
+          [
+            255,
+            255,
+            247
+          ],
+          1034
+        ],
+        [
+          [
+            255,
+            254,
+            235
+          ],
+          1007
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 2,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          84052
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          1863
+        ],
+        [
+          [
+            49,
+            34,
+            17
+          ],
+          1088
+        ],
+        [
+          [
+            33,
+            24,
+            24
+          ],
+          946
+        ],
+        [
+          [
+            254,
+            184,
+            1
+          ],
+          912
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 3,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          83713
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          1509
+        ],
+        [
+          [
+            254,
+            184,
+            1
+          ],
+          1025
+        ],
+        [
+          [
+            49,
+            34,
+            17
+          ],
+          992
+        ],
+        [
+          [
+            33,
+            24,
+            24
+          ],
+          847
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 4,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          83874
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          1661
+        ],
+        [
+          [
+            49,
+            34,
+            17
+          ],
+          999
+        ],
+        [
+          [
+            33,
+            24,
+            24
+          ],
+          922
+        ],
+        [
+          [
+            33,
+            24,
+            16
+          ],
+          736
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 5,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          83996
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          1499
+        ],
+        [
+          [
+            49,
+            34,
+            17
+          ],
+          1117
+        ],
+        [
+          [
+            33,
+            24,
+            24
+          ],
+          878
+        ],
+        [
+          [
+            33,
+            24,
+            16
+          ],
+          749
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 6,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          84533
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          1618
+        ],
+        [
+          [
+            49,
+            34,
+            17
+          ],
+          1205
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          887
+        ],
+        [
+          [
+            33,
+            24,
+            24
+          ],
+          778
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 7,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          84563
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          1636
+        ],
+        [
+          [
+            49,
+            34,
+            17
+          ],
+          1223
+        ],
+        [
+          [
+            33,
+            24,
+            24
+          ],
+          807
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          790
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 8,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          85391
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          1650
+        ],
+        [
+          [
+            49,
+            34,
+            17
+          ],
+          1264
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          959
+        ],
+        [
+          [
+            51,
+            23,
+            16
+          ],
+          931
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 9,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          86072
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          1731
+        ],
+        [
+          [
+            33,
+            24,
+            16
+          ],
+          1442
+        ],
+        [
+          [
+            33,
+            24,
+            24
+          ],
+          1224
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          1155
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 10,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          88167
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          2319
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          1858
+        ],
+        [
+          [
+            33,
+            16,
+            16
+          ],
+          1487
+        ],
+        [
+          [
+            33,
+            24,
+            24
+          ],
+          1221
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 11,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          90471
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          2347
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          2028
+        ],
+        [
+          [
+            33,
+            16,
+            16
+          ],
+          1163
+        ],
+        [
+          [
+            33,
+            24,
+            24
+          ],
+          898
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 12,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          95199
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          2346
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          1907
+        ],
+        [
+          [
+            33,
+            16,
+            16
+          ],
+          1270
+        ],
+        [
+          [
+            52,
+            3,
+            2
+          ],
+          828
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 13,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          97253
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          2856
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          1424
+        ],
+        [
+          [
+            33,
+            16,
+            16
+          ],
+          1150
+        ],
+        [
+          [
+            52,
+            3,
+            2
+          ],
+          1087
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 14,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          101738
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          3511
+        ],
+        [
+          [
+            36,
+            3,
+            3
+          ],
+          1987
+        ],
+        [
+          [
+            52,
+            3,
+            2
+          ],
+          715
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          705
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 15,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          102919
+        ],
+        [
+          [
+            18,
+            5,
+            5
+          ],
+          2573
+        ],
+        [
+          [
+            16,
+            16,
+            16
+          ],
+          2375
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          1580
+        ],
+        [
+          [
+            36,
+            3,
+            3
+          ],
+          924
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 16,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          104356
+        ],
+        [
+          [
+            18,
+            5,
+            5
+          ],
+          2679
+        ],
+        [
+          [
+            16,
+            16,
+            16
+          ],
+          2622
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          1250
+        ],
+        [
+          [
+            36,
+            3,
+            3
+          ],
+          882
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 17,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          104546
+        ],
+        [
+          [
+            18,
+            5,
+            5
+          ],
+          2681
+        ],
+        [
+          [
+            16,
+            16,
+            16
+          ],
+          2650
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          1238
+        ],
+        [
+          [
+            36,
+            3,
+            3
+          ],
+          882
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 18,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          105236
+        ],
+        [
+          [
+            16,
+            16,
+            16
+          ],
+          2639
+        ],
+        [
+          [
+            18,
+            5,
+            5
+          ],
+          2553
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          1301
+        ],
+        [
+          [
+            36,
+            3,
+            3
+          ],
+          783
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 19,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          105576
+        ],
+        [
+          [
+            16,
+            16,
+            16
+          ],
+          2676
+        ],
+        [
+          [
+            18,
+            5,
+            5
+          ],
+          2327
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          1430
+        ],
+        [
+          [
+            36,
+            3,
+            3
+          ],
+          701
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 20,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          105852
+        ],
+        [
+          [
+            16,
+            16,
+            16
+          ],
+          2755
+        ],
+        [
+          [
+            18,
+            5,
+            5
+          ],
+          1958
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          1620
+        ],
+        [
+          [
+            36,
+            3,
+            3
+          ],
+          531
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 21,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          106126
+        ],
+        [
+          [
+            16,
+            16,
+            16
+          ],
+          2818
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          1857
+        ],
+        [
+          [
+            18,
+            5,
+            5
+          ],
+          1537
+        ],
+        [
+          [
+            36,
+            3,
+            3
+          ],
+          399
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 22,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          106494
+        ],
+        [
+          [
+            16,
+            16,
+            16
+          ],
+          2880
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          2065
+        ],
+        [
+          [
+            18,
+            5,
+            5
+          ],
+          1094
+        ],
+        [
+          [
+            36,
+            3,
+            3
+          ],
+          247
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 23,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          106890
+        ],
+        [
+          [
+            16,
+            16,
+            16
+          ],
+          2942
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          2287
+        ],
+        [
+          [
+            18,
+            5,
+            5
+          ],
+          625
+        ],
+        [
+          [
+            41,
+            16,
+            16
+          ],
+          252
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 24,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          107406
+        ],
+        [
+          [
+            16,
+            16,
+            16
+          ],
+          2990
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          2386
+        ],
+        [
+          [
+            41,
+            16,
+            16
+          ],
+          362
+        ],
+        [
+          [
+            33,
+            16,
+            16
+          ],
+          262
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 25,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          108160
+        ],
+        [
+          [
+            16,
+            16,
+            16
+          ],
+          2607
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          2460
+        ],
+        [
+          [
+            33,
+            16,
+            16
+          ],
+          372
+        ],
+        [
+          [
+            41,
+            16,
+            16
+          ],
+          251
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 26,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          109289
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          2141
+        ],
+        [
+          [
+            16,
+            16,
+            16
+          ],
+          2016
+        ],
+        [
+          [
+            33,
+            16,
+            16
+          ],
+          404
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 27,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          111864
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          1007
+        ],
+        [
+          [
+            16,
+            16,
+            16
+          ],
+          830
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          149
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 28,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          111864
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          1007
+        ],
+        [
+          [
+            16,
+            16,
+            16
+          ],
+          830
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          149
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 29,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          111864
+        ],
+        [
+          [
+            24,
+            16,
+            16
+          ],
+          1007
+        ],
+        [
+          [
+            16,
+            16,
+            16
+          ],
+          830
+        ],
+        [
+          [
+            24,
+            24,
+            24
+          ],
+          149
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    },
+    {
+      "index": 30,
+      "duration_ms": 30,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparency_index": null,
+      "disposal": 2,
+      "dominant_colors": [
+        [
+          [
+            21,
+            21,
+            21
+          ],
+          113850
+        ]
+      ],
+      "border_median": [
+        21.0,
+        21.0,
+        21.0
+      ]
+    }
+  ],
+  "equivalent_fps": 33.333333333333336,
+  "raw_gif_headers": [
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 0,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 1,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 2,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 3,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 4,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 5,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 6,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 7,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 8,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 9,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 10,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 11,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 12,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 13,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 14,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 15,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 16,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 17,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 18,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 19,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 20,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 21,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 22,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 23,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 24,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 25,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 26,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 27,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 28,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 29,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    },
+    {
+      "duration_ms": 30,
+      "transparent": false,
+      "transparent_index": 0,
+      "disposal": 2,
+      "index": 30,
+      "stored_rectangle": [
+        0,
+        0,
+        450,
+        253
+      ]
+    }
+  ],
+  "uniform_border_rgb": [
+    21,
+    21,
+    21
+  ],
+  "source_unchanged": true
+}

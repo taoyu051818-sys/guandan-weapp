@@ -52,7 +52,7 @@ for (const points of [...Object.values(LOBBY_STAR_GLINT), TOURNAMENT_TROPHY_GLIN
     assert.ok(Math.abs(sampleStarGlint(peak,p.profile)-sampleStarGlint(peak+2.2,p.profile))<1e-10)
   }
 }
-assert.equal(new Set(peakPhases).size,4,'entry main stars have staggered peaks')
+assert.equal(new Set(peakPhases).size,3,'entry main stars have staggered peaks')
 assert.equal(quickStartGlintGain(0),1)
 assert.ok(Math.abs(quickStartGlintGain(motion.LOBBY_MOTION.delay+8/15)-.55)<1e-10)
 assert.equal(quickStartGlintGain(motion.LOBBY_MOTION.delay+2),1)
@@ -122,7 +122,7 @@ events.get('show')[0].call(group);group.update(.1)
 const groupFrame=group.frame;group.onDisable();group.onDestroy()
 assert.equal(groupTexture.refs,0);assert.equal(groupFrame.destroyed,true);assert.equal(cancelled,2);assert.equal(events.size,0)
 const lateTexture=new Texture2D();callback(null,lateTexture);assert.equal(lateTexture.refs,0)
-const missing=attachStarGlintSequence(parent,{width:70,height:70,points:LOBBY_STAR_GLINT.shop,allowed:()=>true}).components[0]
+const missing=attachStarGlintSequence(parent,{width:70,height:70,points:LOBBY_STAR_GLINT.friend,allowed:()=>true}).components[0]
 callback(new Error('optional asset unavailable'),null);missing.update(.1)
 assert.ok(missing.points.every(p=>!p.sprite.enabled));missing.onDestroy()
 const source=fs.readFileSync(file('ui/StarGlint.ts'),'utf8')

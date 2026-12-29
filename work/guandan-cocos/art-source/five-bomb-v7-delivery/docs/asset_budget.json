@@ -1,0 +1,84 @@
+{
+  "newPNGCount": 3,
+  "sharedPNGCount": 4,
+  "pages": [
+    {
+      "id": "four-bomb-v2.smoke-sheet-0",
+      "file": "four-bomb-smoke-sheet-0.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "b505e20ad340fd47d68df0a5be441cf76017fd0e58fa1c981f77ad9790778526",
+      "category": "smoke",
+      "shared": true
+    },
+    {
+      "id": "four-bomb-v2.mote-sheet-0",
+      "file": "four-bomb-mote-sheet-0.png",
+      "size": [
+        1024,
+        32
+      ],
+      "sha256": "d862877f02bc63ebf10352401b45197f35cc5e0f57235d695fcc61099f46c36b",
+      "category": "mote",
+      "shared": true
+    },
+    {
+      "id": "four-bomb-v2.aux-sheet-0",
+      "file": "four-bomb-aux-sheet-0.png",
+      "size": [
+        1024,
+        512
+      ],
+      "sha256": "e3c8c4b09d95f8b3aab43ac18f4bc5e4c8cc7ac193ac872c642606a1a6818083",
+      "category": "aux",
+      "shared": true
+    },
+    {
+      "id": "four-bomb-v2.shared-sheet-0",
+      "file": "four-bomb-shared-sheet-0.png",
+      "size": [
+        1024,
+        8
+      ],
+      "sha256": "38e901c978c83f45d6e5edb60723d974acc5b195bd0343427d9c58b52692e8ce",
+      "category": "shared",
+      "shared": true
+    },
+    {
+      "id": "five-bomb-v7.title-texture",
+      "file": "bomb05-title.png",
+      "size": [
+        95,
+        48
+      ],
+      "sha256": "4af91583f3a6c6aca4f417878ca70becc6f0441a9e3ec6a8baaf16ac2eb4bf7e",
+      "category": "title"
+    },
+    {
+      "id": "five-bomb-v7.explosion-sheet-0",
+      "file": "bomb05-explosion-sheet-0.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "88e617e34bd947f7c08704666eabaae3e8128b3b61ebf964c6210d46b5191499",
+      "category": "explosion"
+    },
+    {
+      "id": "five-bomb-v7.bomb05-smoke-sheet-0",
+      "file": "bomb05-bomb05-smoke-sheet-0.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "0cd86ba1eae023d902f56358242875ce42f76d11b137170935c094fde4650a94",
+      "category": "bomb05-smoke"
+    }
+  ],
+  "decodedTextureBytes": 40027968,
+  "alpha": "Straight; premultiplied filtering then unpremultiply",
+  "sourceSmokeFrames": 54,
+  "explosionUniqueSourceFrames": 19
+}

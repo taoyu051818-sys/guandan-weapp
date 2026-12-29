@@ -120,6 +120,11 @@ assert.equal(subpackageFiles.some(filePath => path.basename(filePath).startsWith
 
 const gameAssetsConfig = readJson(path.join(gameAssetsRoot, 'config.json'))
 const publishedAssetPaths = Object.values(gameAssetsConfig.paths ?? {}).map(entry => entry[0])
+for (const [group, prefix] of [['six-bomb-fireball-v1','six-bomb-fireball'], ['tube-v2','tube'], ['plate-v2','plate'], ['four-bomb-v2','four-bomb'], ['triple-with-pair-v2','triple-with-pair'], ['straight-v2','straight'], ['straight-flush-v2','straight-flush']]) {
+  assert.ok(mainScript.includes(group), `stale build: missing ${group}`)
+  for (const name of [`${prefix}-runtime-manifest`, `${prefix}-frame-map`]) assert.ok(publishedAssetPaths.includes(`effects/${group}/${name}`), `missing ${group}/${name}`)
+}
+assert.equal(publishedAssetPaths.some(value => /^effects\/authored-v1\/(straight|triple-with-pair|four-bomb-v06|plate)\//.test(value)), false, 'superseded effects must not ship')
 const classicTexturePaths = publishedAssetPaths.filter(assetPath => /^cards\/classic\/.+\/texture$/.test(assetPath))
 assert.equal(classicTexturePaths.length, 37, 'the WeChat game-assets package must publish all 37 classic card textures')
 assert.equal(classicTexturePaths.some(assetPath => assetPath.includes('/role_')), false, 'obsolete face-card portraits leaked into the WeChat package')
@@ -150,6 +155,7 @@ assert.equal(settings.physics?.physicsEngine, '', '3D physics must remain croppe
 
 execFileSync(process.execPath, [path.join(projectRoot, 'tests/support/wechat-built-startup.cjs')], { cwd: projectRoot, stdio: 'inherit' })
 execFileSync(process.execPath, [path.join(projectRoot, 'tests/support/cocos-built-gameplay.cjs'), 'wechatgame'], { cwd: projectRoot, stdio: 'inherit' })
+execFileSync(process.execPath, [path.join(projectRoot, 'tests/effects-wechat-portability-regression.cjs'), '--require-build'], { cwd: projectRoot, stdio: 'inherit' })
 execFileSync(process.execPath, [path.join(projectRoot, 'scripts/verify-retirement.mjs'), '--wechat'], { cwd: projectRoot, stdio: 'inherit' })
 
 console.log(`WeChat ${packageOnly ? 'package only' : 'release build'} verified: AppID ${expectedAppId}, main ${formatMiB(mainBytes)}, game-assets ${formatMiB(subpackageBytes)}, total ${formatMiB(totalBuildBytes)}`)

@@ -12,7 +12,7 @@ const rendererRegistryPath = path.join(projectRoot, 'assets/scripts/effects/Effe
 const assetCatalogPath = path.join(projectRoot, 'assets/scripts/effects/EffectAssetCatalog.ts')
 const effectRecipesPath = path.join(projectRoot, 'assets/scripts/effects/EffectRecipes.ts')
 const bombRendererPath = path.join(projectRoot, 'assets/scripts/effects/BombEffectRenderer.ts')
-const sixBombRendererPath = path.join(projectRoot, 'assets/scripts/effects/SixBombRenderer.ts')
+const sixBombRendererPath = path.join(projectRoot, 'assets/scripts/effects/SixBombFireballEffectRenderer.ts')
 const retiredRendererPaths = [
   path.join(projectRoot, 'assets/scripts/effects/SignaturePatternEffectRenderer.ts'),
   path.join(projectRoot, 'assets/scripts/effects/CardPatternEffectRenderer.ts'),
@@ -150,16 +150,16 @@ async function verifyRegistry (handles, registryModule) {
     dispose: () => { disposed += 1 },
   }
 
-  const unregister = registry.register(['bomb-small', 'bomb-medium', 'bomb-large', 'bomb-small'], renderer)
-  assert.equal(registry.size, 3, 'one renderer may own all ordinary bomb variants without duplicate keys')
-  assert.equal(registry.resolve(' bomb-small '), renderer)
-  assert.throws(() => registry.register('bomb-small', { render: () => new EffectHandle() }), /already registered/)
-  assert.equal(await registry.prepare(renderContext('bomb-small')), true)
+  const unregister = registry.register(['seven-bomb-v3-b75', 'bomb-large', 'seven-bomb-v3-b75'], renderer)
+  assert.equal(registry.size, 2, 'one renderer may own all ordinary bomb variants without duplicate keys')
+  assert.equal(registry.resolve(' seven-bomb-v3-b75 '), renderer)
+  assert.throws(() => registry.register('seven-bomb-v3-b75', { render: () => new EffectHandle() }), /already registered/)
+  assert.equal(await registry.prepare(renderContext('seven-bomb-v3-b75')), true)
   assert.equal(prepared, 1, 'preflight preparation must stay owned by the renderer registry')
 
-  const small = registry.render(renderContext('bomb-small'))
+  const small = registry.render(renderContext('seven-bomb-v3-b75'))
   const large = registry.render(renderContext('bomb-large'))
-  assert.deepEqual(rendered, ['bomb-small', 'bomb-large'])
+  assert.deepEqual(rendered, ['seven-bomb-v3-b75', 'bomb-large'])
   assert.equal(registry.activeCount, 2)
   small.complete()
   await small.finished
@@ -170,7 +170,7 @@ async function verifyRegistry (handles, registryModule) {
   assert.equal(large.finishReason, 'recovery', 'recovery must cancel every active renderer through one owner')
 
   const renderCountBeforeOff = rendered.length
-  const off = registry.render(renderContext('bomb-medium', 'off'))
+  const off = registry.render(renderContext('seven-bomb-v3-b75', 'off'))
   assert.equal(off.finishReason, 'quality-off')
   assert.equal(rendered.length, renderCountBeforeOff, 'visual-off must not enter a renderer')
 
@@ -187,7 +187,7 @@ async function verifyRegistry (handles, registryModule) {
   assert.deepEqual(reported, [['throws', 'renderer failed']])
 
   registry.setFallback(renderer)
-  for (const rejectedKey of ['pair', 'straight-flush', 'king-bomb', 'wildcard', 'flow:victory']) {
+  for (const rejectedKey of ['bomb-medium', 'pair', 'straight-flush', 'king-bomb', 'wildcard', 'flow:victory']) {
     assert.throws(() => registry.register(rejectedKey, renderer), /not commercially approved/, `${rejectedKey} must be rejected even without an allowlist`)
     assert.equal(registry.resolve(rejectedKey), null, 'fallback must never revive a permanently rejected effect')
     assert.equal(await registry.prepare(renderContext(rejectedKey)), false)
@@ -200,12 +200,12 @@ async function verifyRegistry (handles, registryModule) {
   assert.equal(disposed, 1, 'a renderer registered under several keys must be disposed exactly once')
   unregister()
 
-  const approved = ['bomb-small', 'bomb-medium', 'bomb-large', 'six-bomb']
+  const approved = ['seven-bomb-v3-b75', 'bomb-large', 'six-bomb-fireball-v1']
   const restricted = new EffectRendererRegistry(approved)
-  restricted.register(['bomb-small', 'bomb-medium', 'bomb-large'], renderer)
-  restricted.register('six-bomb', renderer)
+  restricted.register(['seven-bomb-v3-b75', 'bomb-large'], renderer)
+  restricted.register('six-bomb-fireball-v1', renderer)
   restricted.setFallback(renderer)
-  for (const rejectedKey of ['pair', 'straight-flush', 'king-bomb', 'wildcard', 'flow:victory']) {
+  for (const rejectedKey of ['bomb-medium', 'pair', 'straight-flush', 'king-bomb', 'wildcard', 'flow:victory']) {
     assert.throws(() => restricted.register(rejectedKey, renderer), /not commercially approved/, `${rejectedKey} must not re-enter the commercial registry`)
     assert.equal(restricted.resolve(rejectedKey), null, 'fallback must not bypass the commercial allowlist')
     assert.equal(await restricted.prepare(renderContext(rejectedKey)), false)
@@ -216,13 +216,15 @@ async function verifyRegistry (handles, registryModule) {
 }
 
 function verifyBombRecipes (recipes) {
-  const keys = ['bomb-small', 'bomb-medium', 'bomb-large']
+  const keys = ['bomb-large']
   const full = keys.map(key => recipes.resolveBombRecipe(key, 'full'))
   assert.equal(full.every(Boolean), true)
   assert.equal(full.every(Object.isFrozen), true, 'published recipes must be immutable')
-  assert.equal(full[0].ringCount < full[1].ringCount && full[1].ringCount < full[2].ringCount, true)
-  assert.equal(full[0].sparkCount < full[1].sparkCount && full[1].sparkCount < full[2].sparkCount, true)
-  assert.equal(full[0].durationMs < full[1].durationMs && full[1].durationMs < full[2].durationMs, true)
+  assert.equal(full[0].ringCount, 3)
+  assert.equal(full[0].sparkCount, 17)
+  assert.equal(full[0].durationMs, 760)
+  assert.equal(recipes.resolveBombRecipe('bomb-medium', 'full'), null)
+  assert.equal(recipes.isBombEffectKey('bomb-medium'), false)
 
   for (const key of keys) {
     const reduced = recipes.resolveBombRecipe(key, 'reduced')
@@ -238,33 +240,6 @@ function verifyBombRecipes (recipes) {
   }
 }
 
-function verifySixBombRecipe (recipes) {
-  const full = recipes.resolveSixBombRecipe('full')
-  assert.ok(full)
-  assert.equal(Object.isFrozen(full), true)
-  assert.equal(full.key, 'six-bomb')
-  assert.equal(full.crackCount >= 8, true)
-  assert.equal(full.shockwaveCount >= 2, true)
-  assert.equal(full.sparkCount >= 12, true)
-  assert.equal(full.flameCount > 0, true)
-  assert.equal(full.smokeCount > 0, true)
-  assert.equal(full.dimAlpha > 0, true)
-
-  const reduced = recipes.resolveSixBombRecipe('reduced')
-  assert.ok(reduced)
-  assert.equal(Object.isFrozen(reduced), true)
-  assert.equal(reduced.key, 'six-bomb', 'quality reduction must preserve semantic identity')
-  assert.equal(reduced.crackCount <= 4, true)
-  assert.equal(reduced.shockwaveCount, 1)
-  assert.equal(reduced.sparkCount <= 4, true)
-  assert.equal(reduced.flameCount, 0)
-  assert.equal(reduced.smokeCount, 0)
-  assert.equal(reduced.dimAlpha, 0)
-  assert.equal(reduced.durationMs <= 420, true)
-  assert.equal(recipes.resolveSixBombRecipe('off'), null)
-  assert.equal(recipes.isSixBombEffectKey('six-bomb'), true)
-  assert.equal(recipes.isSixBombEffectKey('bomb-medium'), false)
-}
 
 function verifyAssetCatalog (catalogModule) {
   const { DEFAULT_EFFECT_ASSET_MANIFEST, EffectAssetCatalog } = catalogModule
@@ -430,10 +405,9 @@ async function main () {
   assert.doesNotMatch(handleSource, /from ['"]cc['"]/, 'effect lifetime ownership must stay pure and testable')
   assert.doesNotMatch(registrySource, /from ['"]cc['"]/, 'renderer dispatch must stay independent of Cocos nodes')
   assert.doesNotMatch(catalogSource, /from ['"]cc['"]/, 'asset policy must stay independent of Cocos loading')
-  assert.match(recipesSource, /'bomb-small'/)
-  assert.match(recipesSource, /'bomb-medium'/)
+  assert.doesNotMatch(recipesSource, /'bomb-medium'/)
   assert.match(recipesSource, /'bomb-large'/)
-  assert.match(recipesSource, /'six-bomb'/)
+  assert.doesNotMatch(recipesSource, /SixBomb|six-bomb/, 'old dedicated recipe is archived')
   assert.match(bombSource, /isBombEffectKey\(context\.profile\.key\)/)
   assert.match(bombSource, /resolveBombRecipe\(context\.profile\.key, context\.quality\)/)
   assert.match(bombSource, /resolveEffectStyle\(context\.profile\.key, context\.profile\.level, context\.quality\)/, 'bombs must use the shared island-night art direction')
@@ -451,17 +425,12 @@ async function main () {
   assert.match(bombSource, /sprite\.spriteFrame = frame[\s\S]*sprite\.enabled = true[\s\S]*node\.active = true/, 'a pooled bomb node must receive its SpriteFrame before becoming visible')
   assert.match(bombSource, /const frame = frames\.get\('bomb\.body'\)[\s\S]*if \(!frame\)[\s\S]*No invisible projectile node is acquired/, 'a missing body texture must skip the projectile instead of activating a blank node')
   assert.doesNotMatch(bombSource, /GuanDan\/Room\/Effect|核爆炸|爆炸_BG|掼蛋飞机/, 'rejected legacy bitmaps must not leak into the renderer')
-  assert.match(sixBombSource, /isSixBombEffectKey\(context\.profile\.key\)/)
-  assert.match(sixBombSource, /resolveSixBombRecipe\(context\.quality\)/)
-  assert.match(sixBombSource, /context\.nodePool\.acquire\(PARTICLE_POOL_KEY\)/, 'six-card particles must use the bounded transient pool')
-  assert.match(sixBombSource, /node\.addComponent\(Sprite\)/, 'six-card impact layers must use bitmap sprites')
+  assert.match(sixBombSource, /playAuthoredEffect\(/, 'six-card fireball uses the shared authored runtime')
   assert.doesNotMatch(sixBombSource, /createVfxCardSnapshot|preloadVfxCardFrames|addCardFan/, 'six-card impact must react the landed cards instead of drawing a duplicate card group')
-  assert.match(sixBombSource, /const frames = await this\.loadFrames\(context\)/, 'six-card impact preflight must wait only for its authored semantic layers')
   assert.doesNotMatch(sixBombSource, /\bGraphics\b|\.circle\(|\.ellipse\(|\.rect\(|\.roundRect\(|\.moveTo\(|\.lineTo\(|\.bezierCurveTo\(/, 'six-card bombs must not use code-drawn geometry')
   assert.doesNotMatch(sixBombSource, /addLavaCracks|LAVA_CRACK_PATHS/, 'six-card ground cracks stay disabled until an authored texture exists')
   assert.match(sixBombSource, /context\.services\?\.shake\?\.\(context\.profile\.shake\)/, 'six-card bomb must request cancellable table shake')
   assert.match(sixBombSource, /handle\.addCleanup\(reason =>/, 'renderer cancellation must also finish its shake handle')
-  assert.match(sixBombSource, /new EffectHandle/, 'six-card bomb must own its cleanup lifetime')
   assert.doesNotMatch(sixBombSource, /BlockInputEvents|Button/, 'visual overlays must not intercept card input')
   assert.doesNotMatch(sixBombSource, /GuanDan\/Room\/Effect|核爆炸|爆炸_BG|掼蛋飞机/, 'six-card bomb must remain independent of rejected legacy bitmaps')
   assert.doesNotMatch(controllerSource, /CardPatternEffectRenderer|SignaturePatternEffectRenderer|FlowEffectRenderer|CARD_PATTERN_EFFECT_KEYS|FLOW_EFFECT_KEYS/, 'production dispatch must not import an unapproved renderer')
@@ -472,16 +441,16 @@ async function main () {
   assert.match(classicCardFrameStoreSource, /Promise\.all\(assets\.map/, 'the shared frame store must resolve every layer before returning a card face')
   assert.doesNotMatch(effectNodePoolSource, /CardView|\bGraphics\b|\bLabel\b/, 'the projectile pool must never reintroduce code-drawn cards')
   assert.match(effectRenderContextSource, /reactTableCards\?: \(request: CardBlastReactionRequest\) => EffectHandle \| null/, 'renderer services must expose one typed table-card reaction boundary')
-  assert.match(cardBlastReactionSource, /export class CardBlastReaction[\s\S]*this\.cancel\('replaced'\)/, 'a new blast reaction must replace the previous owned reaction')
+  assert.doesNotMatch(cardBlastReactionSource, /cancel\('replaced'\)/, 'new blast feedback must retain all running contributions')
   assert.match(cardBlastReactionSource, /const unique = new Map<Node, CardBlastReactionTarget>\(\)[\s\S]*!unique\.has\(target\.node\)[\s\S]*const visible = Array\.from\(unique\.values\(\)\)/, 'blast targets must be de-duplicated by their dedicated transform node')
-  assert.match(cardBlastReactionSource, /const commitIdentity[\s\S]*node\.setPosition\(Vec3\.ZERO\)[\s\S]*node\.setScale\(Vec3\.ONE\)[\s\S]*node\.setRotationFromEuler\(0, 0, 0\)/, 'reaction cleanup must restore the dedicated transform to identity')
-  assert.match(cardBlastReactionSource, /new EffectHandle\(\(\) => \{ touched\.forEach\(resetReactionNode\) \}\)[\s\S]*if \(completed === visible\.length\) handle\.complete\(\)/, 'blast motion must own cleanup and complete only after every visible target returns')
+  assert.match(cardBlastReactionSource, /private readonly mixer = new EffectMotionMixer/, 'one writer combines concurrent card transforms')
+  assert.match(cardBlastReactionSource, /new EffectHandle\(\(\) => channels\.forEach[\s\S]*if \(completed === visible\.length\) handle\.complete\(\)/, 'each blast owns and releases only its own contributions')
   assert.match(handControllerSource, /public collectCardBlastTargets \(\): CardBlastReactionTarget\[\][\s\S]*getBombReactionRoot\(\)[\s\S]*key: `hand:\$\{cardId\}`/, 'the hand collector must expose only CardView reaction wrappers with stable keys')
   assert.match(playAreaControllerSource, /public collectCardBlastTargets \(\): CardBlastReactionTarget\[\][\s\S]*getBombReactionRoot\(\)[\s\S]*key: `play:\$\{actionIndex\}:\$\{cardId\}`/, 'the table collector must expose only landed CardView reaction wrappers with stable keys')
   assert.match(gameSceneSource, /\(\) => \(this\.hand\?\.collectCardBlastTargets\(\) \?\? \[\]\)\.concat\(this\.playArea\?\.collectCardBlastTargets\(\) \?\? \[\]\)/, 'the scene must resolve hand and table blast targets at impact time')
   assert.match(controllerSource, /private readonly cardBlastReaction = new CardBlastReaction\(\)[\s\S]*reactTableCards: request => this\.withQuality\(quality, \(\) => \{[\s\S]*const targets = this\.cardBlastTargets\?\.\(\) \?\? \[\][\s\S]*return this\.cardBlastReaction\.play\(targets, adjusted\)/, 'EffectController must bridge the renderer service to current scene-owned card targets')
   assert.match(controllerSource, /private cancelAll[\s\S]*this\.cardBlastReaction\.cancel\(reason\)/, 'unified effect cleanup must also restore active card reactions')
-  assert.match(bombSource, /const strength = recipe\.key === 'bomb-small' \? 'light' : recipe\.key === 'bomb-medium' \? 'medium' : 'strong'[\s\S]*context\.services\?\.reactTableCards\?\.\(\{[\s\S]*strength,/, 'normal bomb sizes must drive matching table-card reaction strengths')
+  assert.match(bombSource, /const strength = 'strong'[\s\S]*context\.services\?\.reactTableCards\?\.\(\{[\s\S]*strength,/, 'normal bomb sizes must drive matching table-card reaction strengths')
   assert.match(sixBombSource, /context\.services\?\.reactTableCards\?\.\(\{[\s\S]*strength: 'medium'/, 'the six-card bomb must react the landed card field at medium strength')
   ;[
     bombSource,
@@ -510,20 +479,20 @@ async function main () {
   const handles = loadPureTs(effectHandlePath)
   const registry = loadPureTs(rendererRegistryPath, { './EffectHandle': handles, './ArchivedPlayVisuals': archived })
   const recipes = loadPureTs(effectRecipesPath)
-  const assetCatalog = loadPureTs(assetCatalogPath)
+  const assetCatalog = loadPureTs(assetCatalogPath, Object.fromEntries(['SevenBomb','Bomb05','SixBombFireball','FourBomb','TripleWithPair','Straight','StraightFlush','Plate','Tube'].map(prefix => [`./${prefix}AssetManifest`, loadPureTs(path.join(path.dirname(assetCatalogPath), `${prefix}AssetManifest.ts`))])))
   const networkPolicy = loadPureTs(networkPolicyPath)
   await verifyHandles(handles)
   await verifyRegistry(handles, registry)
   verifyBombRecipes(recipes)
-  verifySixBombRecipe(recipes)
+  assert.equal(recipes.resolveSixBombRecipe, undefined, 'retired six-card recipe cannot run')
   verifyAssetCatalog(assetCatalog)
   verifyRecoveryPolicy(networkPolicy)
   verifyLegacyManifest()
 
   assert.match(controllerSource, /rendererRegistry|EffectRendererRegistry/, 'EffectController must delegate migrated effects to the registry')
-  assert.deepEqual(archived.COMMERCIAL_BOMB_EFFECT_KEYS, ['bomb-small', 'bomb-medium', 'bomb-large', 'six-bomb'])
+  assert.deepEqual(archived.COMMERCIAL_BOMB_EFFECT_KEYS, ['bomb-large'])
   assert.equal(Object.isFrozen(archived.COMMERCIAL_BOMB_EFFECT_KEYS), true)
-  assert.equal(new Set(archived.COMMERCIAL_BOMB_EFFECT_KEYS).size, 4)
+  assert.equal(new Set(archived.COMMERCIAL_BOMB_EFFECT_KEYS).size, 1)
   assert.equal(archived.REJECTED_NON_COMMERCIAL_VFX.every(entry => entry.commercialStatus === 'rejected' && entry.runtimeAllowed === false), true)
   assert.equal(archived.REJECTED_NON_COMMERCIAL_VFX.every(entry => entry.reason.includes('未达到商业化标准') && entry.reason.includes('禁止运行时注册')), true)
   for (const key of ['pair', 'triple', 'triplewithpair', 'straight', 'tube', 'plate', 'straight-flush', 'king-bomb', 'wildcard', 'flow:victory']) {
@@ -532,16 +501,16 @@ async function main () {
   }
   assert.equal(archived.REJECTED_NON_COMMERCIAL_VFX.some(entry => entry.playTypes.includes(PlayType.Bomb)), false, 'replacement Bomb visuals must remain live')
   assert.match(archivedPlayVisualsSource, /previousRenderer[\s\S]*commercialStatus: 'rejected'[\s\S]*runtimeAllowed: false/, 'the rejection inventory must remain machine-readable')
-  assert.match(controllerSource, /register\(['"]six-bomb['"], sixBomb\)/, 'the dedicated renderer must own only its semantic key')
-  assert.equal((controllerSource.match(/this\.renderers\.register\(/g) || []).length, 2, 'production must register only normal Bomb and six-Bomb renderers')
-  assert.match(controllerSource, /new EffectRendererRegistry\(COMMERCIAL_BOMB_EFFECT_KEYS\)/, 'the production registry must enforce the commercial allowlist')
+  assert.match(controllerSource, /register\(['"]six-bomb-fireball-v1['"], sixBomb\)/, 'the dedicated renderer must own only its semantic key')
+  assert.equal((controllerSource.match(/this\.renderers\.register\(/g) || []).length, 10, 'production registers one 8+ bomb renderer and one renderer for each of nine program patterns')
+  assert.match(controllerSource, /new EffectRendererRegistry\(APPROVED_PLAY_EFFECT_KEYS\)/, 'the production registry must enforce the explicit approved allowlist')
   assert.match(registrySource, /isRejectedNonCommercialEffectKey\(key\)/, 'every registry instance must reject the permanent non-commercial inventory')
-  assert.match(controllerSource, /if \(!isCommercialBombEffectKey\(profile\.key\)\) return EffectHandle\.completed\('unavailable'\)/, 'non-Bomb impact dispatch needs a second runtime guard')
-  assert.doesNotMatch(controllerSource, /isArchivedPlayVisual|MajorEffectTitle|addTextureBurst|common\.light-sweep|createOutlinedEffectLabel|straight-flush|king-bomb/, 'live dispatch must not retain retired visual branches')
+  assert.match(controllerSource, /if \(!isApprovedPlayEffectKey\(profile\.key\)\) return EffectHandle\.completed\('unavailable'\)/, 'non-Bomb impact dispatch needs a second runtime guard')
+  assert.doesNotMatch(controllerSource, /isArchivedPlayVisual|MajorEffectTitle|addTextureBurst|common\.light-sweep|createOutlinedEffectLabel|['"]straight-flush['"]|king-bomb/, 'live dispatch must not retain retired visual branches')
   assert.match(effectPlaybackSource, /rendererOwnsBombFlight = isBombEffectKey\(profile\.key\)/, 'normal bombs must delegate flight timing to their renderer')
-  assert.match(effectPlaybackSource, /!rendererOwnsBombFlight && profile\.sound/, 'non-bomb sound must wait for card impact')
+  assert.match(effectPlaybackSource, /!rendererOwnsImpactFeedback && profile\.sound/, 'non-bomb sound must wait for card impact')
   assert.match(effectPlaybackSource, /flightHandle = flight\.play\([\s\S]*?renderImpact,[\s\S]*?playEvent\.onCardArrive\?\.\(card, cardIndex\)/, 'non-bomb cards must bind impact and per-card reveal to the owned flight handle')
-  assert.match(effectPlaybackSource, /cardFramesReady = await this\.dependencies\.withQuality\(effectQuality, \(\) => this\.dependencies\.preparePlayImpact\(profile, playEvent, wildcardUsed\)\)[\s\S]*flightHandle = flight\.play/, 'cold impact assets must settle before the visible projectile begins')
+  assert.match(effectPlaybackSource, /Promise\.all\(\[impactReady,[\s\S]*this\.dependencies\.prepareFlight\(playEvent\)[\s\S]*await this\.dependencies\.preparePlayback\?\.\(\)/, 'flight starts after effect and card preloading is complete')
   assert.match(controllerSource, /this\.renderers\.prepare\(context\)/, 'impact preflight must delegate through the renderer contract')
   assert.match(effectPlaybackSource, /impactHandle = this\.dependencies\.renderPlayImpact\(profile, playEvent, wildcardUsed\)/, 'all non-bomb semantic layers must share one owned post-flight impact handle')
   assert.match(cardFlightSource, /quadraticPoint\(/)
@@ -566,16 +535,18 @@ async function main () {
   assert.match(playAreaControllerSource, /node\.active = pending\?\.key !== key \|\| !pending\.cardIds\.has\(card\.id\)/, 'pending authoritative cards must remain inactive until their matching projectile lands')
   assert.match(actionPresentationSource, /const ticket = activePresentation\?\.deferAction\(action, actionIndex\) \?\? null[\s\S]*onFlightStart: \(\) => \{ if \(ticket\) activePresentation\?\.beginAction\(action, actionIndex, ticket\) \}[\s\S]*onCardArrive: cardId => \{ if \(ticket\) activePresentation\?\.revealCard\(action, actionIndex, cardId, ticket\) \}[\s\S]*onFlightFinish: \(\) => \{ if \(ticket\) activePresentation\?\.revealAction\(action, actionIndex, ticket\) \}/, 'effect dispatch must carry one ticket through flight start, every card arrival and final recovery reveal')
   assert.doesNotMatch(controllerSource, /\bLandingPulse\b|\bshowLandingPulse\b/, 'the generic landing pulse must stay removed from the production pipeline')
-  assert.match(effectPlaybackSource, /const flightReason = await flightHandle\.finished[\s\S]*if \(flightReason !== 'completed'\) \{ handle\.cancel\(flightReason\); return \}[\s\S]*const impactReason = impactHandle\?\.isActive \? await impactHandle\.finished[\s\S]*if \(impactReason && impactReason !== 'completed'\) handle\.cancel\(impactReason\)[\s\S]*else handle\.complete\(\)/, 'the outer play handle and visible queue must own the complete flight and impact lifetimes')
+  assert.match(effectPlaybackSource, /const flightReason = await flightHandle\.finished[\s\S]*settleImpact\(\)/, 'each action owns its full impact lifecycle')
+  assert.doesNotMatch(effectPlaybackSource, /startQueue|impactTail|enqueueVisibleEffect/, 'normal triggers have no prior-effect queue or replacement tail')
+  assert.match(effectPlaybackSource, /void start\(\)\.catch/, 'dispatch starts immediately')
   assert.doesNotMatch(controllerSource, /renderFlow|playSettlement/, 'retired flow shims must be removed, not merely disabled')
-  assert.match(effectPlaybackSource, /private enqueueVisibleEffect \(startEffect: \(\) => EffectHandle\)[\s\S]*const reason = child\.isActive \? await child\.finished[\s\S]*if \(reason === 'completed'\) handle\.complete\(\)/, 'authored card presentation barriers must retain the shared visible lane')
+  assert.match(effectPlaybackSource, /private trackVisibleEffect[\s\S]*const reason = child\.isActive \? await child\.finished[\s\S]*reason === 'completed' \? handle\.complete\(\)/, 'already-running card presentation is independently tracked')
   assert.doesNotMatch(controllerSource, /allowArchivedVisuals|showSweep\(|PatternSweep/, 'EffectLab and live play must not retain a hidden path back to retired sweeps')
-  assert.match(controllerSource, /(cancelAll|skipAll|clear)\(['"]recovery['"]\)/, 'recovery must use the unified renderer cleanup path')
+  assert.doesNotMatch(controllerSource, /cancelAll\(['"]recovery['"]\)/, 'snapshot recovery cannot truncate an existing animation')
   assert.match(controllerSource, /(cancelAll|skipAll|clear)\(['"]destroyed['"]\)/, 'scene destruction must use the unified renderer cleanup path')
   assert.match(controllerSource, /private cancelAll\s*\(/, 'the unified cleanup call sites must have one concrete implementation')
   assert.match(controllerSource, /this\.transientPool\.releaseAll\(\)/, 'live renderer nodes must still use pooled cleanup')
   assert.match(controllerSource, /private playShake\s*\(/, 'registered renderers need a cancellable shake service')
-  assert.match(controllerSource, /private skipMajor\s*\([^)]*reason/, 'major cleanup must preserve recovery/destroy reasons')
+  assert.doesNotMatch(controllerSource, /skipMajor|skipAll/, 'manual and priority-based skipping are removed')
 
   process.stdout.write('effect renderer migration regression checks passed\n')
 }

@@ -23,10 +23,10 @@ assert.match(lobby, /resolveLobbyLayout\(/)
 assert.match(layout, /width: 874, height: 402/)
 assert.match(layout, /left: 4, top: 6, width: 180, height: 58/)
 const view = read('assets/scripts/ui/LobbyMenuView.ts')
-assert.match(lobby, /renderLobbyShop\(ui, layout, LOBBY_ART.shopChick/)
+assert.match(lobby, /renderLobbyShop\(ui, layout, this.dependencies.showShop/)
 assert.doesNotMatch(lobby, /LobbySceneryScrim|LobbyBottomBand|renderLobbyLanding|coastalIcon/)
 assert.equal(fs.existsSync(path.join(root, 'assets/scripts/scenes/front-pages/LobbyLandingView.ts')), false)
-for (const file of ['entry-classic.jpg', 'entry-friend.jpg', 'entry-tournament.jpg', 'shop-float-chick.png']) {
+for (const file of ['entry-classic.jpg', 'entry-friend.jpg', 'entry-tournament.jpg']) {
   assert.ok(fs.existsSync(path.join(root, 'assets/game-assets/ui/lobby', file)), file)
 }
 // Restore appearance, not the old mock commerce/network implementation.

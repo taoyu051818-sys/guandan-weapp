@@ -20,6 +20,7 @@ const overrides = {
   } },
   'chunks:///_virtual/GameAssetLoader.ts': { ensureGameAssetBundle: () => Promise.resolve({}) },
   'chunks:///_virtual/ClassicCardFrameStore.ts': { preloadAllClassicCardFrames: () => Promise.resolve(true) },
+  'chunks:///_virtual/MatchmakingPageView.ts': { renderMatchmakingPage: (_ui, _stage, detail) => ({ string: detail ?? '' }) },
 }
 const { get, context } = createBuiltRuntime('wechatgame', overrides)
 context.__GUANDAN_BUILD_TARGET__ = 'wechatgame'
@@ -97,4 +98,33 @@ async function verifyBuiltRecovery () {
   coordinator.dispose()
   console.log('Built WeChat recovery passed without browser crypto: native async randomness, stable retry ID and visible failure (native/network mocks)')
 }
-verifyBuiltRecovery().catch(error => { console.error(error); process.exitCode = 1 })
+async function verifyBuiltMatching () {
+  const calls = []
+  const gateways = get('factory').createHttpGateways({
+    baseUrl: config.platformEndpoint, deviceId: 'build-test-device', accessToken: 'build-test-token', gameEndpointPolicy: 'secure-only',
+  }, { request: async input => {
+    calls.push(input)
+    const data = input.url.endsWith('/match/active')
+      ? { match: { ticketId: 'built-retained-queue', roomKind: 'match', queueId: 'quick', status: 'matching' } }
+      : input.url.includes('/match/status?')
+        ? { match: { ticketId: 'built-retained-queue', queueId: 'quick', status: 'matching' } }
+        : input.url.endsWith('/match/cancel') ? {} : assert.fail('built preflight must not create a second queue')
+    return { status: 200, body: { ok: true, data, error: null } }
+  } })
+  const router = { current: 'matching', open: () => ({}) }
+  const domain = new (get('MatchmakingPageDomain').MatchmakingPageDomain)({
+    gateways, router, isDisposed: () => false, animationsEnabled: () => false,
+    scheduleOnce () {}, showNotice () {}, enterMatchedGame: () => assert.fail('waiting queue has no room credentials'),
+    recoverActiveMatch: () => assert.fail('waiting queue must retain a cancellable matching page'),
+    showMenu: () => { router.current = 'menu' }, showOnlinePlay () {}, showClassicRooms () {},
+  })
+  await domain.requestMatch('classic_50', 0, 'menu')
+  assert.equal(domain.activeMatchTicketId, 'built-retained-queue')
+  assert.equal(domain.matchingStage, 'queued')
+  await domain.cancelMatch()
+  assert.equal(router.current, 'menu')
+  assert.equal(calls.at(-1).body.matchId, 'built-retained-queue')
+  assert.equal(calls.some(input => input.url.endsWith('/match/join')), false)
+  console.log('Built WeChat matching passed: authenticated old-queue lookup, no duplicate join, confirmed cancellation (network/render mocks)')
+}
+verifyBuiltRecovery().then(verifyBuiltMatching).catch(error => { console.error(error); process.exitCode = 1 })

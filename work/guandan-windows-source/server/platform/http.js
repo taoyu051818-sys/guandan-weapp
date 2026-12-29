@@ -89,7 +89,7 @@ export const createPlatformHttpHandler = ({ service, operations, adminAuth, game
       const send = data => writeJson(response, 200, success(data), corsOrigin)
       if (method === 'GET' && route === '/api/v1/health') return send({ status: 'ok', time: now() })
       if (method === 'GET' && route === '/api/v1/capabilities') {
-        return send({ contracts: { lobbyServices: 1, messages: 1, feedback: 1 } })
+        return send({ contracts: { lobbyServices: 1, messages: 1, feedback: 1, matchmakingRecovery: 1 } })
       }
       if (method === 'POST' && route === '/api/v1/auth/dev-login') {
         if (!enableDevLogin) throw new PlatformError(403, 'DEV_LOGIN_DISABLED', '开发登录未启用')

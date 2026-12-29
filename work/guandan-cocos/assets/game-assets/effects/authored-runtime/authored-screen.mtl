@@ -1,0 +1,21 @@
+{
+  "__type__": "cc.Material",
+  "_name": "authored-screen",
+  "_objFlags": 0,
+  "__editorExtras__": {},
+  "_native": "",
+  "_effectAsset": {
+    "__uuid__": "139d8c45-6fa4-490d-9137-2bc2817202ff",
+    "__expectedType__": "cc.EffectAsset"
+  },
+  "_techIdx": 0,
+  "_defines": [
+    {
+      "USE_TEXTURE": true
+    }
+  ],
+  "_states": [],
+  "_props": [
+    {}
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "date": "2026-10-14",
+  "reason": "Replace all shop artwork with v10; retire legacy static icon and animation, own playback in one component",
+  "files": [
+    {
+      "path": "assets/scripts/ui/ShopEntryAnimation.ts",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/scripts/ui/ShopEntryAnimation.ts",
+      "sha256": "37411f950726a21bf0b4f3d7dd032e172341f475ff421689b2701649ee3868aa",
+      "currentSha256": "fc3644f031d35469da6f1507e0e8532b570efb65fb14e78f19bdba68c7c147b3"
+    },
+    {
+      "path": "assets/scripts/ui/LobbyMenuView.ts",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/scripts/ui/LobbyMenuView.ts",
+      "sha256": "c06998555e5f5a7e53276cb309ab8386a62c7634c1f39bf8f638cf956f9aca86",
+      "currentSha256": "b9374ca2b262ec7bb647122a6e76248b934b6d0f676d7499769e9d196d965161"
+    },
+    {
+      "path": "assets/scripts/scenes/front-pages/LobbyPageDomain.ts",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/scripts/scenes/front-pages/LobbyPageDomain.ts",
+      "sha256": "9ff6211d0ed9ea7f6437d10aef41326817c006aca2c1fa416334941d7b1594a6",
+      "currentSha256": "a8ee05397786a864ad68bc043f61191274a26f07004c3dbfd627d5e73f34ab65"
+    },
+    {
+      "path": "assets/scripts/scenes/front-pages/LobbyPageCatalog.ts",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/scripts/scenes/front-pages/LobbyPageCatalog.ts",
+      "sha256": "15582831532f864af864678bc0565fa950ca8db2ce24d6e1a7866fa4949b0f24",
+      "currentSha256": "0468be9d41eb386596ea2e5a53f4d831a60a090ac8c57ffa7405b1c18ff034ce"
+    },
+    {
+      "path": "assets/scripts/effects/SequenceAtlasStore.ts",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/scripts/effects/SequenceAtlasStore.ts",
+      "sha256": "b6a8edf87317aa6564a1924883917847eabf2d2f1c5baead664ba5f90e0b4f21",
+      "currentSha256": "e9cb6175f7ed5a6bf5077c7f485ac7e9562299bdbc68e88a0e9167c39aa2f0ff"
+    },
+    {
+      "path": "assets/scripts/services/ProfileAvatarAssets.ts",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/scripts/services/ProfileAvatarAssets.ts",
+      "sha256": "56a61fe40177e17a7ecbb91bcf9ed90ae507b9cf78fe79a0965eddce7714c3de",
+      "currentSha256": "a97f64151d5c398f5aaefef0eebda3f2445e13e0edcb0c6c86faec9d6cf4c004"
+    },
+    {
+      "path": "assets/scripts/ui/LobbyStarGlintPolicy.ts",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/scripts/ui/LobbyStarGlintPolicy.ts",
+      "sha256": "7e4766686dc1bf21c2ba5843f3fe0b801fb69ede43f4d615e81dc89e727533d1",
+      "currentSha256": "3a7279c1260eb5c400c652f096a92f11444b746d986e0a1ef020602fba4bfe4f"
+    }
+  ],
+  "removed": [
+    {
+      "path": "assets/game-assets/effects/authored-v1/shop/atlas-0.png",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/game-assets/effects/authored-v1/shop/atlas-0.png",
+      "sha256": "964a17a7116bc4e84287023839441218b4aff26a5be0dc86bf30b4e30fd2cfe8"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/shop/poster.png",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/game-assets/effects/authored-v1/shop/poster.png",
+      "sha256": "286973c487a86da04d171bd612dfb30f6ae8259969cca41507385c0e6f96bc07"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/shop/atlas-0.png.meta",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/game-assets/effects/authored-v1/shop/atlas-0.png.meta",
+      "sha256": "fe6dea80c8478c8f06271bdcdc80dfd6a44ecf334ac4d514559335fc093b8a6e"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/shop/sequence.json.meta",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/game-assets/effects/authored-v1/shop/sequence.json.meta",
+      "sha256": "747beb63a329dfc82c0bd79a527a3c6908f86329565ceb6d65473733056d92a1"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/shop/poster.png.meta",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/game-assets/effects/authored-v1/shop/poster.png.meta",
+      "sha256": "a3bae83a686e45d4bf0cc8f1ff119fe41946fd8ae6e630d39c39903432379728"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/shop/sequence.json",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/game-assets/effects/authored-v1/shop/sequence.json",
+      "sha256": "6c6f2a7dfa063ed0d7a1fac7fd216aa96d065ac16fc21b8a2c4978820962a3c4"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/shop.meta",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/game-assets/effects/authored-v1/shop.meta",
+      "sha256": "36bb8bab733874649abc616d0b6095412090e97b439d1f3b2202d5da1b0da6a2"
+    },
+    {
+      "path": "assets/game-assets/ui/lobby/shop-float-chick.png",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/game-assets/ui/lobby/shop-float-chick.png",
+      "sha256": "29351d8b1c2325153ea5f801ea8f03631a9964d3afcbc78629a74319931a3452"
+    },
+    {
+      "path": "assets/game-assets/ui/lobby/shop-float-chick.png.meta",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/game-assets/ui/lobby/shop-float-chick.png.meta",
+      "sha256": "d352e18c7d46c9fe0e738575afcbbda3c0fefe3184c7a52ad5cbcccd7e191c6f"
+    },
+    {
+      "path": "art-source/shop-animation-compression.json",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/art-source/shop-animation-compression.json",
+      "sha256": "5a4ed471d9b65173bdbd4c1e3c5c38c04a24c81d15962a393c8e8f57d564ec10"
+    }
+  ]
+}

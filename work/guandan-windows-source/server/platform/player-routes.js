@@ -57,6 +57,7 @@ function matchRoutes (service) {
     'POST /api/v1/friend-rooms/join-by-number': write(async (id, body) => ({ entry: await service.joinFriendRoomByNumber(id, body) })),
     'POST /api/v1/matches/recover': write(async (id, body) => ({ entry: await service.recoverActiveMatch(id, body) })),
     'POST /api/v1/match/join': write(async (id, body) => ({ match: await service.joinMatch(id, body) })),
+    'GET /api/v1/match/active': authenticated(async id => ({ match: await service.getActiveMatch(id) })),
     'GET /api/v1/match/status': authenticated(async (id, { query }) => {
       const matchId = query.get('matchId') || ''
       if (!matchId) throw badRequest('MATCH_ID_REQUIRED', 'matchId 必填')

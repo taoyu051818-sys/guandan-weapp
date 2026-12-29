@@ -31,6 +31,7 @@ new Function('module', 'exports', 'require', code)(moduleUnderTest, moduleUnderT
   if (name === './LobbyStarGlintPolicy') return { LOBBY_STAR_GLINT: {} }
   if (name === './ClassicEntryAnimation') return { attachClassicEntryAnimation() {} }
   if (name === './FriendEntrySteam') return { attachFriendEntrySteam() {} }
+  if (name === './ShopEntryAnimation') return { attachShopEntryAnimation() {}, SHOP_ENTRY_ANIMATION: { artworkScale: .8 } }
   throw Error(name)
 })
 const { lobbyArtwork, lobbyLabel } = moduleUnderTest.exports

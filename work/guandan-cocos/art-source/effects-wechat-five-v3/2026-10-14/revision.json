@@ -1,0 +1,102 @@
+{
+  "date": "2026-10-14",
+  "reason": "Single portable asset cancellation controller replaces browser AbortController for all eight program renderers; five-card bomb-small route and recipe retired, Bomb05 V03 registered in same serialized lane. Shared authored runtime unchanged.",
+  "files": [
+    {
+      "path": "assets/scripts/effects/PlateEffectRenderer.ts",
+      "archive": "art-source/effects-wechat-five-v3/2026-10-14/assets/scripts/effects/PlateEffectRenderer.ts",
+      "sha256": "faf6b6f3108801364432a29be39deaf68970beca9726c9ba128549c0763a9a8d",
+      "currentSha256": "d7a41b996236776ba99a6d2b8093aa5eb10e2eb6e42f17a1997e8f05e3763724"
+    },
+    {
+      "path": "assets/scripts/effects/ArchivedPlayVisuals.ts",
+      "archive": "art-source/effects-wechat-five-v3/2026-10-14/assets/scripts/effects/ArchivedPlayVisuals.ts",
+      "sha256": "3458d1164264c8e185931b85dc400251ca4dbe70439ff64f9f22055ba4b61e48",
+      "currentSha256": "932610e87f115addffa7d342c7daeda61734361f97d363980126140913471d40"
+    },
+    {
+      "path": "assets/scripts/effects/EffectController.ts",
+      "archive": "art-source/effects-wechat-five-v3/2026-10-14/assets/scripts/effects/EffectController.ts",
+      "sha256": "9af4bfbe16cbe1e935a1cae931d5791b5ef3724abdb43c948cea799011caa0b8",
+      "currentSha256": "ddbfaa70eb48486b56b9dbf7436201c5e31355e0573cc99a42f504ad5c97a2ba"
+    },
+    {
+      "path": "assets/scripts/effects/StraightFlushEffectRenderer.ts",
+      "archive": "art-source/effects-wechat-five-v3/2026-10-14/assets/scripts/effects/StraightFlushEffectRenderer.ts",
+      "sha256": "27a8eb7a2032aa17c57070e6f77194153b3895b1e235184623bdde2156addd38",
+      "currentSha256": "b531dc5d03d64e832b8b00140a00a23c9819c339bef4915c6e7c01f2721b637c"
+    },
+    {
+      "path": "assets/scripts/effects/TubeEffectRenderer.ts",
+      "archive": "art-source/effects-wechat-five-v3/2026-10-14/assets/scripts/effects/TubeEffectRenderer.ts",
+      "sha256": "ba425e4eb8b13803f15e492c9eacff08985b46bb48cd73cf6257a4be96827d1f",
+      "currentSha256": "a9e41c83c52f7d4b64fee1e03ed03dc666f82dbf069b1f6372b3ece8f1273d88"
+    },
+    {
+      "path": "assets/scripts/effects/FourBombEffectRenderer.ts",
+      "archive": "art-source/effects-wechat-five-v3/2026-10-14/assets/scripts/effects/FourBombEffectRenderer.ts",
+      "sha256": "e773fec45a9b3c4afc317eee0ec9f51a61cc56f5e9e10b20ff2f8213a203ecd3",
+      "currentSha256": "b78784b4bcd6d43b725436c0665306e506eae5e4ed2f783eaed6fd25fb54d486"
+    },
+    {
+      "path": "assets/scripts/effects/SixBombFireballEffectRenderer.ts",
+      "archive": "art-source/effects-wechat-five-v3/2026-10-14/assets/scripts/effects/SixBombFireballEffectRenderer.ts",
+      "sha256": "ad49fcfe6984248d3fd7bb7c265f9a3de6830fc85d01813fe05c2088a28e1ddb",
+      "currentSha256": "82a99988a9a4eb2886aad5193623cdf8964a56c7c90a56465a1e2222adf1abf5"
+    },
+    {
+      "path": "assets/scripts/effects/EffectPlaybackCoordinator.ts",
+      "archive": "art-source/effects-wechat-five-v3/2026-10-14/assets/scripts/effects/EffectPlaybackCoordinator.ts",
+      "sha256": "d54fc3ddc5dd846313b2b8a43103298e5b69a943c409a584a97ec7fcdc59a829",
+      "currentSha256": "9b46f4d1166a7d1410b676503de5a92e3a552e98f7b007fa7dbbdce47e385dad"
+    },
+    {
+      "path": "assets/scripts/effects/StraightEffectRenderer.ts",
+      "archive": "art-source/effects-wechat-five-v3/2026-10-14/assets/scripts/effects/StraightEffectRenderer.ts",
+      "sha256": "675e0ac9af6bafc8c0c10f45bd92d1065c9db1ae86a1fb077e84fced3ae482ba",
+      "currentSha256": "ae4b2d970eee740af0c4d5496f07385b53002820bd7af111ae362789d1687c64"
+    },
+    {
+      "path": "assets/scripts/effects/EffectAssetCatalog.ts",
+      "archive": "art-source/effects-wechat-five-v3/2026-10-14/assets/scripts/effects/EffectAssetCatalog.ts",
+      "sha256": "1a24ed44cf91f05adc5be398d163725a525af36960a8bdfd4a939bbad0feb1ce",
+      "currentSha256": "5db2401b379b654a862668e4f7bb4153034dd6dbee6ae065da7dccfeae3dc9e2"
+    },
+    {
+      "path": "assets/scripts/effects/EffectRecipes.ts",
+      "archive": "art-source/effects-wechat-five-v3/2026-10-14/assets/scripts/effects/EffectRecipes.ts",
+      "sha256": "0c03d44dd81f6c0b85869cc0bdd8090895f0ea5f2b3a9b80fb67240d6177dc31",
+      "currentSha256": "262fd9d56cec04b403fc84ca2561ea98373d5de8443825f486f71fa03417e38a"
+    },
+    {
+      "path": "assets/scripts/effects/EffectProfileResolver.ts",
+      "archive": "art-source/effects-wechat-five-v3/2026-10-14/assets/scripts/effects/EffectProfileResolver.ts",
+      "sha256": "f791783a992b06e6171aa3ef6f88b34bde7aead0c5a3122f680cf2a8498f5c02",
+      "currentSha256": "b2ea4d6a3e05f957c7db986adbe91e0902c9082e59ec56e77caf205f270c11df"
+    },
+    {
+      "path": "assets/scripts/effects/AuthoredEffectPolicy.ts",
+      "archive": "art-source/effects-wechat-five-v3/2026-10-14/assets/scripts/effects/AuthoredEffectPolicy.ts",
+      "sha256": "cdf7b8dfcc06f8df1c27fbaf0ecbb51b809278c172e42c681a5cf7833809f4ba",
+      "currentSha256": "32a694b2f962f6d3fe67bfa6ed3a89deafbc19503b62dc7540d3be0ea3ae0389"
+    },
+    {
+      "path": "assets/scripts/effects/TripleWithPairEffectRenderer.ts",
+      "archive": "art-source/effects-wechat-five-v3/2026-10-14/assets/scripts/effects/TripleWithPairEffectRenderer.ts",
+      "sha256": "7f4f538462727eb0a57ca644250a50638cf35ed4edcc127d84597f26682dc2ba",
+      "currentSha256": "842b57a6f53ea641f0e08f075df37a7ba23be3540178fb41536865902d27d55f"
+    },
+    {
+      "path": "assets/scripts/effects/BombEffectRenderer.ts",
+      "archive": "art-source/effects-wechat-five-v3/2026-10-14/assets/scripts/effects/BombEffectRenderer.ts",
+      "sha256": "7db2ff9bf20962b029176746ecbfcae277341ba7b16d26e2118d88559ede3afa",
+      "currentSha256": "d08dff232c7047f33f0b10693ebc9118b04ee01c472df81642608e68ba8b0da4"
+    },
+    {
+      "path": "assets/scripts/services/GameAssetLoader.ts",
+      "archive": "art-source/effects-wechat-five-v3/2026-10-14/assets/scripts/services/GameAssetLoader.ts",
+      "sha256": "5d08431d96104f2707ac5e9729bf8b13bdf942738551ba91d63b2c8e03657b47",
+      "currentSha256": "6b7dc6b15255bfa24227ee35f8f5ac699043ff39f8086f7fa5326d99f01810b3"
+    }
+  ]
+}

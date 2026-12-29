@@ -201,7 +201,7 @@ assert.match(sceneBackdropController, /transitionRevision[\s\S]*this\.disposed[\
 assert.match(gameScene, /this\.frontPages\?\.showMenu\(\)/)
 assert.match(gameScene, /this\.frontPages\?\.resize\(viewport\.width, viewport\.height\)/)
 assert.match(gameScene, /new StartupCoordinator\(/, 'GameScene must remain the composition root for startup')
-assert.match(gameScene, /initializeApplication: \(\) => this\.initializeGame\(\)/, 'GameScene must inject application construction without owning startup flow')
+assert.match(gameScene, /initializeApplication: async \(\) => \{ this\.initializeGame\(\); if \(!await this\.effects\?\.preloadResources\(\)\)/, 'GameScene must inject application construction without owning startup flow')
 assert.match(gameScene, /this\.startupCoordinator\.begin\(\)/, 'scene loading must delegate to the startup lifecycle owner')
 assert.match(gameScene, /this\.startupCoordinator\?\.markSceneStarted\(\)/, 'Cocos start readiness must delegate to the startup lifecycle owner')
 assert.match(gameScene, /this\.startupCoordinator\?\.resize\(viewport\)/, 'startup and initialized resize routing must stay behind one owner')

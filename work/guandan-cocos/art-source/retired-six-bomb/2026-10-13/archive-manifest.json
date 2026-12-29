@@ -1,0 +1,118 @@
+{
+  "date": "2026-10-13",
+  "reason": "Six-card procedural renderer replaced by supplied fireball using shared authored clock and existing playback coordinator",
+  "removed": [
+    {
+      "path": "assets/scripts/effects/SixBombRenderer.ts",
+      "archive": "art-source/retired-six-bomb/2026-10-13/assets/scripts/effects/SixBombRenderer.ts",
+      "sha256": "8d7d2b4dfe2dd40f3eca650e0edcd768e9a1eb0bd9b74a338de73b256a58c2dd"
+    },
+    {
+      "path": "assets/scripts/effects/SixBombRenderer.ts.meta",
+      "archive": "art-source/retired-six-bomb/2026-10-13/assets/scripts/effects/SixBombRenderer.ts.meta",
+      "sha256": "4c7e78899949a8da860cec48778e3130cf1ea0cf81905ae18296b546b79ab24c"
+    }
+  ],
+  "beforeMergeSnapshots": [
+    {
+      "path": "assets/scripts/effects/EffectRecipes.ts",
+      "archive": "art-source/retired-six-bomb/2026-10-13/assets/scripts/effects/EffectRecipes.ts",
+      "sha256": "05e030d30dd04a427339be58cbc40a18e4843faa9b64dc12b5fdf500358ef52d"
+    },
+    {
+      "path": "assets/scripts/effects/EffectController.ts",
+      "archive": "art-source/retired-six-bomb/2026-10-13/assets/scripts/effects/EffectController.ts",
+      "sha256": "99fb40ced805e476ed6a6c8a5aef312c5c4b9a78c0a14094ef3ba56cb7f3e290"
+    },
+    {
+      "path": "assets/scripts/effects/EffectProfileResolver.ts",
+      "archive": "art-source/retired-six-bomb/2026-10-13/assets/scripts/effects/EffectProfileResolver.ts",
+      "sha256": "1acbad69a1ad015e0762e3517d62cca9c98c104baf4764ccc39a9173ae9e945d"
+    },
+    {
+      "path": "assets/scripts/effects/AuthoredEffectPolicy.ts",
+      "archive": "art-source/retired-six-bomb/2026-10-13/assets/scripts/effects/AuthoredEffectPolicy.ts",
+      "sha256": "2209fbc834935cbf2595ca762829a973a2c0615508145ae05b6ea5b82668e3cb"
+    },
+    {
+      "path": "assets/scripts/effects/ArchivedPlayVisuals.ts",
+      "archive": "art-source/retired-six-bomb/2026-10-13/assets/scripts/effects/ArchivedPlayVisuals.ts",
+      "sha256": "fe20ee841ae20e1229bc112380a2e7f594f7678986be0f3119275d33e6033033"
+    },
+    {
+      "path": "assets/scripts/effects/EffectAssetCatalog.ts",
+      "archive": "art-source/retired-six-bomb/2026-10-13/assets/scripts/effects/EffectAssetCatalog.ts",
+      "sha256": "9cd4268f45c8f0c36fb3e36b549acf3f5813428d89e875ae8c679f124fa09aac"
+    }
+  ],
+  "protectedCurrentFiles": [
+    {
+      "path": "assets/scripts/effects/authored/AuthoredEffectAssets.ts",
+      "sha256": "7470144ae071acc16ece0693e0d845cf180308016f70c48693504728fbd7894f"
+    },
+    {
+      "path": "assets/scripts/effects/authored/AuthoredEffectRuntimeOptions.ts",
+      "sha256": "a45b7e78890dab065d3e2a2a61a4f9d294caae70ada7c701261a961b3fa989d1"
+    },
+    {
+      "path": "assets/scripts/effects/authored/AuthoredEffectRuntime.ts",
+      "sha256": "dc1f5ec6cb5c21bad708297d345377bb095cd0bcf7d1e5403918cd0382b6a7ae"
+    },
+    {
+      "path": "assets/scripts/effects/authored/AuthoredEffectManifestValidator.ts",
+      "sha256": "05087262d86d808487ae826e97e0d58ae74d7744b25a0bc4759d98948d3a13bd"
+    },
+    {
+      "path": "assets/scripts/effects/authored/AuthoredEffectManifest.ts",
+      "sha256": "e34477aa0875c133f7f71ac527cafe1aa878443fe19f3e81025e3ec2a78ee41e"
+    },
+    {
+      "path": "assets/scripts/effects/authored/AuthoredSpriteSequencePlayer.ts",
+      "sha256": "04e4694c6dc9836f1f2c7bb686f465a7082375bdd0aec9c5c84c886fd787482e"
+    },
+    {
+      "path": "assets/scripts/effects/authored/AuthoredEffectSampler.ts",
+      "sha256": "ec3257570956c83cedee6c17ef56595f36f41ab678a2752dbff70508993ecade"
+    },
+    {
+      "path": "assets/scripts/effects/authored/AuthoredEffectTypes.ts",
+      "sha256": "0cae0b224b35dcdc755a6f374d79bc09e91b42412af1a0ff047a66637cad6f94"
+    },
+    {
+      "path": "assets/scripts/effects/EffectRenderer.ts",
+      "sha256": "91ea539f00145d043dc26e8b5c392920cbd1787b53ff43ffaeb239317ddd8614"
+    },
+    {
+      "path": "assets/scripts/effects/PlateEffectRenderer.ts",
+      "sha256": "faf6b6f3108801364432a29be39deaf68970beca9726c9ba128549c0763a9a8d"
+    },
+    {
+      "path": "assets/scripts/effects/StraightFlushEffectRenderer.ts",
+      "sha256": "27a8eb7a2032aa17c57070e6f77194153b3895b1e235184623bdde2156addd38"
+    },
+    {
+      "path": "assets/scripts/effects/TubeEffectRenderer.ts",
+      "sha256": "ba425e4eb8b13803f15e492c9eacff08985b46bb48cd73cf6257a4be96827d1f"
+    },
+    {
+      "path": "assets/scripts/effects/FourBombEffectRenderer.ts",
+      "sha256": "e773fec45a9b3c4afc317eee0ec9f51a61cc56f5e9e10b20ff2f8213a203ecd3"
+    },
+    {
+      "path": "assets/scripts/effects/StraightEffectRenderer.ts",
+      "sha256": "675e0ac9af6bafc8c0c10f45bd92d1065c9db1ae86a1fb077e84fced3ae482ba"
+    },
+    {
+      "path": "assets/scripts/effects/TripleWithPairEffectRenderer.ts",
+      "sha256": "7f4f538462727eb0a57ca644250a50638cf35ed4edcc127d84597f26682dc2ba"
+    },
+    {
+      "path": "assets/scripts/effects/BombEffectRenderer.ts",
+      "sha256": "7db2ff9bf20962b029176746ecbfcae277341ba7b16d26e2118d88559ede3afa"
+    },
+    {
+      "path": "assets/scripts/effects/EffectPlaybackCoordinator.ts",
+      "sha256": "d54fc3ddc5dd846313b2b8a43103298e5b69a943c409a584a97ec7fcdc59a829"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "mappingVersion": 1,
+  "effectId": "sample-effect",
+  "coordinateSpace": "impact-local",
+  "impactCenter": [
+    630,
+    297
+  ],
+  "events": [
+    {
+      "name": "impact",
+      "frame": 6
+    },
+    {
+      "name": "finish-marker",
+      "frame": 34
+    }
+  ],
+  "layers": [
+    {
+      "layerIndex": 9,
+      "expectedName": "Mock Static",
+      "id": "static",
+      "kind": "sprite",
+      "runtime": true,
+      "order": 40,
+      "enabledQualities": [
+        "full",
+        "reduced"
+      ],
+      "contentSize": [
+        64,
+        48
+      ],
+      "assetId": "mock.sprite"
+    },
+    {
+      "layerIndex": 8,
+      "expectedName": "Mock Sequence",
+      "id": "sequence",
+      "kind": "sequence",
+      "runtime": true,
+      "order": 20,
+      "enabledQualities": [
+        "full",
+        "reduced"
+      ],
+      "contentSize": [
+        64,
+        48
+      ],
+      "sequenceId": "mock.sequence",
+      "bakedPrecomp": true,
+      "source": {
+        "fps": 30,
+        "frameCount": 9,
+        "timeOriginSeconds": 0,
+        "rounding": "floor",
+        "outOfRange": "error"
+      }
+    },
+    {
+      "layerIndex": 7,
+      "expectedName": "Mock Fade",
+      "id": "fade",
+      "kind": "sprite",
+      "runtime": true,
+      "order": 10,
+      "enabledQualities": [
+        "full"
+      ],
+      "contentSize": [
+        64,
+        48
+      ],
+      "assetId": "mock.sprite"
+    },
+    {
+      "layerIndex": 6,
+      "expectedName": "Mock Move",
+      "id": "move",
+      "kind": "sprite",
+      "runtime": true,
+      "order": 30,
+      "enabledQualities": [
+        "full",
+        "reduced"
+      ],
+      "contentSize": [
+        64,
+        48
+      ],
+      "assetId": "mock.sprite"
+    },
+    {
+      "layerIndex": 10,
+      "expectedName": "Mock Parent",
+      "id": "null-marker",
+      "kind": "null",
+      "runtime": true,
+      "order": 0,
+      "enabledQualities": [
+        "full",
+        "reduced"
+      ],
+      "contentSize": [
+        100,
+        100
+      ]
+    }
+  ]
+}

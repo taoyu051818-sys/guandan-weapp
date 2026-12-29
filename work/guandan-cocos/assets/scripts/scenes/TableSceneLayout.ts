@@ -38,7 +38,6 @@ export function layoutTableNodes (
   nodes.levelLabel?.node.setPosition(new Vec3(screen?.safeLeftX(165) ?? -475, screen?.safeTopY(92) ?? 268, 0))
   nodes.levelLabel?.node.getComponent(UITransform)?.setContentSize(300, 38)
   if (nodes.levelLabel) nodes.levelLabel.horizontalAlign = Label.HorizontalAlign.LEFT
-  nodes.skipEffectButton?.setPosition(new Vec3(screen?.safeRightX(90) ?? 550, screen?.safeTopY(40) ?? 320, 0))
 }
 
 export function layoutTableSeats (

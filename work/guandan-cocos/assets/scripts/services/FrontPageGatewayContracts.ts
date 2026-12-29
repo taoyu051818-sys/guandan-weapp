@@ -25,10 +25,17 @@ export type MatchTicket = {
 }
 
 export interface MatchmakingGateway {
+  /** Production preflight recovers the current user's queue or room before a new join. */
+  getActive?(): Promise<ActiveMatch | null>
   joinQueue(queueId: MatchQueueId, assignment?: { tournamentId: string, assignmentId: string }): Promise<MatchTicket>
   getStatus(ticketId: string): Promise<MatchTicket>
   cancel(ticketId: string): Promise<void>
 }
+
+export type ActiveMatch = {
+  ticketId: string
+  status: 'matching' | 'matched' | 'playing'
+} & ({ roomKind: 'match', queueId: MatchQueueId } | { roomKind: 'friend' })
 
 export type FriendRoomEntry = {
   entryAttemptId: string

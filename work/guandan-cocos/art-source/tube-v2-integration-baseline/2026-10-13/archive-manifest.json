@@ -1,0 +1,467 @@
+{
+  "sourceCommit": "b929c2f045869cb8c8df80ddaa60b8a559596627",
+  "note": "Before Tube V2 integration. Generic tube/CardPatternEffectRenderer was already removed; old tube key remains rejected. No active Tube files to remove. Shared runtime and five existing effects must remain unchanged.",
+  "removed": [],
+  "beforeMergeSnapshots": [
+    {
+      "path": "assets/scripts/effects/AuthoredEffectPolicy.ts",
+      "archive": "art-source/tube-v2-integration-baseline/2026-10-13/assets/scripts/effects/AuthoredEffectPolicy.ts",
+      "sha256": "7cb9e216ccd0443a7652f840eceb5f34d37196cf2e01e31c10c88d36a5f9efd6"
+    },
+    {
+      "path": "assets/scripts/effects/EffectProfileResolver.ts",
+      "archive": "art-source/tube-v2-integration-baseline/2026-10-13/assets/scripts/effects/EffectProfileResolver.ts",
+      "sha256": "992543a87bffa26cfbf6f27de6a4e82c9bee58573f9b9ea0312b2d8069864c19"
+    },
+    {
+      "path": "assets/scripts/effects/EffectController.ts",
+      "archive": "art-source/tube-v2-integration-baseline/2026-10-13/assets/scripts/effects/EffectController.ts",
+      "sha256": "3b30cfcd76ce6752d5d0bad3abd2f0d017c911e638a33c4f76d01d7004d0311a"
+    },
+    {
+      "path": "assets/scripts/effects/EffectAssetCatalog.ts",
+      "archive": "art-source/tube-v2-integration-baseline/2026-10-13/assets/scripts/effects/EffectAssetCatalog.ts",
+      "sha256": "b22dd81ca177841c0a72156d8f8993c7a6d9c87b32a272867821dcdbcacc64b3"
+    },
+    {
+      "path": "assets/scripts/effects/EffectPlaybackCoordinator.ts",
+      "archive": "art-source/tube-v2-integration-baseline/2026-10-13/assets/scripts/effects/EffectPlaybackCoordinator.ts",
+      "sha256": "d54fc3ddc5dd846313b2b8a43103298e5b69a943c409a584a97ec7fcdc59a829"
+    },
+    {
+      "path": "assets/scripts/effects/ArchivedPlayVisuals.ts",
+      "archive": "art-source/tube-v2-integration-baseline/2026-10-13/assets/scripts/effects/ArchivedPlayVisuals.ts",
+      "sha256": "fe20ee841ae20e1229bc112380a2e7f594f7678986be0f3119275d33e6033033"
+    }
+  ],
+  "protectedCurrentFiles": [
+    {
+      "path": "assets/scripts/effects/authored/AuthoredEffectAssets.ts",
+      "sha256": "7470144ae071acc16ece0693e0d845cf180308016f70c48693504728fbd7894f"
+    },
+    {
+      "path": "assets/scripts/effects/authored/AuthoredEffectRuntimeOptions.ts",
+      "sha256": "a45b7e78890dab065d3e2a2a61a4f9d294caae70ada7c701261a961b3fa989d1"
+    },
+    {
+      "path": "assets/scripts/effects/authored/AuthoredEffectRuntime.ts",
+      "sha256": "dc1f5ec6cb5c21bad708297d345377bb095cd0bcf7d1e5403918cd0382b6a7ae"
+    },
+    {
+      "path": "assets/scripts/effects/authored/AuthoredEffectManifestValidator.ts",
+      "sha256": "05087262d86d808487ae826e97e0d58ae74d7744b25a0bc4759d98948d3a13bd"
+    },
+    {
+      "path": "assets/scripts/effects/authored/AuthoredEffectManifest.ts",
+      "sha256": "e34477aa0875c133f7f71ac527cafe1aa878443fe19f3e81025e3ec2a78ee41e"
+    },
+    {
+      "path": "assets/scripts/effects/authored/AuthoredSpriteSequencePlayer.ts",
+      "sha256": "04e4694c6dc9836f1f2c7bb686f465a7082375bdd0aec9c5c84c886fd787482e"
+    },
+    {
+      "path": "assets/scripts/effects/authored/AuthoredEffectSampler.ts",
+      "sha256": "ec3257570956c83cedee6c17ef56595f36f41ab678a2752dbff70508993ecade"
+    },
+    {
+      "path": "assets/scripts/effects/authored/AuthoredEffectTypes.ts",
+      "sha256": "0cae0b224b35dcdc755a6f374d79bc09e91b42412af1a0ff047a66637cad6f94"
+    },
+    {
+      "path": "assets/scripts/effects/TripleWithPairEffectRenderer.ts",
+      "sha256": "7f4f538462727eb0a57ca644250a50638cf35ed4edcc127d84597f26682dc2ba"
+    },
+    {
+      "path": "assets/scripts/effects/TripleWithPairVfxConfig.ts",
+      "sha256": "2d187433ff7ef4a76cd19881e38cde6eb0022aa23cb52a1822fb60d8d8884d43"
+    },
+    {
+      "path": "assets/scripts/effects/TripleWithPairAssetManifest.ts",
+      "sha256": "a889b2cabac3608274e77a6e1a702c4be6fb3ed2300d33d898c5ee3900bb2dcf"
+    },
+    {
+      "path": "assets/scripts/effects/StraightEffectRenderer.ts",
+      "sha256": "675e0ac9af6bafc8c0c10f45bd92d1065c9db1ae86a1fb077e84fced3ae482ba"
+    },
+    {
+      "path": "assets/scripts/effects/StraightVfxConfig.ts",
+      "sha256": "8008497c0a84c4be8b7e703e83da64ec2070904cfd39c2c840a60a35c3f9a755"
+    },
+    {
+      "path": "assets/scripts/effects/StraightAssetManifest.ts",
+      "sha256": "cd7a9b52977ae2f29d3ed374759bafbd4865f32fde5d5842245335355385e8ef"
+    },
+    {
+      "path": "assets/scripts/effects/StraightFlushEffectRenderer.ts",
+      "sha256": "27a8eb7a2032aa17c57070e6f77194153b3895b1e235184623bdde2156addd38"
+    },
+    {
+      "path": "assets/scripts/effects/StraightFlushVfxConfig.ts",
+      "sha256": "0814bdf5097a0f6ed52288097ed01382ea6f86e664599100f56658b1f0b6d175"
+    },
+    {
+      "path": "assets/scripts/effects/StraightFlushAssetManifest.ts",
+      "sha256": "c3b658c336c8d106a2e46e4a033bac2481e7882df460b4d4a2086c07dea32978"
+    },
+    {
+      "path": "assets/scripts/effects/FourBombEffectRenderer.ts",
+      "sha256": "e773fec45a9b3c4afc317eee0ec9f51a61cc56f5e9e10b20ff2f8213a203ecd3"
+    },
+    {
+      "path": "assets/scripts/effects/FourBombVfxConfig.ts",
+      "sha256": "bbae6403b5f95af072f682e1f27e242c5f18baa312c1caf0f07ef9906676391e"
+    },
+    {
+      "path": "assets/scripts/effects/FourBombAssetManifest.ts",
+      "sha256": "241bfe8263317dd1d3aed98c30f96a390fb15262eb8bcacbd0d1066c2561c2bc"
+    },
+    {
+      "path": "assets/scripts/effects/PlateEffectRenderer.ts",
+      "sha256": "faf6b6f3108801364432a29be39deaf68970beca9726c9ba128549c0763a9a8d"
+    },
+    {
+      "path": "assets/scripts/effects/PlateVfxConfig.ts",
+      "sha256": "53d0cc6f9dbf0d3c3d44ac3c47681548653f5fe269bb488f3eef8b4a4fcb035b"
+    },
+    {
+      "path": "assets/scripts/effects/PlateAssetManifest.ts",
+      "sha256": "7dbacb697e8fb9919307ce8c8e8ba060ed46887c91a3c1ca0dd2daa58bbcb12e"
+    },
+    {
+      "path": "assets/game-assets/effects/triple-with-pair-v2/triple-with-pair-frame-map.json.meta",
+      "sha256": "3cbc2b88a5ad9fad58823fc7f67443732b2b6fda6fd05b2ab6ec9d1526c8648c"
+    },
+    {
+      "path": "assets/game-assets/effects/triple-with-pair-v2/triple-with-pair-runtime-manifest.json.meta",
+      "sha256": "59c6d099f5b93075ed00e8e975bb102ed6695e42d1a30d858d01a4fa46eddb4f"
+    },
+    {
+      "path": "assets/game-assets/effects/triple-with-pair-v2/triple-with-pair-title.png.meta",
+      "sha256": "8a1366f4905ffda13fb5bc3c061c2326a0857f1dc9809cd10adc0b0284590305"
+    },
+    {
+      "path": "assets/game-assets/effects/triple-with-pair-v2/triple-with-pair-title.png",
+      "sha256": "7a46b55d9d2da9c6b182fa73b639e43a675751eaa306916b5f8f45e53cc6317b"
+    },
+    {
+      "path": "assets/game-assets/effects/triple-with-pair-v2/triple-with-pair-flow-sheet.png",
+      "sha256": "b477deffd6e71863c34dedae04580ea1443417e7d658a5104f785908be4e3695"
+    },
+    {
+      "path": "assets/game-assets/effects/triple-with-pair-v2/LICENSE.txt.meta",
+      "sha256": "36e51f5db7e4532757d66c85c3fb211077273f1a8c5ff891c4aea2bb43a6c78b"
+    },
+    {
+      "path": "assets/game-assets/effects/triple-with-pair-v2/triple-with-pair-frame-map.json",
+      "sha256": "2764e058d88886f04df59a777719bc0dd07e89491bf80638f1b50afb8c34128c"
+    },
+    {
+      "path": "assets/game-assets/effects/triple-with-pair-v2/triple-with-pair-flow-sheet.png.meta",
+      "sha256": "e35a55eeda918e8e60bcc4d316c823f3efd34beeb89ec79f3611fc2a130c03c9"
+    },
+    {
+      "path": "assets/game-assets/effects/triple-with-pair-v2/triple-with-pair-runtime-manifest.json",
+      "sha256": "1d096c81cad8e99e294ed7973be47bdf0118f7e6b4cb30c43a5fb07d9902c793"
+    },
+    {
+      "path": "assets/game-assets/effects/triple-with-pair-v2/LICENSE.txt",
+      "sha256": "45c0c20036e6ac30a439769f91fac6c2a726dc2d323b5c95f763bc78c70f235b"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-v2/straight-runtime-manifest.json",
+      "sha256": "e4a16684e22d605b31117247ac2ca85890c68256c30cb51d72736f75be0c8901"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-v2/straight-chick-parts.png.meta",
+      "sha256": "bf6f7917954724ed23d7b082df8cf4d698555d51ab755eeeb3e85a6ba3aa1a5c"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-v2/straight-runtime-manifest.json.meta",
+      "sha256": "fd38464bb911ee29261a0b7cc2d0300e305e0a8128c01dd50503c9e8fc66ba91"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-v2/LICENSE.txt.meta",
+      "sha256": "bd7eb50ef34cb7ff676af6ba0a71fcace483da98cedb5ea53ca430c56c892517"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-v2/straight-title.png",
+      "sha256": "66377f593b31918234134f301abcbf22aa173449c33dcfe644287d308652665e"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-v2/straight-chick-parts.png",
+      "sha256": "11c9c67c64e9af4a5c153ba4fee961ee5471c4cadd27a5e0be59ecbf12cc2a90"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-v2/straight-title.png.meta",
+      "sha256": "cc25a18ab48f8ab13da251da204c4a23f401dd072e3f4e8e972f825bfd138efe"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-v2/straight-sweeps.png.meta",
+      "sha256": "e9fb045affa8f79afbfb7c795374ec7d9bbc84698fabda92335ea1a103a76b5a"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-v2/LICENSE.txt",
+      "sha256": "619976bb12cdad5f3a6ff161ad06ab22633005ac5a47c0bbfe0d408a040dca8e"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-v2/straight-frame-map.json.meta",
+      "sha256": "24c0d08f7415de78c4c9ef7885bb469e2167f63cf4529eeb20afbecee9a5e6d8"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-v2/straight-sweeps.png",
+      "sha256": "cfd510520f85c174d0ffdd64530600d00506a6dca3017fe703e749f2e8e5166f"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-v2/straight-frame-map.json",
+      "sha256": "9767170b5337a4e5aeebcab1f158ebb16a156369f4bd980925c7602c92110770"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/halo-sheet-0.png.meta",
+      "sha256": "2ce9168c693697d3b47f1fd099d7cffd23e0b0c566aa585a6a74eb64cf2d6e2e"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/motes-sheet-0.png.meta",
+      "sha256": "7134280b6abf0a0b48d472b8f364bbf29ee2f7bdaa041fd1355c99f955993c8f"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/straight-flush-frame-map.json.meta",
+      "sha256": "b9feca5261568f3ecf66d6a23303b4efc6e3abe8a513e7d67555d8f21212c7d0"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/motes-sheet-0.png",
+      "sha256": "a06ad4cb5ced453d9b4daf3c85ac5d5f4de68bbda8d377cf647d2c66963909a9"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/lotus-rim-sheet-0.png.meta",
+      "sha256": "341ffb3d4f0ac1c7dff5521bc8959f153ae9030385d24de0d69cf38b253c1a74"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/straight-flush-runtime-manifest.json",
+      "sha256": "956d4a9afb4c2a6272d7722d01557abb9f65ebb577682bc835abfb01d3a863ef"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/straight-flush-title.png.meta",
+      "sha256": "cf7982e73eae49b3f839e72264ccd43e7b66dc3afb86422fa41c441a158d95ca"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/stars-sheet-0.png.meta",
+      "sha256": "ecdee9ce877df7f095876f5483da400961e4e86096a3331344b64fdab61fc405"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/LICENSE.txt.meta",
+      "sha256": "ef395394bc689993f1db7b006a56984bca662c21a5e8050930d5f2814a4c7e9c"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/pink-trail-sheet-0.png.meta",
+      "sha256": "deaab095b69cc3fe889dad6b01d907086810259cda78861d78fbb6d056025f25"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/photons-sheet-0.png",
+      "sha256": "73acb5b72500979751058a2e3e830bcc870b5927be0a6ca11662e4c85d6f5738"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/dust-sheet-0.png",
+      "sha256": "d5b8303a84bd61a70a415337c094f3ca7af7f0106c95d3f528f863b2b98794ba"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/dust-sheet-0.png.meta",
+      "sha256": "a3e26cec4a2582984ff5b42739b1f6c9f2543e7685030af0d436fc3ca922c167"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/halo-sheet-0.png",
+      "sha256": "c4d476e814f34afd8fac261d4f5fecc9b5d13777dbda81bdaeb5e94d8296908c"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/straight-flush-title.png",
+      "sha256": "b47e912484d5503e5381b232ebbdaa9a48e50731f9e0261f9a3b435e03c559b2"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/title-echo-sheet-0.png",
+      "sha256": "993ff68fb217d7bfe1792d557b582e1f90b84f269506df727ac88dcfefbda7d9"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/title-echo-sheet-0.png.meta",
+      "sha256": "0ff63eb898e251aa37b8f724bdfaf68ab27fc55846619da2e3cf812270c1d566"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/straight-flush-frame-map.json",
+      "sha256": "6f57c5d8486160395da50900de3c933b8959a9c06d5dd3fb12069c7225d473f9"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/secondary-gold-sheet-0.png",
+      "sha256": "2ace16d5a32cbdaa5512de8a8978a9692a2bdb03c309244030e571a9cc89800d"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/secondary-gold-sheet-0.png.meta",
+      "sha256": "ea96a85e6559ef6ee681ac12eef869e9e0c9c5887062020422c24805c7969285"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/pink-trail-sheet-0.png",
+      "sha256": "21016521477928025cf6075c8a4fdaecc30529c33a904b5e65e24f4564f32c7f"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/main-blast-sheet-0.png.meta",
+      "sha256": "b1930f8540ca13d11f3f86ba96e6ffc9bd5d9e76f177a0c22870d1fee06efa01"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/straight-flush-runtime-manifest.json.meta",
+      "sha256": "a6abb65f54a32882a8ccf15d48e4652d0c4ea2e6defe3121c1293a8226915b1e"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/main-blast-sheet-0.png",
+      "sha256": "69e6e35ff96d8d68a307dbbb97535c095a411001b1c84465b6e77c24bfa0424e"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/lotus-body-sheet-0.png",
+      "sha256": "ed0dcc1ee5bf7e54cead9fd2f660578d152465ec29722df8fdf44c5a7c3eabfb"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/LICENSE.txt",
+      "sha256": "e0f37732c198b80740fed5bbbac4b4a2a05f6b7092342201025b6e4dd3d562d7"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/stars-sheet-0.png",
+      "sha256": "759b34bf3e731f345d5101231b6d9f072cdbe3a04d7baa77d85d09b5bdd91766"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/lotus-body-sheet-0.png.meta",
+      "sha256": "843ed2701ba0fffe450d7900635e62f087eb09929c36477ad3a1ecd9b2052015"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/photons-sheet-0.png.meta",
+      "sha256": "61f8458b222c3b2b0cedb720b02257c683e88320cd88461f03810c6b6790cf1b"
+    },
+    {
+      "path": "assets/game-assets/effects/straight-flush-v2/lotus-rim-sheet-0.png",
+      "sha256": "16fbdfd3f61c46fa26634dcbce8fdc1bc2c8669aebf5914fe2284df2f9d24df4"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-mote-sheet-0.png.meta",
+      "sha256": "fe76f9e8c24bbb2155ffd93a2fac2cff95e0979906e6382bcbb10de26773c743"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-shared-sheet-0.png",
+      "sha256": "4a385d52edc4bbcf5fa1e59e8340d589431c5ae15011b75fe7eae941db138bcd"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-title.png.meta",
+      "sha256": "7b3ee541517384c4d9520a7bc2317614457cd7aaf007312b1a8d7cb886684aca"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/LICENSE.txt.meta",
+      "sha256": "fae02baafe278680a9e0dc9cc6650c16c81cd53f70f27ac0bbbfca5d02e52988"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-frame-map.json",
+      "sha256": "f6d4b1e23b521e4b67bb0c855e8a19734c4f4fd8c725fa294f9d555960200970"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-aux-sheet-0.png.meta",
+      "sha256": "c8eabafd61ac55cd494ca6c1803c576c2679116273fb6adc4db447c83f28116d"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-aux-sheet-0.png",
+      "sha256": "4cd4952355c187cacf85137fd9cb07878072b5b38f0db60c7b7a4d1124cf39d5"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-frame-map.json.meta",
+      "sha256": "2fb990248f72cb4eab1dae0ec7e92c6006540e1965507a2027e716f8871a0224"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-smoke-sheet-0.png.meta",
+      "sha256": "88cc1c19b46ca254280ffb6d37731ab54196f4866a1ddf8af66878288c603379"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-runtime-manifest.json",
+      "sha256": "9a6bc954270c6bc5affce6ed4e254e67b4183f86d2a95a81aeff9f4494bf246b"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-title.png",
+      "sha256": "34ba53fec25cc0795b7ae8fccd466442acd88e53b7954e8f42009c4e70a2b8ae"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-mote-sheet-0.png",
+      "sha256": "2d31f997e9574c9d9625af749643ffcc836b027b7ecc506d4bdd95978eadc03a"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-runtime-manifest.json.meta",
+      "sha256": "9a5f9fc6fddd771d6092d5691b7c38a18bc2244dbc204665ad7e8c890becae72"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-smoke-sheet-0.png",
+      "sha256": "01d3224b6bd1f92d4fccac04701ea5191597e1f7d44fe50672b33dc6a54d3066"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-shared-sheet-0.png.meta",
+      "sha256": "cd0519c972b82ea3ec8c3bb5657779265f3d496b0bba8a8ebab8e35bf207c184"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/LICENSE.txt",
+      "sha256": "aef0f77d22421e85fe33c3ff15d048e1a7ecb8ce117c5a2b5fe1a0678b4d7c5c"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-explosion-sheet-0.png",
+      "sha256": "1f6f07f73581bd7f6b5c75c728f71b028d94dbe9b5403e955912d0027d27316d"
+    },
+    {
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-explosion-sheet-0.png.meta",
+      "sha256": "1d0b8d17bb419917b91d661bf88ea602199e765cc067c700f135e5acc5714346"
+    },
+    {
+      "path": "assets/game-assets/effects/plate-v2/core-sheet-0.png",
+      "sha256": "52eb7ecb97d8fb65928ecc5988e734ad3854f3c73870d63f81ca254a4570a97a"
+    },
+    {
+      "path": "assets/game-assets/effects/plate-v2/chick-sheet-0.png",
+      "sha256": "e13760c5813646f895d500eb3e6ca0db130c42a5de2f50e44063f089f36277b5"
+    },
+    {
+      "path": "assets/game-assets/effects/plate-v2/plate-frame-map.json",
+      "sha256": "c7eb3596a8fc90eca38ecff9cce537b56bb9b658251ea6010cf0097304422abf"
+    },
+    {
+      "path": "assets/game-assets/effects/plate-v2/core-sheet-0.png.meta",
+      "sha256": "6452dcf1daa32dc8a26f49604b3bf2101d38a4546cfa056a2bb2c2dd931c3bb2"
+    },
+    {
+      "path": "assets/game-assets/effects/plate-v2/LICENSE.txt.meta",
+      "sha256": "702c4f6ca8f983bf411b68bb165316b3911cc961442540d6dd92fbecbce201d8"
+    },
+    {
+      "path": "assets/game-assets/effects/plate-v2/secondary-sheet-0.png",
+      "sha256": "0b3c1cdfbdddcada29481184098fd48308f46aa9db5a02bd2f91fc6ea83e90ec"
+    },
+    {
+      "path": "assets/game-assets/effects/plate-v2/plate-runtime-manifest.json",
+      "sha256": "069a477ec7a56adf7926fcd663aa651e670ed09ad88b8a71f461e5071c392ed0"
+    },
+    {
+      "path": "assets/game-assets/effects/plate-v2/plate-title.png.meta",
+      "sha256": "e46b9c1c65ce0ed2e8c2e164271f1d4648b11b0f0a26225561fb5fe9740d6c65"
+    },
+    {
+      "path": "assets/game-assets/effects/plate-v2/chick-sheet-0.png.meta",
+      "sha256": "4965e1d28b6c101a6078ff42344136a0ca0fb4a3a84a7c11113fc88bff900118"
+    },
+    {
+      "path": "assets/game-assets/effects/plate-v2/plate-runtime-manifest.json.meta",
+      "sha256": "6a254ef6d65b42fed0994158eb916995280ab4fae2926ce6f3d8cde678c4df20"
+    },
+    {
+      "path": "assets/game-assets/effects/plate-v2/plate-title.png",
+      "sha256": "57bb7661c8c755a717bce4c4933ee1dab37ae61ca43878bcf51c382fba4488e5"
+    },
+    {
+      "path": "assets/game-assets/effects/plate-v2/plate-frame-map.json.meta",
+      "sha256": "63387c2f6ac86ef2e48c5fe937c849cf54484470a962954b629ccb528196f4b4"
+    },
+    {
+      "path": "assets/game-assets/effects/plate-v2/LICENSE.txt",
+      "sha256": "460175e6c1bc7fcc1fe9103650dc9895aec3fff0915561a626ade01d041264fa"
+    },
+    {
+      "path": "assets/game-assets/effects/plate-v2/secondary-sheet-0.png.meta",
+      "sha256": "b3b131f2cbc2ec5452bab63538ad17e12d779e2fa5345b9eb77cc99e2aa03b87"
+    }
+  ]
+}

@@ -20,7 +20,6 @@ export type TableSceneNodes = {
   confirmTributeButton: Node | null
   finishTributeButton: Node | null
   nextRoundButton: Node | null
-  skipEffectButton: Node | null
   playerSeats: Map<string, PlayerSeatController>
 }
 
@@ -67,8 +66,6 @@ export function buildTableSceneNodes (root: Node, ui: RuntimeUiFactory, nodes: T
   nodes.confirmTributeButton ??= ui.button('ConfirmTributeButton', '确认贡牌', 0, tableButtonWidth('确认贡牌', false), TABLE_BUTTON_HEIGHT, TABLE_BUTTON_FONT)
   nodes.finishTributeButton ??= ui.button('FinishTributeButton', '开始本局', 0, tableButtonWidth('开始本局', false), TABLE_BUTTON_HEIGHT, TABLE_BUTTON_FONT)
   nodes.nextRoundButton ??= ui.button('NextRoundButton', '下一局', 0, tableButtonWidth('本场结束 · 返回大厅', false), TABLE_BUTTON_HEIGHT, TABLE_BUTTON_FONT)
-  nodes.skipEffectButton ??= ui.button('SkipEffectButton', '跳过动画', 0, tableButtonWidth('跳过动画', false), TABLE_BUTTON_HEIGHT, TABLE_BUTTON_FONT)
-  nodes.skipEffectButton.active = false
 
   return {
     hand: nodes.hand, playArea: nodes.playArea,
@@ -77,6 +74,6 @@ export function buildTableSceneNodes (root: Node, ui: RuntimeUiFactory, nodes: T
     playButton: nodes.playButton, passButton: nodes.passButton, hintButton: nodes.hintButton,
     confirmTributeButton: nodes.confirmTributeButton, finishTributeButton: nodes.finishTributeButton,
     nextRoundButton: nodes.nextRoundButton,
-    skipEffectButton: nodes.skipEffectButton, playerSeats: nodes.playerSeats,
+    playerSeats: nodes.playerSeats,
   }
 }

@@ -5,6 +5,7 @@ import type { StarGlintClock } from './StarGlintPolicy'
 import { LOBBY_STAR_GLINT } from './LobbyStarGlintPolicy'
 import { attachClassicEntryAnimation } from './ClassicEntryAnimation'
 import { attachFriendEntrySteam } from './FriendEntrySteam'
+import { attachShopEntryAnimation, SHOP_ENTRY_ANIMATION } from './ShopEntryAnimation'
 import type { ClassicEntryClock } from './ClassicEntryAnimationPolicy'
 import { LOBBY_DESIGN, lobbyDockLabelY, type LobbyLayout, type LobbyRect } from './LobbyLayoutPolicy'
 import { RuntimeUiFactory } from './RuntimeUiFactory'
@@ -104,16 +105,16 @@ export function renderLobbyEntries (ui: RuntimeUiFactory, layout: LobbyLayout,
   }
 }
 
-export function renderLobbyShop (ui: RuntimeUiFactory, layout: LobbyLayout, art: string, action: () => void,
-  motion?: { allowed: () => boolean, clock: StarGlintClock }): void {
+export function renderLobbyShop (ui: RuntimeUiFactory, layout: LobbyLayout, action: () => void,
+  motion?: { allowed: () => boolean }): void {
   const r = layout.shop, s = layout.scale
   const root = new Node('ShopShortcut')
   root.parent = ui.parent
   root.setPosition(new Vec3(r.x, r.y, 0))
   root.addComponent(UITransform).setContentSize(r.width, r.height)
-  lobbyArtwork(root, 'ShopChickArtwork', art, { ...r, x: 0, y: 0 }, 1, LOBBY_DESIGN.shopFadeStart)
-  if (motion) attachStarGlintSequence(root, { width: r.width, height: r.height, scale: s,
-    points: LOBBY_STAR_GLINT.shop, ...motion, pressTarget: root })
+  // The approved animation's first frame is also the only static artwork.
+  attachShopEntryAnimation(root, { width: r.width * SHOP_ENTRY_ANIMATION.artworkScale,
+    height: r.height * SHOP_ENTRY_ANIMATION.artworkScale, allowed: motion?.allowed ?? (() => false), pressTarget: root })
   lobbyLabel(ui, '商城', 0, lobbyDockLabelY(r.height / s, LOBBY_DESIGN.shopFontSize) * s, LOBBY_DESIGN.shopFontSize, r.width - 12 * s, s, root, new Color(255, 226, 105), LOBBY_DESIGN.shopOutline)
   ui.makeInteractive(root, action, .95)
 }

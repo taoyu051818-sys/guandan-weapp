@@ -1,7 +1,7 @@
 {
   "version": 1,
   "note": "Reviewed inventory; sourceEvidence is provenance, not proof of redistribution rights. Limits require explicit review, never auto-regenerate in CI.",
-  "maxTotalBytes": 6291456,
+  "maxTotalBytes": 23933091,
   "images": [
     {
       "id": "game-assets/backgrounds/lobby-lingshui-coast-v1",
@@ -1160,22 +1160,6 @@
       ]
     },
     {
-      "id": "game-assets/ui/lobby/shop-float-chick",
-      "path": "assets/game-assets/ui/lobby/shop-float-chick.png",
-      "usage": "UI artwork",
-      "lifetime": "application-cache",
-      "sourceEvidence": "THIRD_PARTY.md",
-      "maxWidth": 720,
-      "maxHeight": 720,
-      "maxBytes": 612352,
-      "consumers": [
-        {
-          "file": "assets/scripts/scenes/front-pages/LobbyPageCatalog.ts",
-          "token": "ui/lobby/shop-float-chick/texture"
-        }
-      ]
-    },
-    {
       "id": "game-assets/ui/lobby/tier-blue",
       "path": "assets/game-assets/ui/lobby/tier-blue.jpg",
       "usage": "UI artwork",
@@ -1714,6 +1698,678 @@
           "token": "59fb0678-90b0-45df-b50b-07d3e073dea1"
         }
       ]
+    },
+    {
+      "id": "game-assets/effects/authored-v1/tap/atlas-0",
+      "path": "assets/game-assets/effects/authored-v1/tap/atlas-0.png",
+      "usage": "user-supplied lossless sequence atlas",
+      "lifetime": "renderer/application-owned cache",
+      "sourceEvidence": "art-source/authored-effects-compression.json",
+      "maxWidth": 1024,
+      "maxHeight": 1024,
+      "maxBytes": 522240,
+      "consumers": [
+        {
+          "file": "assets/game-assets/effects/authored-v1/tap/sequence.json",
+          "token": "effects/authored-v1/tap/atlas-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/authored-v1/shop-v10/atlas-0",
+      "path": "assets/game-assets/effects/authored-v1/shop-v10/atlas-0.png",
+      "usage": "v10 approved shop animation",
+      "lifetime": "lobby-page",
+      "sourceEvidence": "art-source/shop-v10-compression.json",
+      "maxWidth": 2048,
+      "maxHeight": 2048,
+      "maxBytes": 3211264,
+      "consumers": [
+        {
+          "file": "assets/game-assets/effects/authored-v1/shop-v10/sequence.json",
+          "token": "effects/authored-v1/shop-v10/atlas-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/authored-v1/shop-v10/poster",
+      "path": "assets/game-assets/effects/authored-v1/shop-v10/poster.png",
+      "usage": "v10 frame 1 used when motion is paused",
+      "lifetime": "lobby-page",
+      "sourceEvidence": "art-source/shop-v10-compression.json",
+      "maxWidth": 256,
+      "maxHeight": 256,
+      "maxBytes": 65536,
+      "consumers": [
+        {
+          "file": "assets/scripts/ui/ShopEntryAnimation.ts",
+          "token": "effects/authored-v1/shop-v10/poster/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/four-bomb-v2/four-bomb-aux-sheet-0",
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-aux-sheet-0.png",
+      "usage": "four-bomb-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 1024,
+      "maxHeight": 512,
+      "maxBytes": 25608,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/FourBombAssetManifest.ts",
+          "token": "effects/four-bomb-v2/four-bomb-aux-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/four-bomb-v2/four-bomb-explosion-sheet-0",
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-explosion-sheet-0.png",
+      "usage": "four-bomb-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 1024,
+      "maxHeight": 1024,
+      "maxBytes": 739028,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/FourBombAssetManifest.ts",
+          "token": "effects/four-bomb-v2/four-bomb-explosion-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/four-bomb-v2/four-bomb-mote-sheet-0",
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-mote-sheet-0.png",
+      "usage": "four-bomb-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 1024,
+      "maxHeight": 32,
+      "maxBytes": 1762,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/FourBombAssetManifest.ts",
+          "token": "effects/four-bomb-v2/four-bomb-mote-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/four-bomb-v2/four-bomb-shared-sheet-0",
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-shared-sheet-0.png",
+      "usage": "four-bomb-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 1024,
+      "maxHeight": 8,
+      "maxBytes": 87,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/FourBombAssetManifest.ts",
+          "token": "effects/four-bomb-v2/four-bomb-shared-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/four-bomb-v2/four-bomb-smoke-sheet-0",
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-smoke-sheet-0.png",
+      "usage": "four-bomb-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 1024,
+      "maxHeight": 1024,
+      "maxBytes": 394997,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/FourBombAssetManifest.ts",
+          "token": "effects/four-bomb-v2/four-bomb-smoke-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/four-bomb-v2/four-bomb-title",
+      "path": "assets/game-assets/effects/four-bomb-v2/four-bomb-title.png",
+      "usage": "four-bomb-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 94,
+      "maxHeight": 48,
+      "maxBytes": 4451,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/FourBombAssetManifest.ts",
+          "token": "effects/four-bomb-v2/four-bomb-title/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/triple-with-pair-v2/triple-with-pair-flow-sheet",
+      "path": "assets/game-assets/effects/triple-with-pair-v2/triple-with-pair-flow-sheet.png",
+      "usage": "triple-with-pair-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 1024,
+      "maxHeight": 512,
+      "maxBytes": 147145,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/TripleWithPairAssetManifest.ts",
+          "token": "effects/triple-with-pair-v2/triple-with-pair-flow-sheet/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/triple-with-pair-v2/triple-with-pair-title",
+      "path": "assets/game-assets/effects/triple-with-pair-v2/triple-with-pair-title.png",
+      "usage": "triple-with-pair-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 154,
+      "maxHeight": 52,
+      "maxBytes": 4354,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/TripleWithPairAssetManifest.ts",
+          "token": "effects/triple-with-pair-v2/triple-with-pair-title/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/straight-v2/straight-chick-parts",
+      "path": "assets/game-assets/effects/straight-v2/straight-chick-parts.png",
+      "usage": "straight-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 512,
+      "maxHeight": 256,
+      "maxBytes": 71924,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/StraightAssetManifest.ts",
+          "token": "effects/straight-v2/straight-chick-parts/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/straight-v2/straight-sweeps",
+      "path": "assets/game-assets/effects/straight-v2/straight-sweeps.png",
+      "usage": "straight-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 1024,
+      "maxHeight": 128,
+      "maxBytes": 20122,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/StraightAssetManifest.ts",
+          "token": "effects/straight-v2/straight-sweeps/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/straight-v2/straight-title",
+      "path": "assets/game-assets/effects/straight-v2/straight-title.png",
+      "usage": "straight-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 257,
+      "maxHeight": 142,
+      "maxBytes": 13962,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/StraightAssetManifest.ts",
+          "token": "effects/straight-v2/straight-title/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/straight-flush-v2/dust-sheet-0",
+      "path": "assets/game-assets/effects/straight-flush-v2/dust-sheet-0.png",
+      "usage": "straight-flush-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 512,
+      "maxHeight": 830,
+      "maxBytes": 11369,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/StraightFlushAssetManifest.ts",
+          "token": "effects/straight-flush-v2/dust-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/straight-flush-v2/halo-sheet-0",
+      "path": "assets/game-assets/effects/straight-flush-v2/halo-sheet-0.png",
+      "usage": "straight-flush-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 512,
+      "maxHeight": 668,
+      "maxBytes": 35488,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/StraightFlushAssetManifest.ts",
+          "token": "effects/straight-flush-v2/halo-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/straight-flush-v2/lotus-body-sheet-0",
+      "path": "assets/game-assets/effects/straight-flush-v2/lotus-body-sheet-0.png",
+      "usage": "straight-flush-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 2048,
+      "maxHeight": 1782,
+      "maxBytes": 2279376,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/StraightFlushAssetManifest.ts",
+          "token": "effects/straight-flush-v2/lotus-body-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/straight-flush-v2/lotus-rim-sheet-0",
+      "path": "assets/game-assets/effects/straight-flush-v2/lotus-rim-sheet-0.png",
+      "usage": "straight-flush-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 2048,
+      "maxHeight": 1762,
+      "maxBytes": 3313477,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/StraightFlushAssetManifest.ts",
+          "token": "effects/straight-flush-v2/lotus-rim-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/straight-flush-v2/main-blast-sheet-0",
+      "path": "assets/game-assets/effects/straight-flush-v2/main-blast-sheet-0.png",
+      "usage": "straight-flush-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 768,
+      "maxHeight": 1456,
+      "maxBytes": 490742,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/StraightFlushAssetManifest.ts",
+          "token": "effects/straight-flush-v2/main-blast-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/straight-flush-v2/motes-sheet-0",
+      "path": "assets/game-assets/effects/straight-flush-v2/motes-sheet-0.png",
+      "usage": "straight-flush-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 64,
+      "maxHeight": 148,
+      "maxBytes": 2390,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/StraightFlushAssetManifest.ts",
+          "token": "effects/straight-flush-v2/motes-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/straight-flush-v2/photons-sheet-0",
+      "path": "assets/game-assets/effects/straight-flush-v2/photons-sheet-0.png",
+      "usage": "straight-flush-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 64,
+      "maxHeight": 104,
+      "maxBytes": 865,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/StraightFlushAssetManifest.ts",
+          "token": "effects/straight-flush-v2/photons-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/straight-flush-v2/pink-trail-sheet-0",
+      "path": "assets/game-assets/effects/straight-flush-v2/pink-trail-sheet-0.png",
+      "usage": "straight-flush-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 1536,
+      "maxHeight": 574,
+      "maxBytes": 281268,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/StraightFlushAssetManifest.ts",
+          "token": "effects/straight-flush-v2/pink-trail-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/straight-flush-v2/secondary-gold-sheet-0",
+      "path": "assets/game-assets/effects/straight-flush-v2/secondary-gold-sheet-0.png",
+      "usage": "straight-flush-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 1536,
+      "maxHeight": 586,
+      "maxBytes": 623329,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/StraightFlushAssetManifest.ts",
+          "token": "effects/straight-flush-v2/secondary-gold-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/straight-flush-v2/stars-sheet-0",
+      "path": "assets/game-assets/effects/straight-flush-v2/stars-sheet-0.png",
+      "usage": "straight-flush-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 128,
+      "maxHeight": 304,
+      "maxBytes": 29404,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/StraightFlushAssetManifest.ts",
+          "token": "effects/straight-flush-v2/stars-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/straight-flush-v2/straight-flush-title",
+      "path": "assets/game-assets/effects/straight-flush-v2/straight-flush-title.png",
+      "usage": "straight-flush-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 228,
+      "maxHeight": 94,
+      "maxBytes": 10818,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/StraightFlushAssetManifest.ts",
+          "token": "effects/straight-flush-v2/straight-flush-title/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/straight-flush-v2/title-echo-sheet-0",
+      "path": "assets/game-assets/effects/straight-flush-v2/title-echo-sheet-0.png",
+      "usage": "straight-flush-v2 authored program animation",
+      "lifetime": "renderer-owned prepared cache; disposed with table effects",
+      "sourceEvidence": "art-source/program-effects-compression.json",
+      "maxWidth": 2048,
+      "maxHeight": 194,
+      "maxBytes": 359271,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/StraightFlushAssetManifest.ts",
+          "token": "effects/straight-flush-v2/title-echo-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "plate-v2.chick-0",
+      "path": "assets/game-assets/effects/plate-v2/chick-sheet-0.png",
+      "usage": "Plate V2 program effect texture",
+      "lifetime": "renderer-cache",
+      "sourceEvidence": "art-source/plate-v2-compression.json",
+      "maxWidth": 128,
+      "maxHeight": 295,
+      "maxBytes": 40256,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/PlateAssetManifest.ts",
+          "token": "effects/plate-v2/chick-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "plate-v2.core-0",
+      "path": "assets/game-assets/effects/plate-v2/core-sheet-0.png",
+      "usage": "Plate V2 program effect texture",
+      "lifetime": "renderer-cache",
+      "sourceEvidence": "art-source/plate-v2-compression.json",
+      "maxWidth": 768,
+      "maxHeight": 1187,
+      "maxBytes": 177617,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/PlateAssetManifest.ts",
+          "token": "effects/plate-v2/core-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "plate-v2.title-0",
+      "path": "assets/game-assets/effects/plate-v2/plate-title.png",
+      "usage": "Plate V2 program effect texture",
+      "lifetime": "renderer-cache",
+      "sourceEvidence": "art-source/plate-v2-compression.json",
+      "maxWidth": 201,
+      "maxHeight": 99,
+      "maxBytes": 14331,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/PlateAssetManifest.ts",
+          "token": "effects/plate-v2/plate-title/texture"
+        }
+      ]
+    },
+    {
+      "id": "plate-v2.secondary-0",
+      "path": "assets/game-assets/effects/plate-v2/secondary-sheet-0.png",
+      "usage": "Plate V2 program effect texture",
+      "lifetime": "renderer-cache",
+      "sourceEvidence": "art-source/plate-v2-compression.json",
+      "maxWidth": 2048,
+      "maxHeight": 1306,
+      "maxBytes": 66139,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/PlateAssetManifest.ts",
+          "token": "effects/plate-v2/secondary-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "tube-v2.flow-sheet",
+      "path": "assets/game-assets/effects/tube-v2/tube-flow-sheet.png",
+      "usage": "Tube V2 Center Flow program effect texture",
+      "lifetime": "renderer-cache",
+      "sourceEvidence": "art-source/tube-v2-compression.json",
+      "maxWidth": 1024,
+      "maxHeight": 512,
+      "maxBytes": 169282,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/TubeAssetManifest.ts",
+          "token": "effects/tube-v2/tube-flow-sheet/texture"
+        }
+      ]
+    },
+    {
+      "id": "tube-v2.title-texture",
+      "path": "assets/game-assets/effects/tube-v2/tube-title.png",
+      "usage": "Tube V2 Center Flow program effect texture",
+      "lifetime": "renderer-cache",
+      "sourceEvidence": "art-source/tube-v2-compression.json",
+      "maxWidth": 156,
+      "maxHeight": 54,
+      "maxBytes": 6589,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/TubeAssetManifest.ts",
+          "token": "effects/tube-v2/tube-title/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/six-bomb-fireball-v1/fireball-sheet-0",
+      "path": "assets/game-assets/effects/six-bomb-fireball-v1/fireball-sheet-0.png",
+      "usage": "six-card fireball atlas",
+      "lifetime": "renderer-cache",
+      "sourceEvidence": "art-source/six-bomb-fireball-compression.json",
+      "maxWidth": 1024,
+      "maxHeight": 1024,
+      "maxBytes": 973957,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/SixBombFireballAssetManifest.ts",
+          "token": "effects/six-bomb-fireball-v1/fireball-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/six-bomb-fireball-v1/fireball-sheet-1",
+      "path": "assets/game-assets/effects/six-bomb-fireball-v1/fireball-sheet-1.png",
+      "usage": "six-card fireball atlas",
+      "lifetime": "renderer-cache",
+      "sourceEvidence": "art-source/six-bomb-fireball-compression.json",
+      "maxWidth": 1024,
+      "maxHeight": 1024,
+      "maxBytes": 880389,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/SixBombFireballAssetManifest.ts",
+          "token": "effects/six-bomb-fireball-v1/fireball-sheet-1/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/six-bomb-fireball-v1/fireball-sheet-2",
+      "path": "assets/game-assets/effects/six-bomb-fireball-v1/fireball-sheet-2.png",
+      "usage": "six-card fireball atlas",
+      "lifetime": "renderer-cache",
+      "sourceEvidence": "art-source/six-bomb-fireball-compression.json",
+      "maxWidth": 1024,
+      "maxHeight": 1024,
+      "maxBytes": 339738,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/SixBombFireballAssetManifest.ts",
+          "token": "effects/six-bomb-fireball-v1/fireball-sheet-2/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/six-bomb-fireball-v1/fireball-sheet-3",
+      "path": "assets/game-assets/effects/six-bomb-fireball-v1/fireball-sheet-3.png",
+      "usage": "six-card fireball atlas",
+      "lifetime": "renderer-cache",
+      "sourceEvidence": "art-source/six-bomb-fireball-compression.json",
+      "maxWidth": 1024,
+      "maxHeight": 512,
+      "maxBytes": 108601,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/SixBombFireballAssetManifest.ts",
+          "token": "effects/six-bomb-fireball-v1/fireball-sheet-3/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/five-bomb-v7/bomb05-title",
+      "path": "assets/game-assets/effects/five-bomb-v7/bomb05-title.png",
+      "usage": "five-card Bomb II V07 atlas/title",
+      "lifetime": "renderer-cache",
+      "sourceEvidence": "art-source/five-bomb-v7-compression.json",
+      "maxWidth": 95,
+      "maxHeight": 48,
+      "maxBytes": 4021,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/Bomb05AssetManifest.ts",
+          "token": "effects/five-bomb-v7/bomb05-title/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/five-bomb-v7/bomb05-bomb05-smoke-sheet-0",
+      "path": "assets/game-assets/effects/five-bomb-v7/bomb05-bomb05-smoke-sheet-0.png",
+      "usage": "five-card Bomb II V07 atlas/title",
+      "lifetime": "renderer-cache",
+      "sourceEvidence": "art-source/five-bomb-v7-compression.json",
+      "maxWidth": 2048,
+      "maxHeight": 2048,
+      "maxBytes": 338779,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/Bomb05AssetManifest.ts",
+          "token": "effects/five-bomb-v7/bomb05-bomb05-smoke-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/five-bomb-v7/bomb05-explosion-sheet-0",
+      "path": "assets/game-assets/effects/five-bomb-v7/bomb05-explosion-sheet-0.png",
+      "usage": "five-card Bomb II V07 atlas/title",
+      "lifetime": "renderer-cache",
+      "sourceEvidence": "art-source/five-bomb-v7-compression.json",
+      "maxWidth": 2048,
+      "maxHeight": 2048,
+      "maxBytes": 1631074,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/Bomb05AssetManifest.ts",
+          "token": "effects/five-bomb-v7/bomb05-explosion-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/seven-bomb-v3-b75/seven-bomb-sheet-0",
+      "path": "assets/game-assets/effects/seven-bomb-v3-b75/seven-bomb-sheet-0.png",
+      "usage": "seven-card bomb V03_B75 palette atlas; one baked sequence",
+      "lifetime": "renderer-cache",
+      "sourceEvidence": "art-source/seven-bomb-v3-b75/compression.json",
+      "maxWidth": 1024,
+      "maxHeight": 1024,
+      "maxBytes": 332658,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/SevenBombAssetManifest.ts",
+          "token": "effects/seven-bomb-v3-b75/seven-bomb-sheet-0/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/seven-bomb-v3-b75/seven-bomb-sheet-1",
+      "path": "assets/game-assets/effects/seven-bomb-v3-b75/seven-bomb-sheet-1.png",
+      "usage": "seven-card bomb V03_B75 palette atlas; one baked sequence",
+      "lifetime": "renderer-cache",
+      "sourceEvidence": "art-source/seven-bomb-v3-b75/compression.json",
+      "maxWidth": 1024,
+      "maxHeight": 1024,
+      "maxBytes": 326618,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/SevenBombAssetManifest.ts",
+          "token": "effects/seven-bomb-v3-b75/seven-bomb-sheet-1/texture"
+        }
+      ]
+    },
+    {
+      "id": "game-assets/effects/seven-bomb-v3-b75/seven-bomb-sheet-2",
+      "path": "assets/game-assets/effects/seven-bomb-v3-b75/seven-bomb-sheet-2.png",
+      "usage": "seven-card bomb V03_B75 palette atlas; one baked sequence",
+      "lifetime": "renderer-cache",
+      "sourceEvidence": "art-source/seven-bomb-v3-b75/compression.json",
+      "maxWidth": 1024,
+      "maxHeight": 1024,
+      "maxBytes": 122270,
+      "consumers": [
+        {
+          "file": "assets/scripts/effects/SevenBombAssetManifest.ts",
+          "token": "effects/seven-bomb-v3-b75/seven-bomb-sheet-2/texture"
+        }
+      ]
     }
   ],
   "retired": [
@@ -1764,6 +2420,100 @@
       "archive": "art-source/ui/retired-profiles/025.png",
       "sha256": "2d2cf213888d3bd322be7e5a819e248eebab9c48d482b9dcf1ea1d5db85ac4a3",
       "uuid": "0859987c-63e9-435d-bc48-90d9c4fe78be"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/triple-with-pair/atlas-0.png",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/triple-with-pair/atlas-0.png",
+      "sha256": "04ae3c6fc5da2849f6df96c33d5ce5e98baf25d9a23db82e4c4ca3751355055f",
+      "uuid": "40ee9115-398e-5b45-81e8-d6ceba8465a6"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/triple-with-pair/atlas-1.png",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/triple-with-pair/atlas-1.png",
+      "sha256": "b3bce915353061f31de546295bdf769de3a960f72464a1b01a8b60a5e414aae5",
+      "uuid": "e86e1bf3-3e0e-5d60-81cb-625265b025ac"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/straight/atlas-0.png",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/straight/atlas-0.png",
+      "sha256": "c8103da0e151f568195e419c512109663d70e64c876108a43907b49687f0577c",
+      "uuid": "61256213-e12f-5070-9447-5996bd022dbf"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/straight/atlas-1.png",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/straight/atlas-1.png",
+      "sha256": "6ca4827a48353ff3e414a5be07356d2b1fe5046fb7a5600e68d51e70e37b5ec1",
+      "uuid": "6b6f2ae9-3786-560b-864d-2acc0714010e"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/four-bomb-v06/atlas-0.png",
+      "archive": "art-source/retired-program-effects/2026-10-13/assets/game-assets/effects/authored-v1/four-bomb-v06/atlas-0.png",
+      "sha256": "91a22e0c76792d2fa229d7e6a274d87ab3fc6be967a7c2f06e01952dceda7480",
+      "uuid": "44d9c99d-aad0-50d1-b5df-35138e3c684a"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/plate/atlas-0.png",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/game-assets/effects/authored-v1/plate/atlas-0.png",
+      "sha256": "6ece814cc4efefc4694485a012db602429aff7da616f9cf52fe951d5bab6b927",
+      "uuid": "5e430fc5-e2f2-56a9-b1de-58e077b69c85",
+      "reason": "Replaced by plate-v2, archived outside runtime"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/plate/atlas-1.png",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/game-assets/effects/authored-v1/plate/atlas-1.png",
+      "sha256": "00cc40fd21d34f30bba405097a977b842fca751dd3f620b760ca28cc7b7dd38a",
+      "uuid": "4cce437d-8ede-5581-9a88-cf26b67e658c",
+      "reason": "Replaced by plate-v2, archived outside runtime"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/plate/atlas-2.png",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/game-assets/effects/authored-v1/plate/atlas-2.png",
+      "sha256": "76ad7f3fd4f6349a632853130822ef3675da7e397369ac1d6df0f80b59f89612",
+      "uuid": "cc19f4c7-e9b2-5aa2-a43e-3af8e397bc9d",
+      "reason": "Replaced by plate-v2, archived outside runtime"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/plate/atlas-3.png",
+      "archive": "art-source/retired-plate-v19/2026-10-13/assets/game-assets/effects/authored-v1/plate/atlas-3.png",
+      "sha256": "70c29b7f0284840d33510e37955d49d8cd4fc742704801e5c9d798fe5f8d65b6",
+      "uuid": "fda233ce-468f-5aed-91b4-2faadcfabb11",
+      "reason": "Replaced by plate-v2, archived outside runtime"
+    },
+    {
+      "path": "assets/game-assets/effects/five-bomb-v3/bomb05-title.png",
+      "archive": "art-source/retired-five-v3/2026-10-14/assets/game-assets/effects/five-bomb-v3/bomb05-title.png",
+      "sha256": "5189a1ccaed4a85ae2be54469e5ca37e97771d837a5634826ce46ad005441d9a",
+      "uuid": "9c769d08-6b2c-5895-9114-fa876ac0e487"
+    },
+    {
+      "path": "assets/game-assets/effects/five-bomb-v3/bomb05-bomb05-smoke-sheet-0.png",
+      "archive": "art-source/retired-five-v3/2026-10-14/assets/game-assets/effects/five-bomb-v3/bomb05-bomb05-smoke-sheet-0.png",
+      "sha256": "99da10066351a97b65409163de0970b86a2da397c850c3c50f0f6c848e016a5b",
+      "uuid": "76cd03c0-40ad-5d0e-b422-6e70339d818d"
+    },
+    {
+      "path": "assets/game-assets/effects/five-bomb-v3/bomb05-explosion-sheet-0.png",
+      "archive": "art-source/retired-five-v3/2026-10-14/assets/game-assets/effects/five-bomb-v3/bomb05-explosion-sheet-0.png",
+      "sha256": "407205e0300bcbefb56dcc796b71f2c31ab2392d48637f1cb890de0b48fad647",
+      "uuid": "e227f092-9bf3-5ca6-896c-e726336d20ff"
+    },
+    {
+      "path": "assets/game-assets/ui/lobby/shop-float-chick.png",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/game-assets/ui/lobby/shop-float-chick.png",
+      "sha256": "29351d8b1c2325153ea5f801ea8f03631a9964d3afcbc78629a74319931a3452",
+      "uuid": "12b1c67c-517c-45e9-94e1-0be6fd313018"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/shop/atlas-0.png",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/game-assets/effects/authored-v1/shop/atlas-0.png",
+      "sha256": "964a17a7116bc4e84287023839441218b4aff26a5be0dc86bf30b4e30fd2cfe8",
+      "uuid": "409a2689-45e6-5067-a69b-3f655bb039d1"
+    },
+    {
+      "path": "assets/game-assets/effects/authored-v1/shop/poster.png",
+      "archive": "art-source/retired-shop-fallback/2026-10-14/assets/game-assets/effects/authored-v1/shop/poster.png",
+      "sha256": "286973c487a86da04d171bd612dfb30f6ae8259969cca41507385c0e6f96bc07",
+      "uuid": "c4b7b95b-71b8-5bc7-9145-075d09653e4e"
     }
   ]
 }

@@ -92,6 +92,30 @@ describe('team-first master and trustee policy', () => {
     expect(hints.every(hint => !isBombType(getPlayInfo(hint.cards, profile)!.type))).toBe(true);
   });
 
+  it('keeps the bomb on a free lead when two separate plays would remain', () => {
+    for (const tail of [[...take(3), ...take(9)], [...take(3), ...take(9, 2)]]) {
+      const hand = [...take(6, 4), ...tail];
+      for (const seed of [0, 1, 7, 31]) {
+        const { decide, engine } = setup(hand, [hand.length, 6, 13, 7], seed);
+        const choice = decide()!;
+        expect(choice.every(card => card.rank !== 6)).toBe(true);
+        const trace = engine.getLastDecisionTrace().team!;
+        expect(trace.reason).toBe('preserve_bomb_lead');
+        expect(trace.candidates.every(candidate => !isBombType(candidate.type))).toBe(true);
+      }
+      const hints = rankHintMoves({ hand, lastPlay: null, ruleProfile: profile, protectedGroups: [], seed: 0 });
+      expect(hints.length).toBeGreaterThan(0);
+      expect(hints.every(hint => !hint.damage.usesBomb)).toBe(true);
+    }
+  });
+
+  it('still allows a bomb followed by a pair that goes out in one play', () => {
+    const hand = [...take(6, 4), ...take(3, 2)];
+    const { decide, engine } = setup(hand, [hand.length, 6, 13, 7], 0);
+    expect(getPlayInfo(decide()!, profile)?.type).toBe(PlayType.Bomb);
+    expect(engine.getLastDecisionTrace().team?.estimatedTurns).toBe(2);
+  });
+
   it('does not split an all-bomb hand solely to avoid leading a bomb', () => {
     const hand = [...take(3, 4), ...take(5, 4), ...take(8, 4), ...take('K', 4)];
     const { decide } = setup(hand, [16, 27, 27, 27]);

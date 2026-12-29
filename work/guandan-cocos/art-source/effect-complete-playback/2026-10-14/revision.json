@@ -1,0 +1,65 @@
+{
+  "baseline": "f5b6804fd80a25e94684437c93efc9dbe8bb9652",
+  "files": [
+    {
+      "path": "assets/scripts/effects/EffectController.ts",
+      "archive": "art-source/effect-complete-playback/2026-10-14/before/assets/scripts/effects/EffectController.ts",
+      "sha256": "fab40b0863855849aaa8c3c867432c2abeb00d353d94bbb1b584649d0f19a746",
+      "currentSha256": "2b162d649a7d6784321676d3810a9c589f3e894b3b67e3fd834e63202566d9a5"
+    },
+    {
+      "path": "assets/scripts/effects/EffectPlaybackCoordinator.ts",
+      "archive": "art-source/effect-complete-playback/2026-10-14/before/assets/scripts/effects/EffectPlaybackCoordinator.ts",
+      "sha256": "6311c5563c4265fafe1fffc279833ed2427f95476542e0f859ff595c610f9698",
+      "currentSha256": "62f493bf6c675fa44c7c3f095094e8517d4f7398142a95b353212d482ae1d569"
+    },
+    {
+      "path": "assets/scripts/effects/EffectPolicy.ts",
+      "archive": "art-source/effect-complete-playback/2026-10-14/before/assets/scripts/effects/EffectPolicy.ts",
+      "sha256": "906b2009b4bf3314d6f73bcf80f17faa684f42bf2ddd5f77cf84a3f09e7233d9",
+      "currentSha256": "a64c52128811c4d20e2cb84d8ce6c801fe20bcfdd68554dfc3801d6afe481177"
+    },
+    {
+      "path": "assets/scripts/effects/CardFlightController.ts",
+      "archive": "art-source/effect-complete-playback/2026-10-14/before/assets/scripts/effects/CardFlightController.ts",
+      "sha256": "fdf925200c6eeab2eafea910d718132becf907e35fac77c173d49f1beda15d26",
+      "currentSha256": "d2def598963178cdff62b3eb41dcac7f4ff095359a59249c3d676a21fe4562f2"
+    },
+    {
+      "path": "assets/scripts/development/ProgramEffectsPreview.ts",
+      "archive": "art-source/effect-complete-playback/2026-10-14/before/assets/scripts/development/ProgramEffectsPreview.ts",
+      "sha256": "787835b8896f9125bba5099dc34892887b0f535fa6c8a9cab2991220e06fa97d",
+      "currentSha256": "5cc4727a8b1262e8fb7be2b5da986ea2b046e4fe047341e95f98d8539fafcf53"
+    },
+    {
+      "path": "assets/scripts/scenes/GameScene.ts",
+      "archive": "art-source/effect-complete-playback/2026-10-14/before/assets/scripts/scenes/GameScene.ts",
+      "sha256": "a5d0d17bcfd146b9a6c38958c74c7b9e078e77a7d32a96444514beed7107ffc0",
+      "currentSha256": "a41069bed4574ea8d048c7a11a88261f6238dbdb2951355f5cef5e5b6b2bde03"
+    },
+    {
+      "path": "assets/scripts/scenes/TableSceneNodes.ts",
+      "archive": "art-source/effect-complete-playback/2026-10-14/before/assets/scripts/scenes/TableSceneNodes.ts",
+      "sha256": "07dd58dc094aabb8888c545a44c95f41c71b66f4d3f534ceb78e24a504483f0e",
+      "currentSha256": "d912b4aae0c4d4dea75b6311c45446de87e647da365377b37c7a645c8069b76e"
+    },
+    {
+      "path": "assets/scripts/scenes/TableSceneLayout.ts",
+      "archive": "art-source/effect-complete-playback/2026-10-14/before/assets/scripts/scenes/TableSceneLayout.ts",
+      "sha256": "78ca8563fe129a5338ad5efc3b3b9fd8e904835c842044ef6a69897f93ca544c",
+      "currentSha256": "6b2fd8ecc7d699f1c24a55823a84e332eb2be4e726f43c404d1903ff4deba54f"
+    },
+    {
+      "path": "assets/scripts/scenes/StartupCoordinator.ts",
+      "archive": "art-source/effect-complete-playback/2026-10-14/before/assets/scripts/scenes/StartupCoordinator.ts",
+      "sha256": "6e01e5bfd0e7948256e62f986927cef83b5a6827db55b75e88785bb508caecc0",
+      "currentSha256": "6cd0f9af702f54470a4e19905cbce5ba3acfe62226f5fc79809dd7c2f1b25cfe"
+    },
+    {
+      "path": "assets/scripts/effects/CardBlastReaction.ts",
+      "archive": "art-source/effect-complete-playback/2026-10-14/before/assets/scripts/effects/CardBlastReaction.ts",
+      "sha256": "0f2ff3ef43709d008875fe1df77e115d529ad0ff97d386cbdcd3166cdd6f9ab7",
+      "currentSha256": "cf93b4b5da2472fb603cee75efdb084fbbf9ab3d928c513ae266bc2c4aa3bbf2"
+    }
+  ]
+}

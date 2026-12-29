@@ -269,6 +269,11 @@ export class PlatformService {
     return this.matchmaking.join(userId, { mode, tournamentId, assignmentId })
   }
 
+  async getActiveMatch (userId) {
+    this.matchmaking.useGameTickets(this.gameTickets)
+    return this.matchmaking.getActive(userId)
+  }
+
   async getMatchStatus (userId, matchId) {
     this.matchmaking.useGameTickets(this.gameTickets)
     return this.matchmaking.getStatus(userId, matchId)

@@ -1,0 +1,26 @@
+四炸 V06：Cocos 试接预览（2026-10-13）
+
+本机预览：http://127.0.0.1:19733/
+控件：播放/暂停、重新播放、下一帧、慢放/原速、切换出牌位置。
+
+在 Cocos Creator 3.8.8 中打开现有工程：
+/Users/yangqiang/Documents/Codex/2026-10-05/w-9/work/guandan-weapp/work/guandan-cocos
+双击 assets/scenes/FourBombV06Preview.scene，点击顶部运行/预览按钮。
+这是独立的动画审看场景，不需要登录或匹配。
+
+实现范围：
+34 帧、30 fps、约 1.13 秒，播放之间额外留 0.5 秒空白。
+使用原包 HD 爆炸 PNG 中实际出场的 19 张；标题及烟团、光点按原包参数复现。
+压缩后 PNG 图集与清单共 1,355,303 字节（约 1.29 MiB），解码纹理 8 MiB。
+压缩图集对本次生成的预览帧保留全部可见 RGBA；生成预览本身不是 AE 的逐像素原样导出。
+字体描边/阴影、模糊、插值、缩放细节存在差异，完整精确版本仍需 AE 输出透明序列帧。
+
+已检查：Cocos 构建完成；真实运行画面；暂停、逐帧、0.25 倍速、出牌位置切换、F33 完全清除；控制台无警告或错误；类型、现有序列动画、图片资源、架构、可达性及退役边界检查通过。
+仅本地预览；四炸对局触发仍保持已有实现，未上传微信。
+
+开发复现：
+使用 scripts/four-bomb-v06-preview.build.json 作为 Cocos 命令行构建 configPath。
+输出目录：build/four-bomb-v06-preview。
+在该目录启动本地 HTTP 服务，再用浏览器打开；不要直接 file:// 打开 index.html。
+素材生成脚本：scripts/prepare-four-bomb-v06-preview.py，参数 --delivery 解压原包目录 --out 输出目录 --font PingFang.ttc 路径。
+详细压缩与源文件哈希：art-source/four-bomb-v06-preview-compression.json。

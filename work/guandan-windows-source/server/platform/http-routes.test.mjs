@@ -61,6 +61,7 @@ for (const [method, path, fn, args, field] of [
   ['POST', 'friend-rooms/join-by-number', 'joinFriendRoomByNumber', ['u', body], 'entry'],
   ['POST', 'matches/recover', 'recoverActiveMatch', ['u', body], 'entry'],
   ['POST', 'match/join', 'joinMatch', ['u', body], 'match'],
+  ['GET', 'match/active', 'getActiveMatch', ['u'], 'match'],
   ['GET', 'match/status?matchId=m', 'getMatchStatus', ['u', 'm'], 'match'],
   ['POST', 'match/cancel', 'cancelMatch', ['u', 'm'], 'match'],
 ]) {
@@ -81,6 +82,7 @@ for (const [path, fn, args] of [
 }
 
 for (const [method, path, options, expected] of [
+  ['GET', 'match/active', { auth: false }, 401], ['POST', 'match/active', {}, 404],
   ['GET', 'match/status', {}, 400], ['POST', 'match/join', { auth: false, json: '{' }, 401],
   ['POST', 'match/join', { json: '{' }, 400], ['POST', 'match/status', {}, 404],
   ['GET', 'tournaments/t/state/extra', {}, 404], ['GET', 'replays/', {}, 404],

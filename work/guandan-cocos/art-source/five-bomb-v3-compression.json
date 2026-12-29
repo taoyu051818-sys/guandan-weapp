@@ -1,0 +1,102 @@
+{
+  "date": "2026-10-14",
+  "sourceZip": "五炸_Bomb05_V03_程序交付.zip",
+  "sourceZipSha256": "de775c215bf0026c2fe7fc3eaaf17edd31bf0e982668acad9806222453c40afa",
+  "method": "lossless PNG + exact pixel deduplication against four-bomb-v2 + JSON minification",
+  "before": 3326075,
+  "addedBytes": 2166103,
+  "files": [
+    {
+      "file": "LICENSE.txt",
+      "before": 283,
+      "after": 283,
+      "sourceSha256": "026a4fd97e3f67e72476111321676b9d4ffeb2413cbe9e2741e54e5c41994d45",
+      "sha256": "026a4fd97e3f67e72476111321676b9d4ffeb2413cbe9e2741e54e5c41994d45",
+      "verification": "unchanged"
+    },
+    {
+      "file": "bomb05-aux-sheet-0.png",
+      "before": 40804,
+      "after": 0,
+      "reuses": "assets/game-assets/effects/four-bomb-v2/four-bomb-aux-sheet-0.png",
+      "sourceSha256": "e3c8c4b09d95f8b3aab43ac18f4bc5e4c8cc7ac193ac872c642606a1a6818083",
+      "sha256": "4cd4952355c187cacf85137fd9cb07878072b5b38f0db60c7b7a4d1124cf39d5",
+      "verification": "exact-decoded-RGBA-existing-four-bomb-page"
+    },
+    {
+      "file": "bomb05-bomb05-smoke-sheet-0.png",
+      "before": 634972,
+      "after": 338779,
+      "sourceSha256": "0cd86ba1eae023d902f56358242875ce42f76d11b137170935c094fde4650a94",
+      "sha256": "99da10066351a97b65409163de0970b86a2da397c850c3c50f0f6c848e016a5b",
+      "verification": "exact-decoded-RGBA"
+    },
+    {
+      "file": "bomb05-explosion-sheet-0.png",
+      "before": 1695618,
+      "after": 1631074,
+      "sourceSha256": "88e617e34bd947f7c08704666eabaae3e8128b3b61ebf964c6210d46b5191499",
+      "sha256": "407205e0300bcbefb56dcc796b71f2c31ab2392d48637f1cb890de0b48fad647",
+      "verification": "exact-decoded-RGBA"
+    },
+    {
+      "file": "bomb05-frame-map.json",
+      "before": 72380,
+      "after": 36552,
+      "sourceSha256": "c16ea206a8c1341a8aea797254afb4da414457ae5c8521c04cae92b61bb0b36d",
+      "sha256": "bd2df0f88250cea5020246f78d27508927ce76e2d11fc2b7a623d6e3ddc68c0c",
+      "verification": "identical-frame-coordinates-sprites-sequences; page hashes and shared-resource provenance updated"
+    },
+    {
+      "file": "bomb05-mote-sheet-0.png",
+      "before": 3689,
+      "after": 0,
+      "reuses": "assets/game-assets/effects/four-bomb-v2/four-bomb-mote-sheet-0.png",
+      "sourceSha256": "d862877f02bc63ebf10352401b45197f35cc5e0f57235d695fcc61099f46c36b",
+      "sha256": "2d31f997e9574c9d9625af749643ffcc836b027b7ecc506d4bdd95978eadc03a",
+      "verification": "exact-decoded-RGBA-existing-four-bomb-page"
+    },
+    {
+      "file": "bomb05-recipe.json",
+      "before": 190659,
+      "after": 84671,
+      "sourceSha256": "ede4b4d8b309f34d7feeeaad39c5c386c715d08f8c5312094627056c1f7f172a",
+      "sha256": "d2131a2e9cd4232963d3844b0d1f5906afd68e1aee1f4e3516aa3dbea7874351",
+      "verification": "identical-JSON-values"
+    },
+    {
+      "file": "bomb05-runtime-manifest.json",
+      "before": 151440,
+      "after": 70723,
+      "sourceSha256": "918a9143ed9f4fe4fddbd3959aec1a1dd3326db98d4882fd951118ca73121718",
+      "sha256": "03a0d99fe09051286752a21ab9931f20b8fc4e4e25979357ed898c4ae574e59b",
+      "verification": "identical-JSON-values"
+    },
+    {
+      "file": "bomb05-shared-sheet-0.png",
+      "before": 111,
+      "after": 0,
+      "reuses": "assets/game-assets/effects/four-bomb-v2/four-bomb-shared-sheet-0.png",
+      "sourceSha256": "38e901c978c83f45d6e5edb60723d974acc5b195bd0343427d9c58b52692e8ce",
+      "sha256": "4a385d52edc4bbcf5fa1e59e8340d589431c5ae15011b75fe7eae941db138bcd",
+      "verification": "exact-decoded-RGBA-existing-four-bomb-page"
+    },
+    {
+      "file": "bomb05-smoke-sheet-0.png",
+      "before": 530864,
+      "after": 0,
+      "reuses": "assets/game-assets/effects/four-bomb-v2/four-bomb-smoke-sheet-0.png",
+      "sourceSha256": "b505e20ad340fd47d68df0a5be441cf76017fd0e58fa1c981f77ad9790778526",
+      "sha256": "01d3224b6bd1f92d4fccac04701ea5191597e1f7d44fe50672b33dc6a54d3066",
+      "verification": "exact-decoded-RGBA-existing-four-bomb-page"
+    },
+    {
+      "file": "bomb05-title.png",
+      "before": 5255,
+      "after": 4021,
+      "sourceSha256": "4af91583f3a6c6aca4f417878ca70becc6f0441a9e3ec6a8baaf16ac2eb4bf7e",
+      "sha256": "5189a1ccaed4a85ae2be54469e5ca37e97771d837a5634826ce46ad005441d9a",
+      "verification": "exact-decoded-RGBA"
+    }
+  ]
+}

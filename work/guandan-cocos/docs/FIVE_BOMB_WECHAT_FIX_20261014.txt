@@ -1,0 +1,21 @@
+五炸 V03 与微信特效兼容修复（2026-10-14）
+
+来源：五炸_Bomb05_V03_程序交付.zip。105 个文件通过交付 SHA256SUMS 校验。
+五张 Bomb 只映射 five-bomb-v3；四张仍 four-bomb-v2，六张仍 six-bomb-fireball-v1，七张及以上仍按原等级。
+内容：34 帧 / 30 fps / 1.133333 秒，爆炸、六组原烟雾、五炸后置烟雾、标题、光点、14 颗固定椭圆及 Glow。
+正式控制器统一 effectScale=0.65，解决对家位置上边缘裁切；不改变交付层内坐标、帧序、时长、透明度或粒子参数。
+
+压缩：原运行资源 3,326,075 字节；新增资源 2,166,103 字节（2.07 MiB）。
+4 张贴图与四炸 V09 解码 RGBA 完全一致，资源目录直接引用同一份文件，Cocos 缓存共享；新增 3 张 PNG 均无损重编码。JSON 精简空白，帧图映射另记录共享路径及实际压缩后哈希。
+14 颗粒子共用一张代码生成的 64×64 RGBA 纹理。交付包自己的 authored 运行时没有导入，仍使用项目唯一时钟、节点池、播放队列和恢复代次。
+旧 bomb-small 注册、五炸配方、专用强度分支退役。共用七炸及以上贴图仍保留。
+归档：art-source/effects-wechat-five-v3/2026-10-14/revision.json 保存修改前文件、旧哈希和新哈希；旧归档的历史哈希没有被改写。
+
+微信兼容问题：七套既有程序 renderer 都直接 new AbortController()。将该浏览器全局置为 undefined 后，原三连对 prepare 回归稳定失败，registry 捕获异常后无动画可播放；此前预览运行于有该接口的浏览器，漏掉了这一场景。
+改为 GameAssetLoader 内的统一 GameAssetLoadController / GameAssetLoadSignal，八套 renderer 均使用它，不安装全局 polyfill。取消会只结算一次、忽略迟到的资源回调，并释放缓存及活动节点。
+这是已复现并修复的兼容缺陷；尚未取得用户手机错误日志，不能据此宣称已在该手机上证实唯一根因。
+
+验证：119 项项目回归均通过，无跳过；portable-runtime、ci-core 类型检查通过；架构、共享核心同步、图片及归档检查通过。
+新增发布门禁实际加载微信构建后的 SystemJS JavaScript，在无 AbortController / AbortSignal 的 VM 中通过正式默认 GameAssetLoader 加载八套 renderer，覆盖 full/reduced/off、重复 prepare、取消中断、迟到回调、引用释放、五炸粒子及音效唯一性、完整 34 帧结束。
+引擎/资源接口是测试替身，不是手机实测。Cocos 实际网页画面已核验五炸四个座位、精简模式和停止清理，对家裁切已修正。
+微信正式 Game.scene 构建通过。手机正式牌局验收仍需打开本次新版本实际出牌；上传与体验版状态以独立上传凭证为准。

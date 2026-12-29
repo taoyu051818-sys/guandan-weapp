@@ -1,12 +1,17 @@
-import type { MatchQueueId, MatchTicket } from '../FrontPageGatewayContracts'
+import type { ActiveMatch, MatchQueueId, MatchTicket } from '../FrontPageGatewayContracts'
 import { PlatformApiClient } from './client'
-import { normalizeTicket } from './competitionDecoders'
+import { normalizeActiveMatch, normalizeTicket } from './competitionDecoders'
 import type { GameEndpointPolicy } from './contracts'
 import { PlatformApiError } from './contracts'
 import { idempotencyKey, requireRecord } from './validation'
 
 export class HttpMatchmakingGateway {
   public constructor (private readonly client: PlatformApiClient, private readonly endpointPolicy: GameEndpointPolicy) {}
+
+  public async getActive (): Promise<ActiveMatch | null> {
+    const payload = requireRecord(await this.client.request<unknown>('/api/v1/match/active'), '当前匹配响应')
+    return payload.match === null ? null : normalizeActiveMatch(payload.match)
+  }
 
   public async joinQueue (queueId: MatchQueueId, assignment?: { tournamentId: string, assignmentId: string }): Promise<MatchTicket> {
     let assignmentBody: { tournamentId: string, assignmentId: string } | undefined

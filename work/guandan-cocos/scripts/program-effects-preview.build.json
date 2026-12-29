@@ -1,0 +1,15 @@
+{
+  "platform": "web-desktop",
+  "debug": true,
+  "sourceMaps": false,
+  "buildPath": "project://build",
+  "outputName": "program-effects-preview",
+  "name": "program-effects-preview",
+  "startScene": "197f184a-4d01-59d3-9c4a-5f1a0520121f",
+  "scenes": [
+    {
+      "url": "db://assets/scenes/ProgramEffectsPreview.scene",
+      "uuid": "197f184a-4d01-59d3-9c4a-5f1a0520121f"
+    }
+  ]
+}

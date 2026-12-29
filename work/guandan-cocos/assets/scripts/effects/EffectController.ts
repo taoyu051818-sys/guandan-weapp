@@ -1,14 +1,22 @@
-import { _decorator, Component, Node, SpriteFrame, Texture2D, Tween, Vec3, tween } from 'cc'
+import { _decorator, Game, game, Component, Node, SpriteFrame, Texture2D, Vec3, tween } from 'cc'
 import type { PlayAction, PlayerId } from '../core/generated'
 import type { AudioEvent } from '../audio/AudioProfiles'
 import { loadGameAsset } from '../services/GameAssetLoader'
 import { BombEffectRenderer } from './BombEffectRenderer'
-import { COMMERCIAL_BOMB_EFFECT_KEYS, isCommercialBombEffectKey } from './ArchivedPlayVisuals'
+import { FourBombEffectRenderer } from './FourBombEffectRenderer'
+import { TripleWithPairEffectRenderer } from './TripleWithPairEffectRenderer'
+import { StraightEffectRenderer } from './StraightEffectRenderer'
+import { StraightFlushEffectRenderer } from './StraightFlushEffectRenderer'
+import { APPROVED_PLAY_EFFECT_KEYS, isApprovedPlayEffectKey } from './AuthoredEffectPolicy'
+import { PlateEffectRenderer } from './PlateEffectRenderer'
+import { Bomb05EffectRenderer } from './Bomb05EffectRenderer'
+import { TubeEffectRenderer } from './TubeEffectRenderer'
 import { CardBlastReaction, type CardBlastReactionTarget } from './CardBlastReaction'
 import { CardFlightController } from './CardFlightController'
 import { EffectAssetCatalog, type EffectAssetEntry } from './EffectAssetCatalog'
 import { EffectActionPresentationCoordinator, type PlayEffectPresentation } from './EffectActionPresentationCoordinator'
 import { EFFECT_SHAKE } from './EffectDesignSystem'
+import { EffectMotionMixer } from './EffectMotionMixer'
 import { EffectHandle, type EffectCancelReason } from './EffectHandle'
 import { EffectNodePool } from './EffectNodePool'
 import { EffectPlaybackCoordinator } from './EffectPlaybackCoordinator'
@@ -18,9 +26,11 @@ import { isBombEffectKey } from './EffectRecipes'
 import type { EffectRenderContext } from './EffectRenderContext'
 import { EffectRendererRegistry } from './EffectRendererRegistry'
 import { LegacyCoordinateAdapter } from './LegacyCoordinateAdapter'
-import { SixBombRenderer } from './SixBombRenderer'
+import { SevenBombEffectRenderer } from './SevenBombEffectRenderer'
+import { SixBombFireballEffectRenderer } from './SixBombFireballEffectRenderer'
 import { TransientEffectNodePool } from './TransientEffectNodePool'
 import type { CardFlightOrigin, EffectProfile, EffectQuality, PlayEffectEvent, ShakeStrength } from './EffectTypes'
+import { EffectResourcePreloader } from './EffectResourcePreloader'
 import { preloadVfxCardFrames } from './VfxCardSnapshot'
 
 const { ccclass } = _decorator
@@ -41,15 +51,17 @@ export class EffectController extends Component {
   private readonly pool = new EffectNodePool()
   private readonly resolver = new EffectProfileResolver()
   private readonly assets = new EffectAssetCatalog()
-  private readonly renderers = new EffectRendererRegistry(COMMERCIAL_BOMB_EFFECT_KEYS)
+  private readonly renderers = new EffectRendererRegistry(APPROVED_PLAY_EFFECT_KEYS)
   private readonly transientPool = new TransientEffectNodePool()
   private readonly legacyCoordinates = new LegacyCoordinateAdapter()
   private readonly cardBlastReaction = new CardBlastReaction()
   private readonly actionPresentation = new EffectActionPresentationCoordinator<Vec3>()
   private readonly playback = new EffectPlaybackCoordinator({
     isAvailable: () => this.node.isValid,
+    preparePlayback: async () => { await this.preloadResources(); await this.whenForeground() },
     getFlight: () => this.flight,
     withQuality: <T>(quality: EffectQuality, work: () => T): T => this.withQuality(quality, work),
+    prepareFlight: event => preloadVfxCardFrames(event.action.cards),
     preparePlayImpact: (profile, event, wildcardUsed) => this.preparePlayImpact(profile, event, wildcardUsed),
     renderPlayImpact: (profile, event, wildcardUsed) => this.renderPlayImpact(profile, event, wildcardUsed),
     prepareContext: context => this.renderers.prepare(context),
@@ -61,32 +73,40 @@ export class EffectController extends Component {
   })
   private quality: EffectQuality = 'full'
   private hapticEnabled = true
-  private majorHandle: EffectHandle | null = null
-  private shakeHandle: EffectHandle | null = null
-  private majorLevel = 0
+  private readonly shakeHandles = new Set<EffectHandle>()
+  private readonly shakeMixer = new EffectMotionMixer()
   private soundPlayer: ((event: AudioEvent) => void) | null = null
   private actionVoicePlayer: ((action: PlayAction) => void) | null = null
-  private busyListener: ((busy: boolean) => void) | null = null
   private frames = new Map<string, SpriteFrame>()
   private frameRequests = new Map<string, Promise<SpriteFrame | null>>()
   private policy: EffectPolicy = DEFAULT_EFFECT_POLICY
-  private busy = false
+  private readonly preloader = new EffectResourcePreloader(key => {
+    const context = this.makeRenderContext({ key, level: 2, label: '', durationMs: 0, flightMs: 0, shake: 'none', sound: null, haptic: 'none', dimTable: false, color: [255, 255, 255] })
+    return context ? this.withQuality('full', () => this.renderers.prepare({ ...context, quality: 'full' })) : Promise.resolve(false)
+  })
   private cardBlastTargets: CardBlastTargetProvider | null = null
 
-  public setup (tableRoot: Node, flightRoot: Node, topRoot: Node, soundPlayer: (event: AudioEvent) => void, actionVoicePlayer: (action: PlayAction) => void, busyListener: (busy: boolean) => void, cardBlastTargets?: CardBlastTargetProvider): void {
+  public setup (tableRoot: Node, flightRoot: Node, topRoot: Node, soundPlayer: (event: AudioEvent) => void, actionVoicePlayer: (action: PlayAction) => void, cardBlastTargets?: CardBlastTargetProvider): void {
     this.tableRoot = tableRoot
     this.flightRoot = flightRoot
     this.topRoot = topRoot
     this.flight = new CardFlightController(flightRoot, this.pool)
     this.soundPlayer = soundPlayer
     this.actionVoicePlayer = actionVoicePlayer
-    this.busyListener = busyListener
     this.cardBlastTargets = cardBlastTargets ?? null
     if (this.renderers.size === 0) {
       const bomb = new BombEffectRenderer()
-      const sixBomb = new SixBombRenderer()
-      this.renderers.register(['bomb-small', 'bomb-medium', 'bomb-large'], bomb)
-      this.renderers.register('six-bomb', sixBomb)
+      const sixBomb = new SixBombFireballEffectRenderer()
+      this.renderers.register('bomb-large', bomb)
+      this.renderers.register('five-bomb-v7', new Bomb05EffectRenderer({ effectScale: 0.65 }))
+      this.renderers.register('six-bomb-fireball-v1', sixBomb)
+      this.renderers.register('seven-bomb-v3-b75', new SevenBombEffectRenderer())
+      this.renderers.register('plate-v2', new PlateEffectRenderer())
+      this.renderers.register('tube-v2', new TubeEffectRenderer())
+      this.renderers.register('four-bomb-v2', new FourBombEffectRenderer())
+      this.renderers.register('triple-with-pair-v2', new TripleWithPairEffectRenderer())
+      this.renderers.register('straight-v2', new StraightEffectRenderer())
+      this.renderers.register('straight-flush-v2', new StraightFlushEffectRenderer())
     }
     this.assets.listAllowed().filter(entry => entry.availability === 'bundled' && EAGER_EFFECT_ASSET_IDS.has(entry.id)).forEach(entry => {
       void this.loadSpriteFrame(entry).then(frame => {
@@ -96,18 +116,21 @@ export class EffectController extends Component {
   }
 
   public configure (quality: EffectQuality, hapticEnabled: boolean, policy: EffectPolicyOverrides = {}): void {
-    const qualityChanged = quality !== this.quality
-    const previousMajorLimit = this.policy.maxMajorEffectCount
     this.quality = quality
     this.hapticEnabled = hapticEnabled
     this.policy = resolveEffectPolicy(policy)
-    if (qualityChanged || (previousMajorLimit > 0 && this.policy.maxMajorEffectCount === 0)) this.skipAll('quality-off')
+    if (quality !== 'off') void this.preloadResources()
   }
 
   public captureLocalOrigins (origins: CardFlightOrigin[]): void { this.actionPresentation.captureLocalOrigins(origins) }
 
-  /** Places an authored UI animation, such as the real hand deal, in the same visible lane. */
+  public preloadResources (): Promise<boolean> { return this.preloader.prepare() }
+  public get hasPendingEffects (): boolean { return this.playback.hasPending }
+  public whenEffectsIdle (): Promise<void> { return this.playback.whenIdle() }
+
+  /** Tracks an already-running UI animation without delaying normal effect triggers. */
   public waitForPresentation (completion: Promise<void>, finish?: () => void): EffectHandle {
+    void this.preloadResources()
     return this.playback.waitForPresentation(completion, finish)
   }
 
@@ -125,20 +148,38 @@ export class EffectController extends Component {
       source,
       target,
       presentation,
-      () => this.cancelAll('recovery'),
+      () => this.actionPresentation.clearPendingOrigins(),
       request => this.play({ ...request, onCardArrive: card => request.onCardArrive?.(card.id) }),
     )
   }
 
-  public skipAll (reason: EffectCancelReason = 'skipped'): void { this.cancelAll(reason) }
-
   public resetForRecovery (actionCount = 0): void {
-    this.skipAll('recovery')
     this.actionPresentation.resetForRecovery(actionCount)
   }
 
+  private foreground = true
+  private readonly foregroundWaiters = new Set<() => void>()
+  private whenForeground (): Promise<void> { return this.foreground ? Promise.resolve() : new Promise(resolve => this.foregroundWaiters.add(resolve)) }
+  private readonly applicationHide = (): void => { this.foreground = false }
+  private readonly applicationShow = (): void => { this.foreground = true; this.foregroundWaiters.forEach(resolve => resolve()); this.foregroundWaiters.clear() }
+
+  protected onEnable (): void {
+    this.applicationShow()
+    game.on(Game.EVENT_HIDE, this.applicationHide)
+    game.on(Game.EVENT_SHOW, this.applicationShow)
+  }
+
+  protected onDisable (): void {
+    this.foreground = false
+    game.off(Game.EVENT_HIDE, this.applicationHide)
+    game.off(Game.EVENT_SHOW, this.applicationShow)
+    this.cancelAll('destroyed')
+  }
+
   protected onDestroy (): void {
-    this.skipAll('destroyed')
+    this.preloader.dispose()
+    this.applicationShow()
+    this.cancelAll('destroyed')
     this.renderers.clear('destroyed')
     this.transientPool.clear()
     this.assets.clear()
@@ -148,7 +189,8 @@ export class EffectController extends Component {
 
   private play (event: PlayEffectEvent): void {
     const profile = this.resolver.resolve(event.action, this.quality)
-    this.playback.play(event, this.quality, profile)
+    const quality = profile.level >= 2 && !this.policy.majorEffectsEnabled ? 'off' : this.quality
+    this.playback.play(event, quality, profile)
   }
 
   private renderPlayImpact (profile: EffectProfile, event: PlayEffectEvent, _wildcardUsed: boolean): EffectHandle {
@@ -159,7 +201,7 @@ export class EffectController extends Component {
         },
       })
     }
-    if (!isCommercialBombEffectKey(profile.key)) return EffectHandle.completed('unavailable')
+    if (!isApprovedPlayEffectKey(profile.key)) return EffectHandle.completed('unavailable')
     if (this.renderers.resolve(profile.key)) {
       return profile.level >= 2 ? this.playRegisteredMajor(profile, event) : this.renderProfile(profile, event)
     }
@@ -167,16 +209,10 @@ export class EffectController extends Component {
   }
 
   private async preparePlayImpact (profile: EffectProfile, event: PlayEffectEvent, _wildcardUsed: boolean): Promise<boolean> {
-    const contexts: EffectRenderContext[] = []
-    if (isCommercialBombEffectKey(profile.key)) {
-      const context = this.makeRenderContext(profile, event)
-      if (context && this.renderers.resolve(profile.key)) contexts.push(context)
-    }
-    const [cardFramesReady] = await Promise.all([
-      preloadVfxCardFrames(event.action.cards),
-      Promise.all(contexts.map(context => this.renderers.prepare(context))),
-    ])
-    return cardFramesReady
+    if (!isApprovedPlayEffectKey(profile.key)) return true
+    const context = this.makeRenderContext(profile, event)
+    await this.preloadResources()
+    return context ? this.renderers.prepare(context) : false
   }
 
   private renderProfile (
@@ -231,23 +267,7 @@ export class EffectController extends Component {
   }
 
   private playRegisteredMajor (profile: EffectProfile, event?: PlayEffectEvent, metadata?: Readonly<Record<string, unknown>>, prepare = false): EffectHandle {
-    if (this.policy.maxMajorEffectCount === 0) return EffectHandle.completed('unavailable')
-    if (this.majorHandle?.isActive && (profile.level < this.majorLevel || (profile.level > this.majorLevel && !this.policy.replaceLowerLevelEffect))) {
-      return EffectHandle.completed('unavailable')
-    }
-    this.skipMajor('replaced', true)
-    const handle = this.renderProfile(profile, event, metadata, undefined, undefined, prepare)
-    if (!handle.isActive) { this.setBusy(false); return handle }
-    this.majorHandle = handle
-    this.majorLevel = profile.level
-    this.setBusy(true)
-    handle.onFinish(() => {
-      if (this.majorHandle !== handle) return
-      this.majorHandle = null
-      this.majorLevel = 0
-      this.setBusy(false)
-    })
-    return handle
+    return this.renderProfile(profile, event, metadata, undefined, undefined, prepare)
   }
 
   private withQuality<T> (quality: EffectQuality | undefined, work: () => T): T {
@@ -282,47 +302,27 @@ export class EffectController extends Component {
     const shake = EFFECT_SHAKE[strength]
     const amplitude = shake.amplitude
     const segmentSeconds = shake.durationMs / 1000 / Math.max(1, shake.impulses)
-    const root = this.tableRoot
-    const origin = root.position.clone()
-    this.shakeHandle?.cancel('replaced')
-    Tween.stopAllByTarget(root)
-    const handle = new EffectHandle(() => {
-      if (!root.isValid) return
-      Tween.stopAllByTarget(root)
-      root.setPosition(origin)
-    })
-    this.shakeHandle = handle
-    handle.onFinish(() => { if (this.shakeHandle === handle) this.shakeHandle = null })
-    tween(root)
-      .to(segmentSeconds, { position: new Vec3(origin.x - amplitude, origin.y + amplitude * 0.35, origin.z) })
-      .to(segmentSeconds, { position: new Vec3(origin.x + amplitude * 0.8, origin.y - amplitude * 0.25, origin.z) })
-      .to(segmentSeconds, { position: new Vec3(origin.x - amplitude * 0.45, origin.y, origin.z) })
-      .to(segmentSeconds, { position: new Vec3(origin.x + amplitude * 0.25, origin.y, origin.z) })
-      .to(segmentSeconds, { position: origin })
+    const channel = this.shakeMixer.acquire(this.tableRoot)
+    const handle = new EffectHandle(() => channel.release())
+    this.shakeHandles.add(handle)
+    handle.onFinish(() => this.shakeHandles.delete(handle))
+    const options = { onUpdate: channel.update }
+    tween(channel.motion)
+      .to(segmentSeconds, { position: new Vec3(-amplitude, amplitude * 0.35, 0) }, options)
+      .to(segmentSeconds, { position: new Vec3(amplitude * 0.8, -amplitude * 0.25, 0) }, options)
+      .to(segmentSeconds, { position: new Vec3(-amplitude * 0.45, 0, 0) }, options)
+      .to(segmentSeconds, { position: new Vec3(amplitude * 0.25, 0, 0) }, options)
+      .to(segmentSeconds, { position: Vec3.ZERO }, options)
       .call(() => handle.complete())
       .start()
     return handle
   }
 
-  private skipMajor (reason: EffectCancelReason = 'skipped', keepBusy = false): void {
-    const handle = this.majorHandle
-    this.majorHandle = null
-    handle?.cancel(reason)
-    this.shakeHandle?.cancel(reason)
-    this.shakeHandle = null
-    this.majorLevel = 0
-    if (this.tableRoot) {
-      Tween.stopAllByTarget(this.tableRoot)
-      this.tableRoot.setPosition(Vec3.ZERO)
-    }
-    if (!keepBusy) this.setBusy(false)
-  }
-
   private cancelAll (reason: EffectCancelReason): void {
     this.playback.cancelAll(reason)
     this.renderers.cancelAll(reason)
-    this.skipMajor(reason)
-    this.flight?.skipAll(reason)
+    Array.from(this.shakeHandles).forEach(handle => handle.cancel(reason))
+    this.flight?.cancelAll(reason)
     this.cardBlastReaction.cancel(reason)
     this.transientPool.releaseAll()
     this.actionPresentation.clearPendingOrigins()
@@ -334,9 +334,4 @@ export class EffectController extends Component {
     try { globalThis.navigator?.vibrate?.(duration) } catch { /* unsupported platform */ }
   }
 
-  private setBusy (busy: boolean): void {
-    if (this.busy === busy) return
-    this.busy = busy
-    this.busyListener?.(busy)
-  }
 }

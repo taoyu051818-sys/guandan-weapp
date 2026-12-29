@@ -10,9 +10,9 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 
 | 范围 | 文件 | 行数 | 运行入口可达 | 待核对 |
 | --- | ---: | ---: | ---: | ---: |
-| client | 267 | 30019 | 259 | 0 |
-| core | 40 | 4245 | 37 | 0 |
-| server | 106 | 12295 | 104 | 0 |
+| client | 310 | 34460 | 299 | 0 |
+| core | 40 | 4244 | 37 | 0 |
+| server | 106 | 12319 | 104 | 0 |
 | admin | 10 | 807 | 10 | 0 |
 
 | 文件 | 行数 | 状态 | 入/出依赖 | 测试提及 | 维护提醒 | 开发建议 |
@@ -21,7 +21,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | shared-core/src/ai/checkpoint.ts | 22 | runtime | 1/4 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/ai/decisionRunner.ts | 59 | runtime | 1/8 | 1 | — | 可按现有职责扩展 |
 | shared-core/src/ai/engine.ts | 69 | runtime | 2/9 | 2 | — | 可按现有职责扩展 |
-| shared-core/src/ai/index.ts | 2 | runtime | 3/2 | 13 | — | 可按现有职责扩展 |
+| shared-core/src/ai/index.ts | 2 | runtime | 3/2 | 14 | — | 可按现有职责扩展 |
 | shared-core/src/ai/random.ts | 49 | runtime | 7/0 | 9 | — | 可按现有职责扩展 |
 | shared-core/src/ai/resourceProtection.ts | 38 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/ai/ruleMemo.ts | 122 | runtime | 2/3 | 1 | — | 可按现有职责扩展 |
@@ -33,7 +33,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | shared-core/src/ai/team/holdingShapes.ts | 100 | runtime | 1/4 | 1 | — | 可按现有职责扩展 |
 | shared-core/src/ai/team/journal.ts | 61 | runtime | 2/2 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/ai/team/parameters.ts | 23 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
-| shared-core/src/ai/team/policy.ts | 159 | runtime | 2/11 | 1 | — | 可按现有职责扩展 |
+| shared-core/src/ai/team/policy.ts | 158 | runtime | 2/11 | 1 | — | 可按现有职责扩展 |
 | shared-core/src/ai/team/tableOutlook.ts | 33 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
 | shared-core/src/ai/team/types.ts | 58 | type-only | 10/3 | 1 | — | 稳定契约，检查调用方 |
 | shared-core/src/ai/types.ts | 92 | type-only | 7/4 | 1 | — | 稳定契约，检查调用方 |
@@ -41,7 +41,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | shared-core/src/ai/workerRuntime.ts | 62 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
 | shared-core/src/hints/handHintPolicy.ts | 111 | runtime | 1/7 | 2 | — | 可按现有职责扩展 |
 | shared-core/src/hints/model.ts | 41 | runtime | 2/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
-| shared-core/src/index.ts | 18 | runtime | 0/18 | 13 | high-fan-out | 限制新增职责，优先拆分 |
+| shared-core/src/index.ts | 18 | runtime | 0/18 | 14 | high-fan-out | 限制新增职责，优先拆分 |
 | shared-core/src/lib/ai.ts | 1 | retained-entry | 0/1 | 7 | — | 保留兼容/工具边界 |
 | shared-core/src/lib/classicModes.ts | 31 | runtime | 1/1 | 4 | — | 可按现有职责扩展 |
 | shared-core/src/lib/dealing.ts | 22 | runtime | 2/4 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
@@ -77,7 +77,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/core/generated/ai/checkpoint.ts | 22 | runtime · generated | 1/4 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/decisionRunner.ts | 59 | runtime · generated | 1/8 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/engine.ts | 69 | runtime · generated | 2/9 | 2 | — | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/ai/index.ts | 2 | runtime · generated | 2/2 | 13 | — | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/ai/index.ts | 2 | runtime · generated | 2/2 | 14 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/random.ts | 49 | runtime · generated | 7/0 | 9 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/resourceProtection.ts | 38 | runtime · generated | 1/1 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/ruleMemo.ts | 122 | runtime · generated | 2/3 | 1 | — | 只读，改共享源 |
@@ -89,7 +89,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/core/generated/ai/team/holdingShapes.ts | 100 | runtime · generated | 1/4 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/team/journal.ts | 61 | runtime · generated | 2/2 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/team/parameters.ts | 23 | runtime · generated | 1/0 | 1 | — | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/ai/team/policy.ts | 159 | runtime · generated | 2/11 | 1 | — | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/ai/team/policy.ts | 158 | runtime · generated | 2/11 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/team/tableOutlook.ts | 33 | runtime · generated | 1/2 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/team/types.ts | 58 | type-only · generated | 10/3 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/ai/types.ts | 92 | type-only · generated | 7/4 | 1 | — | 只读，改共享源 |
@@ -97,7 +97,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/core/generated/ai/workerRuntime.ts | 62 | runtime · generated | 1/2 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/hints/handHintPolicy.ts | 111 | runtime · generated | 1/7 | 2 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/hints/model.ts | 41 | runtime · generated | 2/3 | 0 | no-direct-test-mention | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/index.ts | 18 | runtime · generated | 64/18 | 13 | high-fan-in, high-fan-out | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/index.ts | 18 | runtime · generated | 73/18 | 14 | high-fan-in, high-fan-out | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/classicModes.ts | 31 | runtime · generated | 5/1 | 4 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/dealing.ts | 22 | runtime · generated | 2/4 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/deck.ts | 93 | runtime · generated | 5/1 | 3 | — | 只读，改共享源 |
@@ -113,29 +113,71 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/core/generated/protocol.ts | 170 | runtime · generated | 2/4 | 6 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/types/game.ts | 155 | runtime · generated | 31/0 | 10 | high-fan-in | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/development/FrontPagePreviewData.ts | 9 | runtime | 1/3 | 1 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/effects/ArchivedPlayVisuals.ts | 100 | runtime | 2/1 | 1 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/effects/BombEffectRenderer.ts | 526 | runtime | 1/6 | 1 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/effects/CardBlastReaction.ts | 124 | runtime | 4/2 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/development/ProgramEffectsPreview.ts | 116 | runtime | 0/5 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/ArchivedPlayVisuals.ts | 100 | runtime | 2/1 | 12 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/authored/AuthoredEffectAssets.ts | 71 | runtime | 11/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-cocos/assets/scripts/effects/authored/AuthoredEffectManifest.ts | 19 | type-only | 17/1 | 0 | no-direct-test-mention | 稳定契约，检查调用方 |
+| work/guandan-cocos/assets/scripts/effects/authored/AuthoredEffectManifestValidator.ts | 95 | runtime | 10/1 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/authored/AuthoredEffectRuntime.ts | 237 | runtime | 9/12 | 3 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/authored/AuthoredEffectRuntimeOptions.ts | 19 | type-only | 1/4 | 0 | no-direct-test-mention | 稳定契约，检查调用方 |
+| work/guandan-cocos/assets/scripts/effects/authored/AuthoredEffectSampler.ts | 58 | runtime | 13/2 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-cocos/assets/scripts/effects/authored/AuthoredEffectTypes.ts | 41 | type-only | 5/1 | 0 | no-direct-test-mention | 稳定契约，检查调用方 |
+| work/guandan-cocos/assets/scripts/effects/authored/AuthoredSpriteSequencePlayer.ts | 40 | runtime | 1/2 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-cocos/assets/scripts/effects/AuthoredEffectPolicy.ts | 17 | runtime | 6/1 | 11 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/Bomb05AssetManifest.ts | 123 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-cocos/assets/scripts/effects/Bomb05EffectRenderer.ts | 201 | runtime | 1/12 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/Bomb05Recipe.ts | 12 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/Bomb05VfxConfig.ts | 8 | runtime | 1/1 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/BombEffectRenderer.ts | 526 | runtime | 1/6 | 3 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/CardBlastReaction.ts | 104 | runtime | 4/3 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/effects/CardFlightController.ts | 114 | runtime | 3/5 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/effects/EffectActionPresentationCoordinator.ts | 103 | runtime | 1/2 | 3 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/effects/EffectAssetCatalog.ts | 226 | runtime | 2/1 | 1 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/effects/EffectController.ts | 342 | runtime | 2/23 | 3 | high-fan-out | 限制新增职责，优先拆分 |
-| work/guandan-cocos/assets/scripts/effects/EffectDesignSystem.ts | 261 | runtime | 4/1 | 1 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/effects/EffectHandle.ts | 139 | runtime | 9/0 | 3 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/effects/EffectNodePool.ts | 36 | runtime | 2/2 | 2 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/effects/EffectPlaybackCoordinator.ts | 220 | runtime | 1/6 | 3 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/effects/EffectPolicy.ts | 23 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/EffectAssetCatalog.ts | 244 | runtime | 11/10 | 10 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/EffectController.ts | 337 | runtime | 3/33 | 5 | high-fan-out | 限制新增职责，优先拆分 |
+| work/guandan-cocos/assets/scripts/effects/EffectDesignSystem.ts | 261 | runtime | 14/1 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/EffectHandle.ts | 139 | runtime | 20/0 | 14 | high-fan-in | 公共基础，兼容性优先 |
+| work/guandan-cocos/assets/scripts/effects/EffectMotionMixer.ts | 44 | runtime | 2/0 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-cocos/assets/scripts/effects/EffectNodePool.ts | 36 | runtime | 2/2 | 3 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/EffectPlaybackCoordinator.ts | 236 | runtime | 1/6 | 13 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/EffectPolicy.ts | 19 | runtime | 1/0 | 10 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/effects/EffectPrimitives.ts | 111 | runtime | 2/1 | 3 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/effects/EffectProfileResolver.ts | 34 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/effects/EffectRecipes.ts | 79 | runtime | 4/1 | 2 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/effects/EffectRenderContext.ts | 42 | type-only | 6/7 | 1 | — | 稳定契约，检查调用方 |
-| work/guandan-cocos/assets/scripts/effects/EffectRenderer.ts | 11 | type-only | 3/2 | 1 | — | 稳定契约，检查调用方 |
-| work/guandan-cocos/assets/scripts/effects/EffectRendererRegistry.ts | 126 | runtime | 1/4 | 1 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/effects/EffectTypes.ts | 35 | runtime | 9/3 | 2 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/effects/LegacyCoordinateAdapter.ts | 93 | runtime | 2/0 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-cocos/assets/scripts/effects/EffectProfileResolver.ts | 58 | runtime | 1/3 | 10 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/EffectRecipes.ts | 41 | runtime | 3/1 | 2 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/EffectRenderContext.ts | 42 | type-only | 15/7 | 1 | — | 稳定契约，检查调用方 |
+| work/guandan-cocos/assets/scripts/effects/EffectRenderer.ts | 11 | type-only | 11/2 | 11 | — | 稳定契约，检查调用方 |
+| work/guandan-cocos/assets/scripts/effects/EffectRendererRegistry.ts | 126 | runtime | 1/4 | 10 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/EffectResourcePreloader.ts | 36 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/EffectTypes.ts | 35 | runtime | 12/3 | 2 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/FourBombAssetManifest.ts | 217 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-cocos/assets/scripts/effects/FourBombEffectRenderer.ts | 195 | runtime | 1/11 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/FourBombVfxConfig.ts | 41 | runtime | 1/1 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/LegacyCoordinateAdapter.ts | 93 | runtime | 3/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/effects/NetworkEffectSyncPolicy.ts | 70 | runtime | 6/0 | 6 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/effects/SixBombRenderer.ts | 293 | runtime | 1/6 | 1 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/effects/TransientEffectNodePool.ts | 123 | runtime | 2/0 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/PlateAssetManifest.ts | 171 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-cocos/assets/scripts/effects/PlateEffectRenderer.ts | 189 | runtime | 1/12 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/PlateVfxConfig.ts | 21 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/SequenceAtlasStore.ts | 103 | runtime | 3/2 | 2 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/SequenceFramePlayer.ts | 62 | runtime | 1/3 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/SevenBombAssetManifest.ts | 147 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-cocos/assets/scripts/effects/SevenBombEffectRenderer.ts | 195 | runtime | 1/12 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/SevenBombVfxConfig.ts | 9 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/SixBombFireballAssetManifest.ts | 171 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-cocos/assets/scripts/effects/SixBombFireballEffectRenderer.ts | 195 | runtime | 1/12 | 2 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/SixBombFireballVfxConfig.ts | 9 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/StraightAssetManifest.ts | 148 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-cocos/assets/scripts/effects/StraightEffectRenderer.ts | 179 | runtime | 1/12 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/StraightFlushAssetManifest.ts | 411 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-cocos/assets/scripts/effects/StraightFlushEffectRenderer.ts | 192 | runtime | 1/12 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/StraightFlushVfxConfig.ts | 26 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/StraightVfxConfig.ts | 37 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/TapFeedbackController.ts | 69 | runtime | 1/5 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-cocos/assets/scripts/effects/TransientEffectNodePool.ts | 123 | runtime | 4/0 | 3 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/TripleWithPairAssetManifest.ts | 124 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-cocos/assets/scripts/effects/TripleWithPairEffectRenderer.ts | 177 | runtime | 1/12 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/TripleWithPairVfxConfig.ts | 9 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/TubeAssetManifest.ts | 124 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-cocos/assets/scripts/effects/TubeEffectRenderer.ts | 177 | runtime | 1/12 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/effects/TubeVfxConfig.ts | 9 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/effects/VfxCardSnapshot.ts | 178 | runtime | 3/5 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/game/GameManager.ts | 229 | runtime | 9/8 | 10 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/game/GameManagerProjection.ts | 147 | runtime | 2/3 | 3 | — | 可按现有职责扩展 |
@@ -195,12 +237,12 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/scenes/front-pages/FriendRoomWaitingPresenter.ts | 166 | runtime | 1/6 | 5 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/FrontPagePlayerState.ts | 31 | runtime | 4/2 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/FrontPageWalletState.ts | 18 | runtime | 4/1 | 3 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/scenes/front-pages/LobbyPageCatalog.ts | 28 | runtime | 2/1 | 7 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/scenes/front-pages/LobbyPageDomain.ts | 522 | runtime | 1/22 | 12 | high-fan-out | 限制新增职责，优先拆分 |
+| work/guandan-cocos/assets/scripts/scenes/front-pages/LobbyPageCatalog.ts | 27 | runtime | 2/1 | 7 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/scenes/front-pages/LobbyPageDomain.ts | 521 | runtime | 1/22 | 12 | high-fan-out | 限制新增职责，优先拆分 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/LobbyPlayerProfilePresenter.ts | 61 | runtime | 1/8 | 9 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/LobbyServiceActions.ts | 38 | runtime | 1/3 | 2 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/scenes/front-pages/MatchmakingPageDomain.ts | 384 | runtime | 1/6 | 3 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/scenes/front-pages/MatchmakingPageView.ts | 55 | runtime | 1/2 | 3 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/scenes/front-pages/MatchmakingPageDomain.ts | 425 | runtime | 1/6 | 3 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/scenes/front-pages/MatchmakingPageView.ts | 55 | runtime | 1/2 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/OperationsPageController.ts | 173 | runtime | 1/7 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/OperationsPageModel.ts | 36 | runtime | 2/1 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/OperationsPageUi.ts | 12 | runtime | 1/3 | 1 | — | 可按现有职责扩展 |
@@ -214,8 +256,8 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/scenes/front-pages/TournamentCenterController.ts | 133 | runtime | 1/5 | 3 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/TournamentCenterModel.ts | 35 | runtime | 2/1 | 3 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/TournamentCenterView.ts | 95 | runtime | 1/6 | 3 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/scenes/FrontPageController.ts | 294 | runtime | 2/22 | 11 | high-fan-out | 限制新增职责，优先拆分 |
-| work/guandan-cocos/assets/scripts/scenes/GameScene.ts | 571 | runtime | 0/33 | 23 | high-fan-out | 限制新增职责，优先拆分 |
+| work/guandan-cocos/assets/scripts/scenes/FrontPageController.ts | 295 | runtime | 2/22 | 11 | high-fan-out | 限制新增职责，优先拆分 |
+| work/guandan-cocos/assets/scripts/scenes/GameScene.ts | 579 | runtime | 0/34 | 24 | high-fan-out | 限制新增职责，优先拆分 |
 | work/guandan-cocos/assets/scripts/scenes/MatchEndedPresentation.ts | 39 | runtime | 2/4 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/PageRouter.ts | 71 | runtime | 9/1 | 6 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/PlatformMatchRecoveryCoordinator.ts | 105 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
@@ -231,8 +273,8 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/scenes/TableOverlayController.ts | 319 | runtime | 2/6 | 7 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/TablePhasePresenter.ts | 111 | runtime | 1/8 | 7 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/TableProgressPresentation.ts | 50 | runtime | 1/2 | 3 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/scenes/TableSceneLayout.ts | 57 | runtime | 1/5 | 2 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/scenes/TableSceneNodes.ts | 82 | runtime | 2/5 | 3 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/scenes/TableSceneLayout.ts | 56 | runtime | 1/5 | 3 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/scenes/TableSceneNodes.ts | 79 | runtime | 2/5 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/TableSnapshotPresenter.ts | 47 | runtime | 2/1 | 7 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/TableTurnClockController.ts | 115 | runtime | 3/5 | 7 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/TableTurnClockProjection.ts | 32 | runtime | 1/4 | 5 | — | 可按现有职责扩展 |
@@ -243,18 +285,18 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/services/DevelopmentApis.ts | 127 | runtime | 2/3 | 5 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/services/DevelopmentPlayerStore.ts | 17 | runtime | 1/2 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-cocos/assets/scripts/services/FeedbackSubmission.ts | 34 | runtime | 1/1 | 2 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/services/FrontPageGatewayContracts.ts | 370 | runtime | 38/3 | 4 | high-fan-in | 公共基础，兼容性优先 |
+| work/guandan-cocos/assets/scripts/services/FrontPageGatewayContracts.ts | 377 | runtime | 38/3 | 4 | high-fan-in | 公共基础，兼容性优先 |
 | work/guandan-cocos/assets/scripts/services/FrontPagePreviewData.ts | 8 | type-only | 2/2 | 1 | — | 稳定契约，检查调用方 |
-| work/guandan-cocos/assets/scripts/services/GameAssetLoader.ts | 200 | runtime | 13/0 | 18 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/services/GameAssetLoader.ts | 233 | runtime | 25/0 | 20 | high-fan-in | 公共基础，兼容性优先 |
 | work/guandan-cocos/assets/scripts/services/LeasedAssetCache.ts | 64 | runtime | 3/0 | 1 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/services/MatchmakingErrorPresentation.ts | 19 | runtime | 1/1 | 2 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/services/MatchmakingErrorPresentation.ts | 23 | runtime | 1/1 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/services/MatchWaitingPresentation.ts | 22 | runtime | 2/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/services/NetworkEndpoint.ts | 46 | runtime | 5/0 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/services/OperationsGatewayContracts.ts | 22 | type-only | 9/0 | 0 | no-direct-test-mention | 稳定契约，检查调用方 |
 | work/guandan-cocos/assets/scripts/services/platform/client.ts | 170 | runtime | 11/3 | 3 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/services/platform/commerceGateways.ts | 16 | runtime | 1/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
-| work/guandan-cocos/assets/scripts/services/platform/competitionDecoders.ts | 87 | runtime | 3/5 | 2 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/services/platform/competitionGateways.ts | 33 | runtime | 1/5 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-cocos/assets/scripts/services/platform/competitionDecoders.ts | 98 | runtime | 3/5 | 2 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/services/platform/competitionGateways.ts | 38 | runtime | 1/5 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-cocos/assets/scripts/services/platform/contracts.ts | 68 | runtime | 10/0 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/services/platform/factory.ts | 35 | runtime | 1/12 | 5 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/services/platform/friendRoomGateway.ts | 194 | runtime | 2/8 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
@@ -268,7 +310,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/services/platform/TournamentApiGateway.ts | 85 | runtime | 1/5 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-cocos/assets/scripts/services/platform/tournamentDecoders.ts | 149 | runtime | 1/2 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-cocos/assets/scripts/services/platform/validation.ts | 117 | runtime | 13/2 | 2 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/services/PlatformApi.ts | 21 | runtime | 2/3 | 5 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/services/PlatformApi.ts | 21 | runtime | 2/3 | 6 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/services/ProfileAvatarAssets.ts | 60 | runtime | 2/4 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/services/ProfileImagePicker.ts | 53 | runtime | 1/0 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/services/ProfileSaveCoordinator.ts | 38 | runtime | 3/1 | 1 | — | 可按现有职责扩展 |
@@ -285,23 +327,23 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/ui/CardPresentationMapper.ts | 23 | runtime | 3/2 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/CardSkinResolver.ts | 109 | runtime | 5/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/CardView.ts | 503 | runtime | 3/5 | 8 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/ui/ClassicCardFrameStore.ts | 71 | runtime | 4/2 | 8 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/ui/ClassicCardFrameStore.ts | 71 | runtime | 5/2 | 8 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/ClassicCardGeometry.ts | 27 | runtime | 2/0 | 1 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/ui/ClassicEntryAnimation.ts | 106 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/ui/ClassicEntryAnimation.ts | 106 | runtime | 1/2 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/ClassicEntryAnimationPolicy.ts | 24 | runtime | 2/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/CoastalUi.ts | 75 | runtime | 3/1 | 4 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/ui/FriendEntrySteam.ts | 101 | runtime | 1/0 | 2 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/ui/FriendEntrySteam.ts | 101 | runtime | 1/0 | 3 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/HandController.ts | 279 | runtime | 3/6 | 10 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/HandGroupBadgeView.ts | 50 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/LobbyAmbientMotion.ts | 94 | runtime | 1/2 | 5 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/ui/LobbyLayoutPolicy.ts | 40 | runtime | 5/0 | 9 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/ui/LobbyMenuView.ts | 119 | runtime | 4/9 | 9 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/ui/LobbyLayoutPolicy.ts | 40 | runtime | 5/0 | 10 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/ui/LobbyMenuView.ts | 120 | runtime | 4/10 | 10 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/LobbyMotionPolicy.ts | 21 | runtime | 2/0 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/LobbyServiceIcons.ts | 11 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/LobbyServicePolicy.ts | 30 | runtime | 4/2 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/LobbyServiceView.ts | 25 | runtime | 1/6 | 5 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/ui/LobbyStarGlintPolicy.ts | 18 | runtime | 2/2 | 6 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/ui/PlayAreaController.ts | 264 | runtime | 4/8 | 7 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/ui/LobbyStarGlintPolicy.ts | 17 | runtime | 2/2 | 7 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/ui/PlayAreaController.ts | 264 | runtime | 5/8 | 7 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/PlayedCardLayout.ts | 27 | runtime | 3/1 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/PlayerSeatController.ts | 129 | runtime | 4/3 | 5 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/ProfileAvatar.ts | 25 | runtime | 3/2 | 4 | — | 可按现有职责扩展 |
@@ -312,7 +354,8 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/ui/ScreenAdapter.ts | 59 | runtime | 30/1 | 1 | high-fan-in | 公共基础，兼容性优先 |
 | work/guandan-cocos/assets/scripts/ui/SecondaryPagePolicy.ts | 21 | runtime | 6/0 | 5 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/SecondaryPageUi.ts | 95 | runtime | 5/5 | 4 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/ui/StarGlint.ts | 100 | runtime | 4/2 | 7 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/ui/ShopEntryAnimation.ts | 96 | runtime | 1/2 | 2 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/ui/StarGlint.ts | 100 | runtime | 4/2 | 8 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/StarGlintPolicy.ts | 40 | runtime | 5/0 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/StartupLoadingOverlay.ts | 283 | runtime | 1/3 | 5 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/TableButtonMetrics.ts | 6 | runtime | 7/0 | 6 | — | 可按现有职责扩展 |
@@ -380,17 +423,17 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-windows-source/server/platform/friend-room-service.js | 455 | runtime | 5/5 | 6 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/game-result-outbox-store.js | 127 | runtime | 1/3 | 2 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/game-result-service.js | 302 | runtime | 1/11 | 3 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/platform/http.js | 128 | runtime | 1/4 | 2 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/platform/http.js | 128 | runtime | 1/4 | 3 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/match-bot-fill.js | 109 | runtime | 1/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/match-participants.js | 19 | runtime | 2/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
-| work/guandan-windows-source/server/platform/matchmaking-service.js | 349 | runtime | 1/8 | 3 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/platform/matchmaking-service.js | 367 | runtime | 1/8 | 3 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/merchant-service.js | 201 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/operations-feedback-service.js | 78 | runtime | 1/2 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/operations-http.js | 114 | runtime | 1/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/operations-message-projection.js | 17 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/operations-policy.js | 74 | runtime | 3/1 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/operations-service.js | 91 | runtime | 2/4 | 1 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/platform/player-routes.js | 115 | runtime | 1/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-windows-source/server/platform/player-routes.js | 116 | runtime | 1/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/profile-avatar.js | 59 | runtime | 1/3 | 3 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/profile-upload.js | 37 | runtime | 3/1 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/rating-matchmaking.js | 38 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
@@ -399,7 +442,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-windows-source/server/platform/report-event-contract.js | 17 | runtime | 2/0 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/result-reporter.js | 197 | runtime | 1/4 | 5 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/seeds.js | 43 | runtime | 1/1 | 1 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/platform/service.js | 452 | runtime | 1/11 | 18 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/platform/service.js | 457 | runtime | 1/11 | 18 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/spectator-domain.js | 282 | runtime | 3/1 | 3 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/spectator-event-reporter.js | 179 | runtime | 1/5 | 7 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/spectator-event-service.js | 175 | runtime | 1/9 | 4 | — | 可按现有职责扩展 |
