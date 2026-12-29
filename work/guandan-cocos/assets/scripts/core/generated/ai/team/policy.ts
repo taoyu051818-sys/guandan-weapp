@@ -4,6 +4,7 @@ import type { RandomSource } from '../random';
 import { getPlayResourceDamage } from '../resourceProtection';
 import { isBombType } from '../scoring';
 import { createPublicBelief } from './belief';
+import { assessContest, cardEconomy, canClose } from './tactics';
 import { solvePublicDuel } from './endgame';
 import { createHandRoutePlanner } from './handRoute';
 import { estimateTableOutlook } from './tableOutlook';
@@ -64,8 +65,7 @@ export const chooseTeamPlay = (
   const allyControls = target && view.seats.find(seat => seat.id === target.playerId)?.team === view.team;
   const enemies = view.seats.filter(seat => seat.team !== view.team && seat.count > 0);
   const minEnemy = Math.min(...enemies.map(seat => seat.count));
-  // A finished teammate may still own the trick. Resolve contact and passing
-  // before applying the default teammate-yield rule.
+  // Resolve contact with a finished partner before the usual yield rule.
   const duel = possiblePlays.length && solvePublicDuel(view, possiblePlays);
   if (duel) {
     record.historyCoverage = 1;
@@ -142,23 +142,25 @@ export const chooseTeamPlay = (
       if (ally.count === 1 && info.type === PlayType.Single) score += (140 - pip * 3) * parameters.allyFeed;
     }
     if (urgent && target && !bomb) score += pip * 4;
+    if (!urgent) score += cardEconomy(cards, info, route.turns, Boolean(target), ally.count);
     return { cards, info, priority, score, turns: route.turns, splitsBomb: damage.bombSplits > 0, allyFinish,
       enemyFinish, control, probability: 0 };
   });
   const ordinary = choices.filter(choice => !isBombType(choice.info.type));
-  if (target && !urgent && ordinary.length === 0) {
-    // Do not burn the only control to collect an ordinary early trick. Short
-    // whole-hand routes and enemies in the <=10-card sprint justify contest.
-    const worthwhile = choices.some(choice => choice.turns <= 2 || minEnemy <= 10);
-    if (!worthwhile) return done(null, 'preserve_bomb_control', 60, planner.nodes());
-  }
+  const reliable = view.historyComplete && belief.coverage === 1;
   const mustSplit = ordinary.length > 0 && ordinary.every(choice => choice.splitsBomb);
-  if (target && !urgent && mustSplit) {
-    // If following normally breaks a bomb, also consider using it whole
-    // to secure a one-play exit. Do not displace an intact ordinary reply.
-    for (const choice of choices) {
-      if (isBombType(choice.info.type) && !choice.splitsBomb && choice.turns === 1) choice.priority = 50;
+  if (target && !urgent && !allyControls) {
+    const holder = view.seats.find(seat => seat.id === target.playerId);
+    const contest = assessContest(whole, holder?.count ?? 27, target.cards.length);
+    if (!ordinary.length && contest.canWait(choices)) {
+      return done(null, 'preserve_bomb_control', 60, planner.nodes());
     }
+    if (mustSplit || reliable) {
+      for (const choice of choices) if (contest.promote(choice, mustSplit)) choice.priority = 50;
+    }
+  }
+  if (reliable && !firstLead && !allyControls && !urgent) {
+    for (const choice of choices) if (canClose(choice)) choice.priority = 70;
   }
   const priority = Math.max(...choices.map(choice => choice.priority));
   const eligible = choices.filter(choice => choice.priority === priority).sort((a, b) =>
@@ -177,8 +179,7 @@ export const chooseTeamPlay = (
       return done(null, mustSplit ? 'preserve_bomb_follow' : 'strategic_pass', 60, planner.nodes());
     }
   }
-  // Probability changes only near-equal candidates. A bad line does not get
-  // picked through global jitter, and emergencies are effectively deterministic.
+  // Randomize only near ties, with a narrower window for emergencies.
   const contenders = eligible.filter(choice => choice.score >= eligible[0].score - (urgent ? 3 : 12));
   const temperature = (urgent ? 1 : 4) * parameters.temperature;
   const weights = contenders.map(choice => Math.exp((choice.score - eligible[0].score) / temperature));
