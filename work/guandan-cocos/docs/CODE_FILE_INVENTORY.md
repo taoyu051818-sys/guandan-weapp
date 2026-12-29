@@ -12,7 +12,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | --- | ---: | ---: | ---: | ---: |
 | client | 310 | 34460 | 299 | 0 |
 | core | 40 | 4244 | 37 | 0 |
-| server | 106 | 12319 | 104 | 0 |
+| server | 107 | 12337 | 105 | 0 |
 | admin | 10 | 807 | 10 | 0 |
 
 | 文件 | 行数 | 状态 | 入/出依赖 | 测试提及 | 维护提醒 | 开发建议 |
@@ -416,17 +416,18 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-windows-source/server/platform/crypto.js | 238 | runtime | 5/2 | 20 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/delivery-control.js | 88 | runtime | 4/0 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/duplicate-room-roster.js | 24 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
-| work/guandan-windows-source/server/platform/errors.js | 16 | runtime | 28/0 | 3 | high-fan-in | 公共基础，兼容性优先 |
+| work/guandan-windows-source/server/platform/errors.js | 16 | runtime | 29/0 | 3 | high-fan-in | 公共基础，兼容性优先 |
 | work/guandan-windows-source/server/platform/friend-room-number-limiter.js | 20 | runtime | 1/1 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/friend-room-personal-scores.js | 16 | runtime | 1/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/friend-room-roster.js | 32 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/platform/friend-room-service.js | 455 | runtime | 5/5 | 6 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/platform/friend-room-service.js | 455 | runtime | 6/5 | 6 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/game-result-outbox-store.js | 127 | runtime | 1/3 | 2 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/game-result-service.js | 302 | runtime | 1/11 | 3 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/http.js | 128 | runtime | 1/4 | 3 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/match-bot-fill.js | 109 | runtime | 1/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/match-participants.js | 19 | runtime | 2/1 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
-| work/guandan-windows-source/server/platform/matchmaking-service.js | 367 | runtime | 1/8 | 3 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/platform/match-views.js | 44 | runtime | 1/2 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-windows-source/server/platform/matchmaking-service.js | 341 | runtime | 1/9 | 3 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/merchant-service.js | 201 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/platform/operations-feedback-service.js | 78 | runtime | 1/2 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/platform/operations-http.js | 114 | runtime | 1/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |

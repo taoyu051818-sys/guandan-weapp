@@ -1,6 +1,7 @@
 import { CLASSIC_STAKES, classicStakeForMode } from './classic-stakes.js'
 import { badRequest, conflict, forbidden, notFound } from './errors.js'
 import { friendRoomKind } from './friend-room-service.js'
+import { activeMatchView, matchView } from './match-views.js'
 import { MatchBotFill, MATCH_BOT_FILL_DELAY_MS } from './match-bot-fill.js'
 import { calculateComprehensiveScore } from './rating.js'
 import { selectRatingMatch } from './rating-matchmaking.js'
@@ -145,30 +146,7 @@ export class MatchmakingService {
   }
 
   view (match, userId) {
-    const participant = match.participants.find(item => item.userId === userId)
-    if (!participant) throw forbidden('该匹配记录不属于当前用户')
-    const stableEntryAttemptId = typeof participant.entryAttemptId === 'string' && /^[A-Za-z0-9_-]{22,128}$/.test(participant.entryAttemptId)
-      ? participant.entryAttemptId
-      : null
-    if (!stableEntryAttemptId) throw conflict('MATCH_ENTRY_IDENTITY_MISSING', '匹配入桌身份尚未完成迁移，请稍后重试')
-    const ticketEntryAttemptId = participant.status === 'matched' && participant.gameTicket
-      ? (participant.claims?.entryAttemptId || stableEntryAttemptId)
-      : stableEntryAttemptId
-    const base = {
-      ticketId: match.id,
-      matchId: match.id,
-      queueId: match.mode,
-      mode: match.mode,
-      status: participant.status,
-      joinedAt: participant.joinedAt,
-      entryAttemptId: ticketEntryAttemptId,
-      humanPlayerCount: match.participants.filter(item => !item.isBot && ['matching', 'matched', 'playing'].includes(item.status)).length,
-      botCount: match.participants.filter(item => item.isBot && ['matched', 'playing'].includes(item.status)).length,
-      ...(match.status === 'matching' && this.botFill.enabledFor(match) ? { botFillAt: this.botFill.deadlineFor(match) } : {}),
-      ...(match.tournamentId ? { tournamentId: match.tournamentId, assignmentId: match.assignmentId, roundNumber: match.roundNumber, tableNumber: match.tableNumber } : {}),
-    }
-    if (participant.status !== 'matched') return base
-    return { ...base, roomId: match.roomId, seat: participant.seat, gameEndpoint: participant.gameEndpoint, gameTicket: participant.gameTicket, joinToken: participant.gameTicket, expiresAt: participant.expiresAt }
+    return matchView(match, userId, this.botFill)
   }
 
   joinFixedTournamentMatch (state, userId, tournament, assignmentId, now) {
@@ -304,14 +282,10 @@ export class MatchmakingService {
       this.expireAll(state, now)
       this.botFill.fillExpired(state, now)
       const matchId = state.activeMatchByUser[userId]
-      const match = matchId ? state.matches[matchId] : null
-      const participant = match?.participants.find(item => item.userId === userId)
-      if (!match || !participant || !['matching', 'matched', 'playing'].includes(match.status) || !['matching', 'matched', 'playing'].includes(participant.status)) {
-        if (matchId) delete state.activeMatchByUser[userId]
-        return null
-      }
-      return { ticketId: match.id, status: participant.status,
-        ...(match.kind === friendRoomKind ? { roomKind: 'friend' } : { roomKind: 'match', queueId: match.mode }) }
+      if (!matchId) return null
+      const active = activeMatchView(state.matches[matchId], userId)
+      if (!active) delete state.activeMatchByUser[userId]
+      return active
     })
   }
 
