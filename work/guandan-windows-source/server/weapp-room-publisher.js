@@ -51,6 +51,8 @@ export const createRoomPublisher = ({
     const roomSettings = normalizeFriendRoomSettings(room.roomSettings)
     return {
       turnDeadlineAt: room.turnDeadlineAt,
+      tributeRevealUntil: room.state?.phase === 'tribute' ? room.tributeRevealUntil || null : null,
+      ...(room.tributeRevealUntil > Date.now() ? { tributeRevealServerAt: Date.now() } : {}),
       deadlinePlayerId: room.deadlinePlayerId,
       deadlineAction: room.deadlineAction,
       trustees: structuredClone(room.trustees),

@@ -133,7 +133,7 @@ assert.match(layoutPolicyMetadata.uuid, /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a
 assert.equal(presenterMetadata.importer, 'typescript')
 assert.match(presenterMetadata.uuid, /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/)
 assert.match(source, /export class TableGameHud/)
-assert.match(source, /public mount \(parent: Node\): Node/)
+assert.match(source, /public mount \(parent: Node, playLayer\?: Node \| null\): Node/)
 assert.match(source, /public render \(state: TableGameHudState\): void/)
 assert.match(source, /public update \(patch: Partial<TableGameHudState>\): void/)
 assert.match(source, /public layout \(viewport: TableGameHudViewport\): void/)

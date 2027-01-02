@@ -11,7 +11,7 @@ const ACTIONS = {
  * Admission, automated retry/rollback and next-round orchestration stay with their owners.
  */
 export const createRoomActionExecutor = ({
-  dispatch, applyRoomSettlementPolicy, syncRoomFromMatchState,
+  now = Date.now, dispatch, applyRoomSettlementPolicy, syncRoomFromMatchState,
   recordRoomAction, reportSpectatorAction, reportSpectatorEvent,
   consumeRoundSettlement, armTurnDeadline,
   commitRuntimeState, stagePendingSideEffects, finalizePendingRound,
@@ -21,10 +21,15 @@ export const createRoomActionExecutor = ({
     const kind = ACTIONS[command.type]
     if (!kind) throw new Error('不支持的牌局动作')
     const previous = room.state
+    if (previous?.phase === 'tribute' && room.tributeRevealUntil > now()) throw new Error('贡还公示中，请稍候')
     let transition = dispatch(previous, command)
     if (!transition.ok) throw new Error(matchFailureMessage(transition.reason))
     transition = applyRoomSettlementPolicy(room, previous, transition)
     room.state = transition.state
+    // Only reveal after every giver (or returner) has committed, including double tribute.
+    const phase = room.state.tribute?.status
+    room.tributeRevealUntil = room.state.phase === 'tribute' && previous.tribute?.status !== phase &&
+      (phase === 'selecting_return' || phase === 'ready') ? now() + 3000 : null
     syncRoomFromMatchState(room)
     const playEvent = transition.events.find(event => event.type === 'CARDS_PLAYED')
     const roundResult = transition.events.find(event => event.type === 'ROUND_SETTLED')?.settlement ?? null

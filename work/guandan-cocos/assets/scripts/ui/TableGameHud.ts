@@ -17,19 +17,16 @@ import {
   resolveTableHudCounterPlacement,
 } from './TableHudLayoutPolicy'
 import {
-  BASE_COUNTER_CLOSED_HEIGHT,
-  BASE_COUNTER_OPEN_HEIGHT,
-  BASE_COUNTER_WIDTH,
+  BASE_COUNTER_CLOSED_HEIGHT, BASE_COUNTER_OPEN_HEIGHT, BASE_COUNTER_WIDTH,
   BASE_TOOLBAR_WIDTH,
   bindTableHudPress,
   configureLabelMetrics,
   configureTransform,
-  createTableHudButton,
+  createFoldedCounterLayer, createTableHudButton,
   createTableHudLabel as createLabel,
   drawTableHudButton,
   drawTableHudPanel as drawPanel,
-  EXPANDED_ROUND_HEIGHT,
-  EXPANDED_ROUND_WIDTH,
+  EXPANDED_ROUND_HEIGHT, EXPANDED_ROUND_WIDTH,
   EXPANDED_SUIT_BAR_HEIGHT,
   EXPANDED_SUIT_BAR_WIDTH,
   EXPANDED_TOOLBAR_HEIGHT,
@@ -67,6 +64,7 @@ export class TableGameHud {
   private state: TableGameHudState = freshTableGameHudState()
   private actions: TableGameHudActions
   private viewport: TableGameHudViewport = TABLE_GAME_HUD_DESIGN_SIZE
+  private foldedLayer: Node | null = null
   private visible = true
 
   private roundPanel: Node | null = null
@@ -107,7 +105,7 @@ export class TableGameHud {
   public get node (): Node | null { return this.root }
 
   /** Creates the HUD once and reparents it when called with a different root. */
-  public mount (parent: Node): Node {
+  public mount (parent: Node, playLayer?: Node | null): Node {
     if (this.root) {
       this.root.parent = parent
       this.layout(this.viewport)
@@ -123,6 +121,7 @@ export class TableGameHud {
     this.createBackButton(root)
     this.createRoundPanel(root)
     this.turnTimer.mount(root)
+    this.foldedLayer = createFoldedCounterLayer(parent, playLayer, this.visible)
     this.createCounter(root)
     this.seats.mount(root)
     this.seats.bindOwnAvatar(() => this.actions.onOwnAvatar?.())
@@ -207,6 +206,8 @@ export class TableGameHud {
   public setVisible (visible: boolean): void {
     this.visible = visible
     if (this.root) this.root.active = visible
+    if (this.foldedLayer) this.foldedLayer.active = visible
+    if (!visible) this.tributeInfo.render('')
   }
 
   /** Screen-space arbitration for controls intentionally drawn above the hand. */
@@ -247,6 +248,9 @@ export class TableGameHud {
     )
     // Automatic anchors follow the current viewport; only a real drag is persisted.
     if (this.overlayPositions.counter) this.overlayPositions.counter = counter.anchor
+    // A sibling below the play layer stays still during table shake. Only the counter moves.
+    const parent = this.state.counterExpanded ? this.root : this.foldedLayer ?? this.root
+    if (parent && this.counterPanel && this.counterPanel.parent !== parent) this.counterPanel.parent = parent
     this.place(this.counterPanel, counter.position.x, counter.position.y, bounds.scale, 80)
 
     this.seats.layout(layout.seats)
@@ -288,6 +292,8 @@ export class TableGameHud {
     this.tributeInfo.dispose()
     this.seats.dispose()
     this.turnTimer.dispose()
+    this.foldedLayer?.destroy()
+    this.foldedLayer = null
     this.root?.destroy()
     this.root = null
     this.roundPanel = null
@@ -523,7 +529,7 @@ export class TableGameHud {
   private renderViews (): void {
     if (!this.root) return
     this.handViewStatus.render(this.state.handViewLabel ?? '', this.state.handToolsVisible !== false, this.state.arrangeVisible ?? (this.state.handToolsVisible !== false))
-    this.tributeInfo.render(this.state.tributeInfo ?? '')
+    this.tributeInfo.render(this.state.tributeInfo ?? '', this.state.tributeReveal)
     if (this.trusteeButton) {
       this.trusteeButton.node.active = this.state.trusteeVisible === true
       this.trusteeButton.label.string = this.state.trusteeActive ? '取消托管' : '托管'

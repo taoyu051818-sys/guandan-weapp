@@ -83,7 +83,7 @@ await friendBots.store.transaction(s => {
 })
 const botRoster = { p1: 'host', ...Object.fromEntries([2, 3, 4].map(i => [`p${i}`, `friendbot_${String(i).repeat(24)}`])) }
 await assert.rejects(friendBots.service.accept(event.eventId, { ...event, friendRoster: { ...botRoster, p2: 'uninvited-human' } }), /授权/)
-await assert.rejects(friendBots.service.accept(event.eventId, { ...event, friendRoster: { ...botRoster, p1: botRoster.p2, p2: 'host' } }), /不能覆盖/)
+await assert.rejects(friendBots.service.accept(event.eventId, { ...event, friendRoster: { ...botRoster, p1: 'friendbot_' + '1'.repeat(24) } }), /不能覆盖/)
 assert.equal(await friendBots.store.read(s => s.matches[event.matchId].participants.length), 1, 'rejections cannot leave partial bot participants')
 await friendBots.service.accept(event.eventId, { ...event, friendRoster: botRoster })
 await friendBots.service.accept(event.eventId, { ...event, friendRoster: botRoster })
@@ -92,3 +92,11 @@ assert.deepEqual(await friendBots.store.read(s => s.users), {}, 'signed bot admi
 await assert.rejects(friendBots.service.accept('spectate:match-1:2', { ...event, eventId: 'spectate:match-1:2', sequence: 2,
   friendRoster: { ...botRoster, p3: botRoster.p4, p4: botRoster.p3 } }), /不能修改/)
 console.log('Signed friend bots: authorized roster only, immutable live seats, atomic admission, idempotency and no fabricated accounts')
+
+const movedHost = fixture()
+await movedHost.store.transaction(state => {
+  Object.assign(state.matches[event.matchId], { kind: 'friend-room', hostUserId: 'host', roomSettings: { spectator: 'off' },
+    participants: [{ userId: 'host', seat: 'p1', status: 'matching' }] })
+})
+await movedHost.service.accept(event.eventId, { ...event, friendRoster: { ...botRoster, p1: botRoster.p2, p2: 'host' } })
+assert.equal(await movedHost.store.read(s => s.matches[event.matchId].participants.find(m => m.userId === 'host').seat), 'p2')

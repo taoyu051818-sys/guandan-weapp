@@ -36,6 +36,7 @@ export type TableGameHudState = Readonly<{
   handToolsVisible?: boolean
   arrangeVisible?: boolean
   tributeInfo?: string
+  tributeReveal?: import('./TableTributeInfoView').TributeReveal
   trusteeVisible?: boolean
   trusteeActive?: boolean
 }>
@@ -232,4 +233,14 @@ export const hitTestVisibleNodes = (
 ): boolean => {
   const point = new Vec2(screenPoint.x, screenPoint.y)
   return nodes.some(node => Boolean(node?.isValid && node.activeInHierarchy && node.getComponent(UITransform)?.hitTest(point)))
+}
+
+/** Keep the collapsed counter below played cards without inheriting table shake. */
+export function createFoldedCounterLayer (root: Node, playLayer: Node | null | undefined, visible: boolean): Node | null {
+  if (!playLayer || playLayer.parent !== root) return null
+  const layer = new Node('FoldedCounterLayer')
+  layer.parent = root
+  layer.setSiblingIndex(playLayer.getSiblingIndex())
+  layer.active = visible
+  return layer
 }

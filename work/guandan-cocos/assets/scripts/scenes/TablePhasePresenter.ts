@@ -12,10 +12,23 @@ type Dependencies = Pick<TableMatchCoordinatorDependencies, 'controls' | 'turnCl
 
 /** Displays phase controls and settlement; owns no network subscriptions or transitions. */
 export class TablePhasePresenter {
+  private revealTimer: ReturnType<typeof setTimeout> | null = null
+  public cancelReveal (): void {
+    if (this.revealTimer !== null) clearTimeout(this.revealTimer)
+    this.revealTimer = null
+  }
+  public scheduleReveal (snapshot: GameSnapshot, refresh: () => void): boolean {
+    this.cancelReveal()
+    const remaining = snapshot.phase === 'tribute' ? (this.dependencies.lobby.snapshot.tributeRevealUntil ?? 0) - Date.now() : 0
+    if (remaining <= 0) return false
+    this.revealTimer = setTimeout(refresh, remaining + 1)
+    return true
+  }
+
   private readonly settlementView = new TableSettlementView()
   private readonly playActionPolicy = new TablePlayActionPolicy()
   constructor (private readonly dependencies: Dependencies) {}
-  public clear (): void { this.settlementView.clear() }
+  public clear (): void { this.cancelReveal(); this.settlementView.clear() }
   public animateEntrance (): void {
     const overlay = this.dependencies.controls.overlayLabel
     if (!overlay) return
@@ -63,6 +76,7 @@ export class TablePhasePresenter {
     }
     if (snapshot.actionPending) return
     if (snapshot.phase === 'tribute') {
+      if ((lobby.snapshot.tributeRevealUntil ?? 0) > Date.now()) return
       const confirmLabel = controls.confirmTribute?.getComponentInChildren(Label)
       if (confirmLabel) {
         confirmLabel.string = snapshot.tribute?.phase === 'returning' ? '确认还牌' : '确认贡牌'

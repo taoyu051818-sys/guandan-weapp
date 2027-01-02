@@ -82,7 +82,7 @@ export const createRoomExit = dependencies => {
         room.userIdsBySeat[playerId] = null
         room.ticketJtisBySeat[playerId] = null
         room.ticketExpiresAtBySeat[playerId] = null
-        reportSpectatorEvent(room, { type: 'seat-left', playerId, userId, reason: 'left', roundSequence: 1 })
+        reportSpectatorEvent(room, { type: 'seat-left', playerId: member?.entrySeat || playerId, userId, reason: 'left', roundSequence: 1 })
       }
     } else if (member && room.ticketBound) {
       if (member.jti && Number.isFinite(member.exp)) room.revokedTicketJtis.push({ jti: member.jti, exp: member.exp })

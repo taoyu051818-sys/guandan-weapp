@@ -693,8 +693,8 @@ for (const isRoomHost of [true, false]) {
         assert.equal(add.style.disabled, !isRoomHost || gameStartPending)
         assert.ok(add.position.y < 0 && add.size.height >= 44)
         add.emit(MockNode.EventType.TOUCH_END)
-        const sit = seat.children.find(n => n.text === '坐下')
-        assert.equal(Boolean(sit), movable && !gameStartPending)
+        const sit = seat.children.find(n => n.text === '换座')
+        assert.equal(Boolean(sit), !gameStartPending, '换座与观战开关独立')
         if (sit) assert.ok(sit.position.x - sit.size.width / 2 - add.position.x - add.size.width / 2 >= 8)
       }
       assert.deepEqual(calls, isRoomHost && !gameStartPending ? ['p2', 'p3', 'p4'] : [])
@@ -742,3 +742,44 @@ for (const width of [874, 1280]) {
 }
 
 process.stdout.write('friend-room settings presenter lifecycle regression checks passed\n')
+
+// Compare hit boxes after composing seat-local coordinates with the safe-area origin.
+for (const [width, height] of [[800, 400], [874, 480], [960, 540], [1280, 589], [1280, 720]]) {
+  for (const duplicate of [false, true]) for (const occupied of [1, 2, 4, 8]) {
+    const root = new MockNode('TeamTest'), ui = new MockRuntimeUiFactory(root), calls = []
+    const left = -width / 2 + 31, top = height / 2 - 9
+    const screen = { safeSize: () => ({ x: width, y: height }), safeLeftX: m => left + m, safeRightX: m => left + width - m,
+      safeTopY: m => top - m, safeBottomY: m => top - height + m }
+    const lobby = { sendRoomIntent: (...args) => calls.push(args) }
+    const slots = Array.from({ length: 8 }, (_, i) => ({ seat: 'p' + (i + 1), occupied: i < occupied, bot: i === 1,
+      team: i % 2 ? 'red' : 'blue', online: true, name: '牌友', ready: true, host: !i, direction: '东' }))
+    const members = slots.slice(0, Math.min(4, occupied)).map(s => s.seat)
+    new FriendRoomWaitingPresenter(screen, lobby, 'avatar', () => {}).render(ui, {
+      roomId: '123456', isRoomHost: true, hostPlayerId: 'p1', myPlayerId: 'p1', roomRole: 'player',
+      members, botPlayerIds: occupied > 1 ? ['p2'] : [], swapFrom: ['p3'], roomSettings: { spectator: 'live' },
+      capabilities: { canUseBots: true, canKickMembers: true }, lobbyReadyPlayerIds: members,
+      duplicate: duplicate ? { slots, mySeat: 'p1', ready: true, configuredRounds: 4, canStart: occupied === 8 } : undefined,
+    }, true, () => {})
+    const boxes = []
+    function visit (parent, x, y) {
+      for (const child of parent.children) {
+        const px = x + (child.position?.x ?? 0), py = y + (child.position?.y ?? 0)
+        if (child.size && child.text && child.style?.fill) {
+          const { width: w, height: h } = child.size
+          assert.ok(px - w / 2 >= left && px + w / 2 <= left + width && py - h / 2 >= top - height && py + h / 2 <= top, child.name)
+          for (const b of boxes) assert.ok(Math.abs(px - b.x) >= (w + b.w) / 2 + 5 || Math.abs(py - b.y) >= (h + b.h) / 2 + 5,
+            [width, height, child.text, b.text].join('/'))
+          boxes.push({ x: px, y: py, w, h, text: child.text })
+        }
+        visit(child, px, py)
+      }
+    }
+    visit(root, 0, 0)
+    assert.ok(boxes.length >= 5)
+    if (!duplicate && occupied >= 4) {
+      root.getChildByName('FriendSeat-p3').getChildByName('FriendSwap-p3').emit(MockNode.EventType.TOUCH_END)
+      assert.deepEqual(calls[0], ['sitDown', { playerId: 'p3', swap: 'accept' }])
+    }
+  }
+}
+console.log('40 waiting layouts passed with asymmetric safe insets and disjoint action targets')

@@ -13,7 +13,7 @@ export class DuplicateRoomRuntime {
     Object.assign(this, { botJobs, connections, send, verifier, reporter, random, now, maxRooms })
     this.store = new JsonRoomStateStore({ filePath }); this.rooms = new Map(this.store.load().rooms.map(r => [r.roomId, r]))
     this.queue = Promise.resolve(); this.delivering = new Set(); this.disposed = false
-    for (const r of this.rooms.values()) r.members.forEach(m => { m.connectionId = null })
+    for (const r of this.rooms.values()) r.members.forEach(m => { m.connectionId = null; m.swap = null })
     this.starts = new DuplicateStartClaims(this)
     this.timer = setInterval(() => {
       if (this.tickPending || this.disposed) return
@@ -164,7 +164,10 @@ export class DuplicateRoomRuntime {
       // Transport disconnection is a fact, not a reversible game action. Keep it
       // offline even if storage is unavailable; later commits persist trustee state.
       let changed = false
-      for (const m of original.members) if (m.connectionId === connection.id) { m.connectionId = null; m.trustee = true; changed = true }
+      for (const m of original.members) if (m.connectionId === connection.id) {
+        m.connectionId = null; m.trustee = true; changed = true; m.swap = null
+        for (const other of original.members) if (other.swap?.to === m.userId) other.swap = null
+      }
       if (!changed) return
       const room = structuredClone(original)
       room.version++; await this.commit(room); this.publish(room)

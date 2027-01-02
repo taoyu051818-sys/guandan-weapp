@@ -120,7 +120,7 @@ export const createLobbyCommandHandler = dependencies => async context => {
       room.userIdsBySeat[targetPlayerId] = null
       room.ticketJtisBySeat[targetPlayerId] = null
       room.ticketExpiresAtBySeat[targetPlayerId] = null
-      reportSpectatorEvent(room, { type: 'seat-left', playerId: targetPlayerId, userId: targetUserId, reason: 'kicked', roundSequence: 1 })
+      reportSpectatorEvent(room, { type: 'seat-left', playerId: targetMember?.entrySeat || targetPlayerId, userId: targetUserId, reason: 'kicked', roundSequence: 1 })
     }
     syncConnectionRoomId(targetConnection)
     room.version += 1
@@ -140,7 +140,14 @@ export const createLobbyCommandHandler = dependencies => async context => {
   const botIndex = room.botPlayerIds.indexOf(targetPlayerId)
   if (type === 'addBot') {
     if (botIndex >= 0) return reply('error', { message: '该席位已经是机器人' })
-    if (room.seats[targetPlayerId] || room.ticketBound && (room.resumeTokens[targetPlayerId] || room.userIdsBySeat[targetPlayerId]) || room.friendMembers?.some(member => member.seat === targetPlayerId)) return reply('error', { message: '该席位已有玩家（含离线保留席位）' })
+    const reserved = room.friendMembers?.find(member => member.seat === targetPlayerId)
+    if (room.seats[targetPlayerId] || (room.ticketBound && (room.resumeTokens[targetPlayerId] || room.userIdsBySeat[targetPlayerId] || reserved)) ||
+      (reserved && reserved.userId === room.friendHostUserId)) return reply('error', { message: '该席位已有玩家（含离线保留席位）' })
+    // Only the unsigned local sandbox allows an offline guest to be replaced.
+    if (!room.ticketBound && reserved) {
+      deleteAcceptedActionIdentity(reserved.resumeToken)
+      room.friendMembers = room.friendMembers.filter(member => member !== reserved)
+    }
     setFriendBotIdentity(room, targetPlayerId, true)
     room.botPlayerIds.push(targetPlayerId)
     room.botPlayerIds.sort((left, right) => ids.indexOf(left) - ids.indexOf(right))

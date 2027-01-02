@@ -1,15 +1,17 @@
 import { stateForViewer } from './game-session-projection.js'
 import { DUPLICATE_SEATS, TABLE_SEATS, tableOf, globalSeat, localSeat, redSeat, occupant } from './duplicate-room-model.js'
 
-export const duplicateSummary = (room, member) => ({
+export const duplicateSummary = (room, member, now = Date.now()) => ({
   phase: room.phase, mySeat: member.seat, watching: member.watch || null, round: room.completedRounds + (room.roundTallied ? 0 : 1),
   configuredRounds: room.settings.rounds, scores: { ...room.scores }, history: structuredClone(room.history),
-  ready: Boolean(member.ready), canStart: room.phase === 'lobby' && DUPLICATE_SEATS.every(s => occupant(room, s)?.ready),
+  ready: Boolean(member.ready), canStart: room.phase === 'lobby' && DUPLICATE_SEATS.every(s => { const m = occupant(room, s); return m?.ready && (m.bot || m.connectionId) }),
   tables: Object.fromEntries(['A', 'B'].map(t => [t, room.tables?.[t]?.state.phase || 'lobby'])),
   slots: DUPLICATE_SEATS.map(seat => {
     const m = occupant(room, seat)
     return { seat, table: tableOf(seat), direction: ['南', '东', '北', '西'][Number(localSeat(seat).slice(1)) - 1],
       team: redSeat(seat) ? 'red' : 'blue', name: m?.name || '', occupied: Boolean(m), ready: Boolean(m?.ready),
+      swapFrom: Boolean(m?.swap && m.connectionId && m.swap.expires > now && m.swap.to === member.userId && m.swap.seat === member.seat),
+      swapTarget: Boolean(member.swap && m?.connectionId && member.swap.expires > now && member.swap.to === m.userId && member.swap.seat === seat),
       bot: Boolean(m?.bot), online: Boolean(m?.bot || m?.connectionId), host: m?.userId === room.hostUserId }
   }),
 })
@@ -38,7 +40,7 @@ export const duplicateSnapshot = (room, member, now) => {
   const result = state?.settlement || null
   const scores = { teamA: publicRoom.scores.red, teamB: publicRoom.scores.blue }
   const metadata = {
-    duplicate: duplicateSummary(publicRoom, member), roomId: room.roomId, myPlayerId: viewer,
+    duplicate: duplicateSummary(publicRoom, member, now), roomId: room.roomId, myPlayerId: viewer,
     memberPlayerIds: tableMembers, roomRole: observing ? 'observer' : 'player', seatedPlayerId: member.seat ? localSeat(member.seat) : null,
     viewPlayerId: viewer, isRoomHost: room.hostUserId === member.userId, hostPlayerId: localSeat(room.members.find(m => m.userId === room.hostUserId)?.seat),
     observerWaiting: Boolean(room.tables && !table), observerClockAt: now, observers: room.members.filter(m => !m.seat && !m.left).map(m => ({ name: m.name, isHost: m.userId === room.hostUserId })),

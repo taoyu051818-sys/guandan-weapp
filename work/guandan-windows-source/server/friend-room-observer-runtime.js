@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { FRIEND_SEATS, supportsRoomObservers, roomMember, memberForToken, moveRoomMember, friendMemberMetadata } from './friend-room-members.js'
+import { FRIEND_SEATS, supportsRoomObservers, roomMember, memberForToken, changeFriendSeat, friendAdmissionSeat, vacateBot, moveRoomMember, friendMemberMetadata } from './friend-room-members.js'
 import { FriendRoomObserverBuffer } from './friend-room-observer-buffer.js'
 import { canConfigureRoomBots } from './friend-room-bots.js'
 
@@ -38,7 +38,7 @@ export const createFriendRoomObserverRuntime = d => {
     d.send(connection, 'roomView', payload)
   }
   const publish = room => {
-    if (!supportsRoomObservers(room)) return
+    if (room.entryKind !== 'friend') return
     for (const member of room.friendMembers || []) if (!room.state || !member.seat) publishMember(room, member, true)
   }
   const capture = (room, payload) => {
@@ -59,17 +59,17 @@ export const createFriendRoomObserverRuntime = d => {
     const { type, payload, connection, reply, acceptAction } = context
     const room = d.rooms.get(String(payload.roomId || connection.roomId || ''))
     const member = roomMember(room, connection.id)
-    if (!supportsRoomObservers(room) || !member) return reply('error', { message: '当前不在允许观战的好友房中' })
+    if (!member || (type !== 'sitDown' && !supportsRoomObservers(room))) return reply('error', { message: '当前不在允许观战的好友房中' })
     try {
       if (type === 'watchPlayer') {
         if (member.seat) throw new Error('请先进入观战位')
         if (!FRIEND_SEATS.includes(payload.playerId)) throw new Error('观看座位无效')
         member.viewPlayerId = payload.playerId
-      } else moveRoomMember(room, member, type === 'standUp' ? null : payload.playerId)
+      } else if (type === 'standUp') moveRoomMember(room, member, null)
+      else changeFriendSeat(room, member, payload.playerId, payload.swap)
     } catch (error) { return reply('error', { message: error.message }) }
     await acceptAction(room)
     d.publishRoomMembers(room)
-    publish(room)
   }
 
   const enter = async context => {
@@ -98,6 +98,7 @@ export const createFriendRoomObserverRuntime = d => {
       }
       if (d.entryConflictFor(connection, room.roomId)) throw new Error('请先离开当前房间')
       if (member?.connectionId !== connection.id && d.connections.has(member?.connectionId)) throw new Error('该成员已在另一个连接中，请先断开旧连接')
+      if (!member && claims && claims.seat !== 'observer' && (room.state || room.pendingGameStartEvent)) throw new Error('对局已开始或正在确认开局')
       if (!member && type === 'rejoinRoom') throw new Error('重连凭证无效')
       if (!member && (room.friendMembers || []).length >= 12) throw new Error('房间成员已满（最多12人）')
     } catch (error) { reply('error', { code: error.code, message: error.message }); return true }
@@ -115,8 +116,8 @@ export const createFriendRoomObserverRuntime = d => {
         member = { userId: claims.sub, name: String(payload.hostName || '牌友').slice(0, 24), seat: null, entrySeat: claims.seat, viewPlayerId: 'p1', resumeToken: d.createResumeToken() }
         room.friendMembers.push(member)
         if (!room.state && claims.seat !== 'observer') {
-          const free = FRIEND_SEATS.find(id => !room.resumeTokens[id] && !room.botPlayerIds?.includes(id))
-          if (free) member.seat = free
+          const free = friendAdmissionSeat(room, claims.seat)
+          if (free) { vacateBot(room, free); member.seat = free }
         }
       }
       member.connectionId = connection.id
@@ -142,7 +143,7 @@ export const createFriendRoomObserverRuntime = d => {
       }
       connection.roomId = room.roomId
       d.clearEmptyRoomExpiry(room.roomId)
-      d.clearHostExpiry(room.roomId)
+      if (member.userId === room.friendHostUserId) d.clearHostExpiry(room.roomId)
       if (!previous) room.version += 1
       const responseType = type === 'rejoinRoom' || claims?.purpose === 'rejoin' ? 'roomRejoined' : type === 'createRoom' ? 'roomCreated' : 'roomJoined'
       const response = { requestId, ...project(room, member) }

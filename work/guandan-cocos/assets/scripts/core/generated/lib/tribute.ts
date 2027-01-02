@@ -194,13 +194,12 @@ const selectedCard = (
   ? state.players[playerId].hand.find(card => card.id === cardId) ?? null
   : null
 
-const isEligibleTributeCard = (hand: Card[], cardId: string): boolean => {
-  const card = hand.find(item => item.id === cardId)
-  if (!card) return false
-  const withoutWildLevel = hand.filter(item => !(item.isLevelCard && item.suit === 'heart'))
-  const eligible = withoutWildLevel.length ? withoutWildLevel : hand
-  const maximum = Math.max(...eligible.map(item => item.value))
-  return eligible.some(item => item.id === cardId) && card.value === maximum
+// Physical copies stay distinct: only a single legal card can be selected without a choice.
+export const eligibleTributeCards = (hand: readonly Card[]): Card[] => {
+  const natural = hand.filter(item => !(item.isLevelCard && item.suit === 'heart'))
+  const eligible = natural.length ? natural : hand
+  const maximum = eligible.reduce((value, item) => Math.max(value, item.value), -Infinity)
+  return eligible.filter(item => item.value === maximum)
 }
 
 const isEligibleReturnCard = (hand: Card[], cardId: string): boolean => {
@@ -259,7 +258,7 @@ const selectTributeCard = (
   const exchange = tribute.exchanges.find(candidate => candidate.from === command.playerId)
   if (!exchange) return failure('NOT_TRIBUTE_GIVER')
   if (exchange.tributeCardId) return failure('TRIBUTE_ALREADY_SELECTED')
-  if (!isEligibleTributeCard(state.players[command.playerId].hand, command.cardId)) {
+  if (!eligibleTributeCards(state.players[command.playerId].hand).some(card => card.id === command.cardId)) {
     return failure('INELIGIBLE_TRIBUTE_CARD')
   }
   let exchanges = tribute.exchanges.map(candidate => candidate.id === exchange.id

@@ -36,7 +36,24 @@ export const duplicateAction = (room, member, type, p, { now, random }) => {
   }
   if (['sitDown', 'standUp'].includes(type)) {
     if (!waiting) throw new Error('开始后不能换座')
-    if (type === 'sitDown' && (!DUPLICATE_SEATS.includes(slot) || occupant(room, slot))) throw new Error('请选择空座位')
+    if (type === 'sitDown' && (!DUPLICATE_SEATS.includes(slot) || slot === member.seat)) throw new Error('请选择其他座位')
+    const target = type === 'sitDown' && occupant(room, slot)
+    if (p.swap === 'cancel') { member.swap = null; return }
+    if (target) {
+      if (!member.seat) throw new Error('请选择空座位')
+      if (!target.bot && !target.connectionId) throw new Error('离线玩家席位已保留')
+      if (!target.bot && p.swap === 'request') {
+        member.swap = { to: target.userId, seat: slot, expires: now + 60000 }
+        return
+      }
+      if (target.bot ? p.swap !== 'bot' : p.swap !== 'accept' || target.swap?.to !== member.userId ||
+        target.swap.seat !== member.seat || target.swap.expires <= now) throw new Error('换座请求无效')
+      target.seat = member.seat
+      target.swap = null
+      target.ready = target.bot
+    } else if (p.swap) throw new Error('座位已变动')
+    member.swap = null
+    for (const other of room.members) if ([member.userId, target?.userId].includes(other.swap?.to)) other.swap = null
     member.seat = type === 'sitDown' ? slot : null
     member.ready = false; member.watch = null; return
   }

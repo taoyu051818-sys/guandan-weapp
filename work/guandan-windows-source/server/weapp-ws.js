@@ -34,7 +34,7 @@ import { createRuntimePersistence } from './weapp-runtime-persistence.js'
 import { createRoomMetadata } from './weapp-room-metadata.js'
 import { createRoomExpiry } from './weapp-room-expiry.js'
 import { createRoomCloseCoordinator } from './weapp-room-close-coordinator.js'
-import { roomMember } from './friend-room-members.js'
+import { friendHost, roomMember } from './friend-room-members.js'
 import { createFriendRoomObserverRuntime, FRIEND_VIEW_COMMANDS } from './friend-room-observer-runtime.js'
 import { DuplicateRoomRuntime } from './duplicate-room-runtime.js'
 
@@ -299,7 +299,7 @@ const roomExpiry = createRoomExpiry({
 })
 const { clearHostExpiry, clearEmptyRoomExpiry, clearDissolveTimer,
   scheduleHostExpiry, scheduleEmptyRoomExpiry, scheduleDissolveExpiry } = roomExpiry
-const listRooms = () => [...rooms.entries()].filter(([, room]) => !room.ticketBound && seatHasLiveConnection(room, 'p1')).map(([roomId, room]) => ({ roomId, hostName: room.hostName, playerCount: ids.filter(id => seatIsOccupied(room, id)).length, roomSettings: normalizeFriendRoomSettings(room.roomSettings), version: room.version }))
+const listRooms = () => [...rooms.entries()].filter(([, room]) => !room.ticketBound && seatHasLiveConnection(room, friendHost(room)?.seat || 'p1')).map(([roomId, room]) => ({ roomId, hostName: room.hostName, playerCount: ids.filter(id => seatIsOccupied(room, id)).length, roomSettings: normalizeFriendRoomSettings(room.roomSettings), version: room.version }))
 const broadcastRooms = () => connections.forEach(connection => send(connection, 'roomList', { rooms: listRooms() }))
 const playerIn = (room, connectionId) => ids.find(id => room.seats[id] === connectionId) || null
 const membershipsFor = connection => [...rooms.values()].filter(room => playerIn(room, connection.id) || roomMember(room, connection.id))
@@ -674,7 +674,11 @@ const handleConnectionClosed = connection => {
       const playerId = playerIn(room, connection.id)
       const member = roomMember(room, connection.id)
       const wasHost = member ? member.userId === room.friendHostUserId : playerId === 'p1'
-      if (member) member.connectionId = null
+      if (member) {
+        member.connectionId = null
+        member.swap = null
+        for (const other of room.friendMembers) if (other.swap?.to === member.userId) other.swap = null
+      }
       if (wasHost && !room.state && !room.ticketBound) scheduleHostExpiry(room.roomId, 15000)
       if (playerId) {
         room.version += 1

@@ -1,5 +1,5 @@
 import { _decorator, Component } from 'cc'
-import { diagnosePlay, getRuleProfile, type HintProtectedGroup } from '../core/generated'
+import { diagnosePlay, eligibleTributeCards, getRuleProfile, type HintProtectedGroup } from '../core/generated'
 import type { Card, EngineState, PlayerId, PlayValidation, Rank, RuleProfile, SettlementResult, Team, TributeState } from '../core/generated'
 import { GameSession } from '../session/GameSession'
 import { LobbyController, type LobbyNetworkResult, type NetworkViewerRoundStats } from '../network/LobbyController'
@@ -12,6 +12,7 @@ import { ownRoundState, type RoundViewPhase } from './RoundViewState'
 export type GameSnapshot = Readonly<{
   state: Readonly<EngineState>
   selectedCardIds: readonly string[]
+  forcedTributeId?: string
   actionPending: boolean
   hint: string
   playValidation: PlayValidation
@@ -72,11 +73,13 @@ export class GameManager extends Component {
   })
 
   public toggleCard (cardId: string): void {
+    if (this.forcedTribute) return
     this.emitSnapshot(this.selection.toggle(cardId, this.selectionContext))
   }
 
   /** Replaces the current choice in one snapshot, used by locked hand stacks. */
   public replaceSelectedCards (cardIds: readonly string[]): void {
+    if (this.forcedTribute) return
     this.emitSnapshot(this.selection.replaceFromInput(cardIds, this.selectionContext))
   }
 
@@ -163,7 +166,21 @@ export class GameManager extends Component {
     this.networkActionController.applyResult({ ...result, message: result.message ?? '' })
   }
 
+  public get forcedTributeId (): string | undefined { return this.forcedTribute?.id }
+  private get forcedTribute (): Card | undefined {
+    const id = this.humanId
+    const lobby = this.lobby?.snapshot
+    if (this.phase !== 'tribute' || this.tribute?.phase !== 'tributing' || this.tribute.isAntiTribute ||
+      this.session?.snapshot.isObserver || lobby?.roomRole === 'observer' || lobby?.trustees?.[id] ||
+      (this.session?.snapshot.isMultiplayer && lobby?.deadlinePlayerId !== id) ||
+      !this.tribute.actions.some(a => a.from === id && !a.card)) return undefined
+    const legal = eligibleTributeCards(this.state.players[id].hand)
+    return legal.length === 1 ? legal[0] : undefined
+  }
+
   private selectedCards (): Card[] {
+    const forced = this.forcedTribute
+    if (forced) return [forced]
     return this.selection.selectedCards(this.state, this.humanId)
   }
 
@@ -180,7 +197,7 @@ export class GameManager extends Component {
     const playValidation = diagnosePlay(this.phase === 'playing' ? this.selectedCards() : [], this.state.lastValidPlay, this.ruleProfile)
     this.node.emit('guandan:state', {
       state: this.state,
-      selectedCardIds: Array.from(this.selectedCardIds),
+      selectedCardIds: Array.from(this.selectedCardIds), forcedTributeId: this.forcedTributeId,
       actionPending: this.actionPending,
       hint,
       playValidation,
@@ -214,7 +231,10 @@ export class GameManager extends Component {
   public get lastRoundRank (): PlayerId[] { return [...this.projection.lastRoundRank] }
   public get tribute (): TributeState | null { return this.projection.tribute }
   public get settlement (): SettlementResult | null { return this.projection.settlement }
-  public get selectedCardIds (): ReadonlySet<string> { return this.selection.selectedCardIds }
+  public get selectedCardIds (): ReadonlySet<string> {
+    const card = this.forcedTribute
+    return card ? new Set([card.id]) : this.selection.selectedCardIds
+  }
   public get actionPending (): boolean { return this.networkActions?.pending ?? false }
 
   private get selectionContext () {

@@ -431,6 +431,8 @@ export class GameScene extends Component {
     if (this.tableHudPresenter) return
     const presenter = new TableHudPresenter({
       root: this.node,
+      playLayer: this.tableShakeRoot,
+      animateTribute: () => this.session?.snapshot.settings.effectQuality !== 'off',
       actions: {
         onBack: () => this.tableOverlays?.requestLeave(),
         onSuitSelect: suit => this.tableHandInteraction?.handleSuitIntent(suit),

@@ -1,3 +1,4 @@
+import { friendHost, friendAdmissionSeat, vacateBot, registerRoomMember } from './friend-room-members.js'
 import { inspectRoomEntry } from './weapp-entry-checks.js'
 
 export const ENTRY_COMMAND_TYPES = ['createRoom', 'joinRoom', 'rejoinRoom']
@@ -35,6 +36,7 @@ async function replayEntryResponse (context, entry, dependencies) {
   }
   const sameConnection = room.seats[playerId] === connection.id
   room.seats[playerId] = connection.id
+  registerRoomMember(room, playerId)
   connection.roomId = room.roomId
   clearEmptyRoomExpiry(room.roomId)
   const restoredDissolveVote = restoreOfflineDissolveVote(room, playerId)
@@ -81,14 +83,15 @@ async function enterAsHost ({ payload, connection, reply }, entry, dependencies,
   const { rooms, ticketMatchesRoom, ensureTicketBindings, seatHasAnotherActiveConnection,
     createRoomRecord, gameTicketVerifier, createResumeToken, clearHostExpiry, clearEmptyRoomExpiry,
     armMatchDuration, armTurnDeadline, autoStartMatchedRoom, broadcastRooms } = dependencies
-  if (ticketStatus.consumed || (claims && room?.ticketJtisBySeat?.p1 === claims.jti)) return reply('error', { code: 'GAME_TICKET_USED', message: '入桌票据已使用；请使用恢复票据或本地重连凭证' })
+  const hostSeat = room?.friendMembers?.find(m => m.userId === claims?.sub)?.seat || 'p1'
+  if (ticketStatus.consumed || (claims && room?.ticketJtisBySeat?.[hostSeat] === claims.jti)) return reply('error', { code: 'GAME_TICKET_USED', message: '入桌票据已使用；请使用恢复票据或本地重连凭证' })
   let createdRoom = false
   if (room) {
     if (!claims || !room.ticketBound || !ticketMatchesRoom(room, claims)) return reply('error', { message: '房间号已存在' })
-    if (room.state) return reply('error', { code: 'RECOVERY_TICKET_REQUIRED', message: '对局已经开始，请使用恢复票据或本地重连凭证' })
+    if (room.state || room.pendingGameStartEvent) return reply('error', { code: 'RECOVERY_TICKET_REQUIRED', message: '对局已经开始，请使用恢复票据或本地重连凭证' })
     ensureTicketBindings(room)
-    if (seatHasAnotherActiveConnection(room, 'p1', connection)) return reply('error', { message: '房主席位已被占用' })
-    if (room.userIdsBySeat.p1 && room.userIdsBySeat.p1 !== claims.sub) return reply('error', { message: '房主席位已绑定其他用户' })
+    if (seatHasAnotherActiveConnection(room, hostSeat, connection)) return reply('error', { message: '房主席位已被占用' })
+    if (room.userIdsBySeat[hostSeat] && room.userIdsBySeat[hostSeat] !== claims.sub) return reply('error', { message: '房主席位已绑定其他用户' })
   } else {
     room = createRoomRecord({
       roomId,
@@ -105,22 +108,25 @@ async function enterAsHost ({ payload, connection, reply }, entry, dependencies,
     return reply('error', { message: error instanceof Error ? error.message : '入桌票据已使用' })
   }
   room.hostName = String(payload.hostName || '玩家').trim().slice(0, 24) || '玩家'
-  room.seats.p1 = connection.id
-  room.resumeTokens.p1 ||= createResumeToken()
-  bindTicket(room, 'p1', claims, dependencies)
+  room.seats[hostSeat] = connection.id
+  room.resumeTokens[hostSeat] ||= createResumeToken()
+  bindTicket(room, hostSeat, claims, dependencies)
   clearHostExpiry(roomId)
   clearEmptyRoomExpiry(roomId)
   connection.roomId = roomId
   if (room.state && !room.matchStartedAt) { room.matchStartedAt = Date.now(); armMatchDuration(room); armTurnDeadline(room, { publish: false }) }
   autoStartMatchedRoom(room)
-  await accept(room, 'p1', 'roomCreated')
+  const joiningGuests = !createdRoom && room.entryKind === 'friend'
+  if (joiningGuests) room.version++
+  await accept(room, hostSeat, 'roomCreated')
+  if (joiningGuests) dependencies.publishRoomMembers(room)
   broadcastRooms()
 }
 
 async function rejoinWithToken ({ payload, connection, reply }, { room, roomId }, dependencies, accept) {
   const { isBotPlayer, sameToken, seatHasAnotherActiveConnection, createResumeToken, rotateAcceptedActionIdentity,
     clearEmptyRoomExpiry, restoreOfflineDissolveVote, clearHostExpiry, publishRoomMembers, publishDissolveVote } = dependencies
-  const myPlayerId = payload.myPlayerId
+  const myPlayerId = room.friendMembers?.find(m => sameToken(m.resumeToken, payload.resumeToken))?.seat || payload.myPlayerId
   if (isBotPlayer(room, myPlayerId)) return reply('error', { message: '该席位当前由机器人占用' })
   if (!sameToken(room.resumeTokens[myPlayerId], payload.resumeToken)) return reply('error', { message: '重连凭证无效' })
   if (seatHasAnotherActiveConnection(room, myPlayerId, connection)) return reply('error', { message: '该席位已被另一个活动连接占用' })
@@ -132,7 +138,7 @@ async function rejoinWithToken ({ payload, connection, reply }, { room, roomId }
   connection.roomId = roomId
   clearEmptyRoomExpiry(roomId)
   const restoredDissolveVote = restoreOfflineDissolveVote(room, myPlayerId)
-  if (myPlayerId === 'p1') clearHostExpiry(roomId)
+  if ((friendHost(room)?.seat ?? 'p1') === myPlayerId) clearHostExpiry(roomId)
   await accept(room, myPlayerId, 'roomRejoined')
   publishRoomMembers(room)
   if (restoredDissolveVote) publishDissolveVote(room)
@@ -189,11 +195,17 @@ async function joinRoom (context, entry, dependencies, accept) {
   if (!ticketMatchesRoom(room, claims)) return reply('error', { message: room.ticketBound ? '该房间要求有效匹配票据' : '入桌票据与房间不匹配' })
   ensureTicketBindings(room)
   if (room.state) return reply('error', { message: '对局已经开始，请使用重连凭证恢复席位' })
-  const myPlayerId = claims?.seat || ids.slice(1).find(id => !seatIsOccupied(room, id))
+  const friend = room.entryKind === 'friend' && (!claims || claims.roomKind === 'friend')
+  if (friend && room.pendingGameStartEvent) return reply('error', { message: '平台正在确认开局' })
+  const known = friend && claims && room.friendMembers?.find(m => m.userId === claims.sub)
+  const myPlayerId = friend
+    ? known?.seat || friendAdmissionSeat(room, claims?.seat)
+    : claims?.seat || ids.slice(1).find(id => !seatIsOccupied(room, id))
   if (!myPlayerId) return reply('error', { message: '房间已满' })
-  if (room.botPlayerIds?.includes(myPlayerId)) return reply('error', { message: '该席位已有机器人，请房主先移除后再加入' })
+  const replacing = friend && room.botPlayerIds?.includes(myPlayerId)
+  if (!friend && room.botPlayerIds?.includes(myPlayerId)) return reply('error', { message: '该席位已有机器人，请房主先移除后再加入' })
   if (seatHasAnotherActiveConnection(room, myPlayerId, connection)) return reply('error', { message: '匹配票据指定席位已被占用' })
-  if (claims && room.userIdsBySeat[myPlayerId] && room.userIdsBySeat[myPlayerId] !== claims.sub) {
+  if (!replacing && claims && room.userIdsBySeat[myPlayerId] && room.userIdsBySeat[myPlayerId] !== claims.sub) {
     const previousTicketExpired = Number(room.ticketExpiresAtBySeat?.[myPlayerId]) * 1000 <= Date.now()
     if (room.entryKind !== 'friend' || !previousTicketExpired || room.seats[myPlayerId]) return reply('error', { message: '匹配席位已绑定其他用户' })
     revokePreviousSeatTicket(room, myPlayerId)
@@ -207,6 +219,7 @@ async function joinRoom (context, entry, dependencies, accept) {
     if (createdRoom) { clearHostExpiry(roomId); rooms.delete(roomId) }
     return reply('error', { message: error instanceof Error ? error.message : '入桌票据已使用' })
   }
+  if (replacing) vacateBot(room, myPlayerId)
   room.seats[myPlayerId] = connection.id
   room.resumeTokens[myPlayerId] ||= createResumeToken()
   ensureLobbyMetadata(room)
@@ -216,6 +229,7 @@ async function joinRoom (context, entry, dependencies, accept) {
   clearEmptyRoomExpiry(roomId)
   bindTicket(room, myPlayerId, claims, dependencies)
   autoStartMatchedRoom(room)
+  if (friend && claims && !known) registerRoomMember(room, myPlayerId).entrySeat = claims.seat
   await accept(room, myPlayerId, 'roomJoined')
   publishRoomMembers(room)
   broadcastRooms()

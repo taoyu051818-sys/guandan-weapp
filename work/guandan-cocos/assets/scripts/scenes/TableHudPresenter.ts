@@ -8,14 +8,8 @@ import type { LobbySnapshot } from '../network/LobbyController'
 import { loadGameAsset, type GameAssetLoadCancel } from '../services/GameAssetLoader'
 import { requestClassicCardFrame } from '../ui/ClassicCardFrameStore'
 import {
-  TABLE_GAME_HUD_COUNTER_RANKS,
-  TableGameHud,
-  type TableGameHudActions,
-  type TableGameHudCounterRank,
-  type TableGameHudSeatPlace,
-  type TableGameHudState,
-  type TableGameHudSuit,
-  type TableGameHudViewport,
+  TABLE_GAME_HUD_COUNTER_RANKS, TableGameHud, type TableGameHudActions, type TableGameHudCounterRank,
+  type TableGameHudSeatPlace, type TableGameHudState, type TableGameHudSuit, type TableGameHudViewport,
 } from '../ui/TableGameHud'
 import type { TableHandProjection } from './TableHandInteractionController'
 import { projectTableModeLabel, projectTableSeatStatus, projectTableViewer } from './TableSnapshotPresenter'
@@ -31,6 +25,8 @@ const PLAYER_ORDER: readonly PlayerId[] = ['p1', 'p2', 'p3', 'p4']
 const PLAYER_PLACES: readonly TableGameHudSeatPlace[] = ['bottom', 'right', 'top', 'left']
 export type TableHudPresenterDependencies = Readonly<{
   root: Node
+  playLayer?: Node | null
+  animateTribute?: () => boolean
   actions: TableGameHudActions
   lobbySnapshot: () => LobbySnapshot | null
   isMultiplayer: () => boolean
@@ -81,7 +77,7 @@ export class TableHudPresenter {
       },
     })
     this.tableHud = hud
-    const hudNode = hud.mount(this.dependencies.root)
+    const hudNode = hud.mount(this.dependencies.root, this.dependencies.playLayer)
     hud.setTurnActionNodes(options.turnActionNodes)
     options.turnActionNodes.forEach(node => { if (node) node.active = false })
     hud.setVisible(false)
@@ -154,7 +150,10 @@ export class TableHudPresenter {
       arrangeRestoreAvailable: hand.arrangeRestoreAvailable,
       handToolsVisible: !observing && snapshot.phase === 'playing' && !snapshot.state.finishedPlayers.includes(humanId),
       arrangeVisible: !observing && !teammate && (snapshot.phase === 'tribute' || (snapshot.phase === 'playing' && !snapshot.state.finishedPlayers.includes(humanId))) && !snapshot.actionPending && !lobby?.trustees?.[humanId],
-      tributeInfo: tributeInfoText(snapshot.tribute, snapshot.state.players, snapshot.phase),
+      tributeReveal: snapshot.phase === 'tribute' && snapshot.tribute && (lobby?.tributeRevealUntil ?? 0) > Date.now()
+        ? { tribute: snapshot.tribute, players: snapshot.state.players, until: lobby!.tributeRevealUntil!,
+            animate: this.dependencies.animateTribute?.() ?? true } : undefined,
+      tributeInfo: snapshot.forcedTributeId ? '已锁定唯一最大牌\n请确认贡牌' : tributeInfoText(snapshot.tribute, snapshot.state.players, snapshot.phase),
       trusteeVisible: !observing && multiplayer && snapshot.phase !== 'settlement' && !lobby?.matchEnded && !snapshot.state.finishedPlayers.includes(humanId),
       trusteeActive: Boolean(lobby?.trustees?.[humanId]),
       handViewLabel: observing ? `${snapshot.state.players[humanId].name}的手牌 · ${lobby?.roomSettings?.spectator === 'live' ? '实时观战' : '延迟观战'} · 点头像切换` : teammate ? (teammate.available ? '队友视角 · 仅观看' : '队友手牌暂不可用') : '',

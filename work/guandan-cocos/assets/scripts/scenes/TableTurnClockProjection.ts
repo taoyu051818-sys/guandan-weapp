@@ -19,6 +19,7 @@ export function projectTurnClock (
   const viewerIndex = order.indexOf(humanId)
   const hasSeats = activeIndex >= 0 && viewerIndex >= 0
   const turnVisible = Boolean(multiplayer && lobby?.roomStatus === 'ready'
+    && !(snapshot.phase === 'tribute' && (lobby.tributeRevealUntil ?? 0) > now)
     && !lobby.matchEnded && !snapshot.actionPending
     && (snapshot.phase === 'playing' || snapshot.phase === 'tribute')
     && Number.isFinite(lobby.turnDeadlineAt) && lobby.turnDeadlineAt !== null

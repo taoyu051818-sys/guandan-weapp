@@ -36,8 +36,10 @@ export const duplicateEntry = (room, connection, message, verifier, now) => {
     const seat = claims.seat === 'observer' ? null : claims.seat
     if (seat && !DUPLICATE_SEATS.includes(seat)) throw new Error('复式席位无效')
     // Tickets reserve admission, while the coordinator owns live rearrangement.
-    const free = seat && (occupant(room, seat) ? DUPLICATE_SEATS.find(s => !occupant(room, s)) : seat)
-    if (seat && !free) throw new Error('八个座位已满，请房主移除一个机器人后重试')
+    const free = seat && (!occupant(room, seat) ? seat : DUPLICATE_SEATS.find(s => !occupant(room, s)) ||
+      (occupant(room, seat)?.bot ? seat : DUPLICATE_SEATS.find(s => occupant(room, s)?.bot)))
+    if (seat && !free) throw new Error('八个座位已满')
+    if (free && occupant(room, free)?.bot) room.members.splice(room.members.indexOf(occupant(room, free)), 1)
     if (!seat && room.settings.spectator === 'off') throw new Error('本房间未允许观战')
     m = { userId: claims.sub, seat: free || null, entrySeat: claims.seat, token: newDuplicateToken(), ready: false, bot: false,
       name: typeof p.hostName === 'string' && p.hostName.trim() ? p.hostName.trim().slice(0, 16) : '牌友', receipts: {} }

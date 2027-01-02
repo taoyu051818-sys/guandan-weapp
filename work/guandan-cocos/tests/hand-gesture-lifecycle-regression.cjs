@@ -8,7 +8,7 @@ const { harness, cc, load, cache } = harnessModule.exports
 const src = p => path.resolve(__dirname, '../assets/scripts', p + '.ts')
 for (const [file, exports] of Object.entries({
   'session/GameSession': { GameSession: class {} }, 'network/LobbyController': { LobbyController: class {} },
-  'scenes/TablePhasePresenter': { TablePhasePresenter: class { clear () {} layoutActionControls () {} renderPhaseOverlay () {} animateEntrance () {} } },
+  'scenes/TablePhasePresenter': { TablePhasePresenter: class { scheduleReveal () { return false } cancelReveal () {} clear () {} layoutActionControls () {} renderPhaseOverlay () {} animateEntrance () {} } },
   'scenes/TableProgressPresentation': { TableProgressPresentation: class { reset () {} seedRecovery () {} renderProgressNotifications () {} } },
   'scenes/TableSnapshotPresenter': { projectTableViewer: () => ({ levelLabel: '', settlementWon: false, settlementTitle: '' }) },
 })) cache.set(src(file), { exports })

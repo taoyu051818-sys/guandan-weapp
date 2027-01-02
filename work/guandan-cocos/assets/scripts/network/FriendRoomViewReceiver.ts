@@ -4,6 +4,7 @@ import type { LobbySnapshot, RoomSnapshotWire } from './LobbyModels'
 export const roomViewMetadata = (message: RoomSnapshotWire): Partial<LobbySnapshot> => ({
   roomRole: message.roomRole, myPlayerId: message.myPlayerId,
   seatedPlayerId: message.seatedPlayerId, viewPlayerId: message.viewPlayerId, isRoomHost: message.isRoomHost,
+  swapFrom: message.swapFrom ?? [], swapTarget: message.swapTarget ?? null, offlineSeats: message.offlineSeats ?? [],
   hostPlayerId: message.hostPlayerId, observers: message.observers ?? [], observerWaiting: Boolean(message.observerWaiting),
   observerClockAt: message.observerClockAt, ...(message.memberPlayerIds ? { members: message.memberPlayerIds } : {}), error: null,
 })

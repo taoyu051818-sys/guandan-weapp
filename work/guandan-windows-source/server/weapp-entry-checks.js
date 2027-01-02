@@ -23,7 +23,7 @@ export function inspectRoomEntry ({ type, payload, connection, requestId }, depe
     const myPlayerId = payload.myPlayerId
     if (!room || !ids.includes(myPlayerId)) return reject({ message: '房间或席位无效' })
     const entryCacheKey = credentialCacheKey('rejoin-token', payload.resumeToken)
-    return { roomId, room, entryCacheKey, replaySeat: myPlayerId }
+    return { roomId, room, entryCacheKey, replaySeat: acceptedActions.get(entryCacheKey)?.response?.myPlayerId || myPlayerId }
   }
   if (!rooms.has(roomId) && rooms.size >= maxRooms) return reject({ code: 'ROOM_CAPACITY_REACHED', message: '房间服务已达到容量上限' })
   let ticketStatus
@@ -55,6 +55,6 @@ export function inspectRoomEntry ({ type, payload, connection, requestId }, depe
   const entryCacheKey = claims
     ? credentialCacheKey('entry-ticket', claims.jti)
     : credentialCacheKey(entryAttemptId ? 'entry-attempt' : 'entry-connection', entryAttemptId || connection.id)
-  const replaySeat = host ? 'p1' : claims?.seat || acceptedActions.get(entryCacheKey)?.response?.myPlayerId
+  const replaySeat = acceptedActions.get(entryCacheKey)?.response?.myPlayerId || (host ? 'p1' : claims?.seat)
   return { roomId, room, entryCacheKey, replaySeat, existingSeat, ticketStatus, claims, requestedRoomSettings }
 }

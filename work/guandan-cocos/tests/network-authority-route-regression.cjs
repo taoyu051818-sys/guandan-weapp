@@ -110,6 +110,49 @@ async function main () {
     assert.equal(instance.lobby.snapshot.roomStatus, 'ready')
     assert.equal(instance.lobby.matchIdentity, matchId, 'identity must come through accepted matched entry, not test mutation')
   }
+  {
+    const instance = lifetime()
+    matchedEntry(instance, 'tribute-selection', 100)
+    const { manager, lobby, socket } = instance
+    const deck = core.createDeck(2)
+    const wild = deck.find(c => c.suit === 'heart' && c.isLevelCard)
+    const low = deck.find(c => c.rank === 4)
+    const [king, other] = deck.filter(c => c.rank === 'K')
+    let shown
+    manager.node.on('guandan:state', p => { shown = p })
+    lobby.events.on('guandan:round-prepared', p => manager.applyNetworkRoundPrepared(p.state, p.tribute))
+    let version = 101
+    const show = (hand, deadlinePlayerId, status = 'selecting_tribute') => {
+      const state = structuredClone(playing)
+      state.phase = 'tribute'
+      state.roundId = 3
+      state.revision = ++version
+      state.players.p1.hand = hand
+      state.tribute = { mode: 'single', status, exchanges: [{ from: 'p1', to: 'p2', tributeCardId: null, returnCardId: null }] }
+      socket.emit('tributeUpdated', { roomId: '123456', version, gameVersion: version, state, deadlinePlayerId, deadlineAction: 'tribute',
+        tribute: { phase: 'tributing', isAntiTribute: false, isDoubleDown: false, actions: [{ from: 'p1', to: 'p2' }] } })
+    }
+    show([wild, king, low], 'p2')
+    assert.equal(shown.forcedTributeId, undefined)
+    show([king, other, low], 'p1')
+    assert.equal(shown.forcedTributeId, undefined)
+    manager.toggleCard(other.id)
+    assert.deepEqual(shown.selectedCardIds, [other.id])
+    show([wild, king, low], 'p1', 'selecting_return')
+    assert.equal(shown.forcedTributeId, undefined)
+    show([wild, king, low], 'p1')
+    assert.equal(shown.forcedTributeId, king.id)
+    assert.deepEqual(shown.selectedCardIds, [king.id])
+    manager.toggleCard(king.id)
+    manager.replaceSelectedCards([low.id])
+    assert.deepEqual([...manager.selectedCardIds], [king.id])
+    assert.equal(socket.sent.filter(s => s.type === 'tribute').length, 0)
+    manager.confirmTribute()
+    manager.confirmTribute()
+    assert.equal(socket.lastRequest('tribute').payload.cardId, king.id)
+    assert.equal(socket.sent.filter(s => s.type === 'tribute').length, 1)
+    lobby.onDestroy()
+  }
   const stats = instance => instance.session.snapshot.playerStats
   for (const revision of [2, 50]) {
     storage.clear()

@@ -36,12 +36,13 @@ export const createTurnClock = ({
       return
     }
     const limit = isMatchRoom(room) ? turnTimeoutMs : settings.turnSeconds * friendSecondMs
-    const delay = limit
-    room.turnDeadlineAt = now() + limit
+    const reveal = step.action === 'play' ? 0 : Math.max(0, (room.tributeRevealUntil || 0) - now())
+    const delay = limit + reveal
+    room.turnDeadlineAt = now() + delay
     room.deadlinePlayerId = step.playerId
     room.deadlineAction = step.action
     room.pendingBotPlay = null
-    room.botWakeAt = automatic ? now() + (step.action === 'play' ? 0 : Math.min(limit, decisionDelayMs(0))) : null
+    room.botWakeAt = automatic ? now() + reveal + (step.action === 'play' ? 0 : Math.min(limit, decisionDelayMs(0))) : null
     schedule(room, step, automatic ? room.botWakeAt - now() : delay)
     if (publish) publishTurnStatus(room)
   }

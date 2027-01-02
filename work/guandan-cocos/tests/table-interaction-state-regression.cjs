@@ -27,7 +27,12 @@ class Node {
   getChildByName (name) { return this.children.find(n => n.isValid && n.name === name) ?? null }
   setPosition (position) { this.position = position }
   setScale (scale) { this.scale = scale }
-  setSiblingIndex () {}
+  getSiblingIndex () { return this.parent.children.indexOf(this) }
+  setSiblingIndex (index) {
+    const siblings = this.parent.children
+    siblings.splice(this.getSiblingIndex(), 1)
+    siblings.splice(index, 0, this)
+  }
   on (type, callback) { const listeners = this.events.get(type) ?? []; listeners.push(callback); this.events.set(type, listeners) }
   emit (type) { if (this.activeInHierarchy) for (const callback of this.events.get(type) ?? []) callback() }
   destroy () { this.isValid = false; for (const child of [...this.children]) child.destroy(); this.parent = null }
@@ -126,7 +131,19 @@ const { TableGameHud } = load('ui/TableGameHud'), { freshTableGameHudState } = l
 const { tableButtonWidth } = load('ui/TableButtonMetrics')
 let clicks = 0
 const hud = new TableGameHud({ onHandLockAction: () => { clicks++ } })
-hud.root = new Node('root'); hud.createToolbar(hud.root)
+const canvas = new Node('canvas'), playLayer = new Node('play')
+canvas.addChild(playLayer)
+hud.root = new Node('root'); canvas.addChild(hud.root); hud.createToolbar(hud.root)
+hud.foldedLayer = load('ui/TableGameHudFoundation').createFoldedCounterLayer(canvas, playLayer, true)
+hud.counterPanel = new Node('CardCounter'); hud.counterPanel.parent = hud.root
+for (const counterExpanded of [false, true, false]) {
+  hud.update({ counterExpanded })
+  assert.equal(hud.counterPanel.parent, counterExpanded ? hud.root : hud.foldedLayer)
+  assert.ok(hud.foldedLayer.getSiblingIndex() < playLayer.getSiblingIndex())
+  assert.ok(hud.root.getSiblingIndex() > playLayer.getSiblingIndex())
+}
+hud.setVisible(false); assert.equal(hud.counterPanel.activeInHierarchy, false)
+hud.setVisible(true); assert.equal(hud.counterPanel.activeInHierarchy, true)
 for (const kind of ['lock', 'unlock', 'unavailable']) for (const restore of [false, true]) {
   hud.render({ ...freshTableGameHudState(), lockDecision: { kind }, arrangeRestoreAvailable: restore })
   for (const operation of [() => hud.update({ trusteeVisible: true, trusteeActive: true }), () => hud.layout({ width: 960, height: 540, safeRight: 32 }), () => hud.applyExpandedHudMetrics()]) {

@@ -16,7 +16,7 @@ import type { TableTurnClockController } from './TableTurnClockController'
 /** Capabilities used by table orchestration, not ownership of entire controllers. */
 export type TableMatchCoordinatorDependencies = Readonly<{
   session: Pick<GameSession, 'snapshot' | 'leaveToMenu'>
-  manager: Pick<GameManager, 'node' | 'abortRound' | 'applyServerState' | 'applyNetworkRoundPrepared' | 'applyNetworkRoundEnded' | 'applyNetworkError' | 'applyNetworkResult'>
+  manager: Pick<GameManager, 'node' | 'forcedTributeId' | 'abortRound' | 'applyServerState' | 'applyNetworkRoundPrepared' | 'applyNetworkRoundEnded' | 'applyNetworkError' | 'applyNetworkResult'>
   lobby: Pick<LobbyController, 'events' | 'snapshot' | 'safeExit' | 'cancelRoundReady' | 'readyNextRound' | 'cancelTrustee' | 'setTrustee'>
   audio: Pick<CocosAudioController, 'playRoundStart' | 'playEvent'>
   effects: Pick<EffectController, 'waitForPresentation' | 'syncActions' | 'resetForRecovery'>

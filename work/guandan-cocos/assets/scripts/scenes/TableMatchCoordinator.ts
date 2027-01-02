@@ -75,13 +75,14 @@ export class TableMatchCoordinator {
     this.latest = snapshot
     const { session, handInteraction, hand, effects, playArea, playerSeats, lobby, controls, hud } = this.dependencies
     const humanId = session.snapshot.myPlayerId ?? 'p1'
+    const revealing = this.phasePresenter.scheduleReveal(snapshot, () => this.refresh())
     playArea.setSeatOrder(snapshot.state.turnOrder)
     this.dependencies.layoutSeats(humanId)
     const ownHandProjection = handInteraction.submit(snapshot)
     const teammate = session.snapshot.isObserver ? null : this.teammateHand.project(snapshot, humanId, ownHandProjection.sortOrder)
     const handProjection = teammate?.hand ?? ownHandProjection
     hand.render(
-      handProjection.hand, handProjection.playSelectedCardIds, handProjection.sortOrder, !session.snapshot.isObserver && handProjection.interactive,
+      handProjection.hand, handProjection.playSelectedCardIds, handProjection.sortOrder, !revealing && !session.snapshot.isObserver && handProjection.interactive,
       handProjection.displayCardIds, handProjection.groups, handProjection.lockedCardIds,
       !teammate,
       this.handGestureEpoch.update(snapshot.state, humanId, snapshot.phase, JSON.stringify([
@@ -145,10 +146,15 @@ export class TableMatchCoordinator {
   public refresh (): void {
     if (this.disposed) return
     this.dependencies.renderDuplicateStatus?.()
+    if (this.latest?.phase === 'tribute') {
+      // Taking back control can change the eligible player without dealing new cards.
+      const forcedTributeId = this.dependencies.manager.forcedTributeId
+      if (forcedTributeId !== this.latest.forcedTributeId) this.latest = { ...this.latest, forcedTributeId, selectedCardIds: forcedTributeId ? [forcedTributeId] : [] }
+    }
     if (this.latest) this.render(this.latest)
   }
 
-  public handleTableHidden (): void { this.lastPresentedHint = '' }
+  public handleTableHidden (): void { this.phasePresenter.cancelReveal(); this.lastPresentedHint = '' }
 
   public leaveTableToMenu (): void {
     if (this.disposed) return

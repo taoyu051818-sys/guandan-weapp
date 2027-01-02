@@ -251,6 +251,7 @@ try {
   ))
   secondTributeSocket.close()
   const returning = await returningPromise
+  assert.ok(returning.tributeRevealUntil > Date.now() + 2000, 'all tribute cards must have a dedicated public display period')
   assert.ok(returning.tribute.actions[1].card, '当前贡者断线后必须以短延迟自动交出规则要求的最高牌')
   assert.equal(
     Object.values(returning.state.players).reduce((total, player) => total + player.hand.length, 0),
@@ -277,14 +278,16 @@ try {
   const firstReturnViewer = entered.seats.get(firstReturn.to)
   const hiddenFirstReturnPromise = waitFor(entered.seats.get(secondReturn.to), 'tributeUpdated', packet => (
     packet.deadlineAction === 'returnTribute' && packet.deadlinePlayerId === secondReturn.to
-  ))
+  ), 6500)
   const firstAutoReturnPromise = waitFor(firstReturnViewer, 'tributeUpdated', packet => (
     packet.tribute?.actions[0]?.returnCard && packet.deadlineAction === 'returnTribute' && packet.deadlinePlayerId === secondReturn.to
-  ))
+  ), 6500)
   send(firstReturnViewer, 'setTrustee', { roomId })
   const [afterFirstReturn, hiddenFirstReturn] = await Promise.all([firstAutoReturnPromise, hiddenFirstReturnPromise])
   assert.equal(hiddenFirstReturn.tribute.actions[0].returnCard, null, '未完成双还贡不得向另一还贡者泄露先选牌面')
   assert.equal(hiddenFirstReturn.state.tribute.exchanges[0].returnCardId, null, '未完成双还贡不得通过 canonical state 泄露选择 ID')
+  assert.ok(Date.now() >= returning.tributeRevealUntil, 'trustee cannot return before the reveal ends')
+  assert.equal(afterFirstReturn.tributeRevealUntil, null, 'a partial return does not start a second announcement')
   assert.equal(afterFirstReturn.state.tribute.exchanges[0].returnCardId, afterFirstReturn.tribute.actions[0].returnCard.id, '还贡者自己的 canonical state 应确认已选择牌')
   assert.equal(afterFirstReturn.tribute.actions[1].returnCard, null)
   assert.ok(afterFirstReturn.tribute.actions[0].returnCard.value <= 10, '超时还贡必须实际落下点数不高于 10 的最低合法牌')
@@ -294,12 +297,15 @@ try {
   ))
   const automaticPlayStartPromise = waitFor(entered.sockets[0], 'gameState', packet => (
     packet.phase === 'playing' && packet.tribute === null && packet.deadlineAction === 'play'
-  ))
+  ), 8000)
   send(entered.seats.get(secondReturn.to), 'setTrustee', { roomId })
   const tributeDone = await tributeDonePromise
   assert.ok(tributeDone.tribute.actions.every(action => action.returnCard?.value <= 10), '双下两次自动还贡都必须写入权威 TributeState')
   assert.equal(tributeDone.deadlinePlayerId, leaderAction.from, '贡还完成后必须由实际贡给上游者获得开始本局 deadline')
+  assert.ok(tributeDone.tributeRevealUntil > Date.now() + 2000)
   const playingAfterTribute = await automaticPlayStartPromise
+  assert.ok(Date.now() >= tributeDone.tributeRevealUntil, 'auto-start waits for return cards')
+  assert.equal(playingAfterTribute.tributeRevealUntil, null)
   assert.equal(playingAfterTribute.state.currentTurn, leaderAction.from)
   assert.equal(playingAfterTribute.deadlinePlayerId, leaderAction.from)
 

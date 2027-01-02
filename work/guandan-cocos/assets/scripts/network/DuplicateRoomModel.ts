@@ -1,7 +1,7 @@
 export type DuplicateSeat = 'p1' | 'p2' | 'p3' | 'p4' | 'p5' | 'p6' | 'p7' | 'p8'
 export type DuplicateTable = 'A' | 'B'
 export type DuplicateSlot = Readonly<{ seat: DuplicateSeat, table: DuplicateTable, direction: string, team: 'red' | 'blue',
-  name: string, occupied: boolean, ready: boolean, bot: boolean, online: boolean, host: boolean }>
+  swapTarget?: boolean, swapFrom?: boolean, name: string, occupied: boolean, ready: boolean, bot: boolean, online: boolean, host: boolean }>
 export type DuplicateRoomSummary = Readonly<{
   phase: 'lobby' | 'playing' | 'ended' | 'closed'
   mySeat: DuplicateSeat | null

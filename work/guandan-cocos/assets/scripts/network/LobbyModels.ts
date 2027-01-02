@@ -79,6 +79,7 @@ export type LobbySnapshot = RoomViewMetadata & {
   myPlayerId: PlayerId | null
   roomStatus: LobbyRoomStatus
   error: string | null
+  tributeRevealUntil?: number | null
   turnDeadlineAt?: number | null
   deadlinePlayerId?: PlayerId | null
   deadlineAction?: NetworkDeadlineAction | null
@@ -127,6 +128,8 @@ export type MatchedRoomEntry = {
 export type LobbyLiveMetadata = {
   duplicate?: DuplicateRoomSummary | null
   gameVersion?: number
+  tributeRevealServerAt?: number
+  tributeRevealUntil?: number | null
   turnDeadlineAt?: number | null
   deadlinePlayerId?: PlayerId | null
   deadlineAction?: NetworkDeadlineAction | null
@@ -152,6 +155,9 @@ export type RoomViewMetadata = {
   viewPlayerId?: PlayerId
   isRoomHost?: boolean
   hostPlayerId?: PlayerId | null
+  swapFrom?: PlayerId[]
+  swapTarget?: PlayerId | null
+  offlineSeats?: PlayerId[]
   observers?: { name: string, isHost: boolean }[]
   observerWaiting?: boolean
   observerClockAt?: number
@@ -197,9 +203,9 @@ export const createEmptyTimeouts = (): Record<PlayerId, number> => ({ p1: 0, p2:
 export const createRoomMetadataDefaults = (): Partial<LobbySnapshot> => ({
   duplicate: null,
   roomRole: 'player', seatedPlayerId: null, viewPlayerId: undefined, isRoomHost: undefined,
-  hostPlayerId: undefined, observers: [], observerWaiting: false, observerClockAt: undefined, viewRevision: undefined,
+  hostPlayerId: undefined, swapFrom: [], swapTarget: null, offlineSeats: [], observers: [], observerWaiting: false, observerClockAt: undefined, viewRevision: undefined,
   gameVersion: 0,
-  turnDeadlineAt: null,
+  tributeRevealUntil: null, turnDeadlineAt: null,
   deadlinePlayerId: null,
   deadlineAction: null,
   trustees: createEmptyTrustees(),
@@ -244,6 +250,12 @@ export const projectLobbyLiveMetadata = (message: LobbyLiveMetadata): Partial<Lo
   const next: Partial<LobbySnapshot> = {}
   if (Object.prototype.hasOwnProperty.call(message, 'duplicate')) next.duplicate = normalizeDuplicateRoom(message.duplicate)
   if (Number.isSafeInteger(message.gameVersion) && Number(message.gameVersion) >= 0) next.gameVersion = Number(message.gameVersion)
+  if (Object.prototype.hasOwnProperty.call(message, 'tributeRevealUntil')) {
+    const now = Date.now()
+    const serverAt = Number.isSafeInteger(message.tributeRevealServerAt) ? Number(message.tributeRevealServerAt) : now
+    const remaining = Number(message.tributeRevealUntil) - serverAt
+    next.tributeRevealUntil = Number.isSafeInteger(message.tributeRevealUntil) && remaining > 0 ? now + Math.min(remaining, 3000) : null
+  }
   if (Object.prototype.hasOwnProperty.call(message, 'turnDeadlineAt')) next.turnDeadlineAt = message.turnDeadlineAt ?? null
   if (Object.prototype.hasOwnProperty.call(message, 'deadlinePlayerId')) next.deadlinePlayerId = message.deadlinePlayerId ?? null
   if (Object.prototype.hasOwnProperty.call(message, 'deadlineAction')) next.deadlineAction = message.deadlineAction ?? null
@@ -269,7 +281,7 @@ export const projectLobbyLiveMetadata = (message: LobbyLiveMetadata): Partial<Lo
     const matchEnded = normalizeNetworkMatchEnded(message.matchEnded)
     if (message.matchEnded === null || matchEnded) next.matchEnded = matchEnded
     if (matchEnded) Object.assign(next, {
-      turnDeadlineAt: null, deadlinePlayerId: null, deadlineAction: null,
+      tributeRevealUntil: null, turnDeadlineAt: null, deadlinePlayerId: null, deadlineAction: null,
       roundReadyPlayerIds: [], gameStartPending: false,
     })
   }

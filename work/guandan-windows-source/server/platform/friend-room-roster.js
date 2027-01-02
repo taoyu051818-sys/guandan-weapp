@@ -11,8 +11,8 @@ export const applyFriendRoomRoster = (match, roster) => {
   const members = match.participants.filter(item => ['matching', 'matched', 'playing'].includes(item.status))
   const isBotId = id => typeof id === 'string' && /^friendbot_[a-f0-9]{24}$/.test(id)
   if (!seats.every(seat => typeof roster[seat] === 'string' && (members.some(item => item.userId === roster[seat]) || isBotId(roster[seat])))) throw conflict('INVALID_FRIEND_ROSTER', '开局成员不在授权邀请名单中')
-  if (match.roomSettings?.spectator === 'off' && members.some(item => !item.isBot && roster[item.seat] !== item.userId)) {
-    throw conflict('INVALID_FRIEND_ROSTER', '本房间未允许换座，不能覆盖已预约的玩家席位')
+  if (match.roomSettings?.spectator === 'off' && members.some(item => !item.isBot && !Object.values(roster).includes(item.userId))) {
+    throw conflict('INVALID_FRIEND_ROSTER', '不能覆盖已预约的玩家席位')
   }
   if (match.status === 'playing') {
     if (!seats.every(seat => members.find(item => item.seat === seat)?.userId === roster[seat])) throw conflict('FRIEND_ROSTER_LOCKED', '开局后不能修改参与席位')

@@ -10,9 +10,9 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 
 | 范围 | 文件 | 行数 | 运行入口可达 | 待核对 |
 | --- | ---: | ---: | ---: | ---: |
-| client | 312 | 34704 | 301 | 0 |
-| core | 42 | 4488 | 39 | 0 |
-| server | 107 | 12337 | 105 | 0 |
+| client | 312 | 34906 | 301 | 0 |
+| core | 42 | 4487 | 39 | 0 |
+| server | 107 | 12458 | 105 | 0 |
 | admin | 10 | 807 | 10 | 0 |
 
 | 文件 | 行数 | 状态 | 入/出依赖 | 测试提及 | 维护提醒 | 开发建议 |
@@ -54,7 +54,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | shared-core/src/lib/noShuffleDeal.ts | 70 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
 | shared-core/src/lib/rules.ts | 483 | runtime | 17/1 | 8 | — | 可按现有职责扩展 |
 | shared-core/src/lib/settlement.ts | 218 | runtime | 3/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
-| shared-core/src/lib/tribute.ts | 403 | runtime | 3/5 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| shared-core/src/lib/tribute.ts | 402 | runtime | 3/5 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/lib/turn.ts | 152 | runtime | 2/2 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/lib/variantRules.ts | 56 | runtime | 3/3 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | shared-core/src/protocol.ts | 170 | runtime | 2/4 | 6 | — | 可按现有职责扩展 |
@@ -111,7 +111,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/core/generated/lib/noShuffleDeal.ts | 70 | runtime · generated | 1/2 | 1 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/rules.ts | 483 | runtime · generated | 17/1 | 8 | — | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/settlement.ts | 218 | runtime · generated | 3/3 | 0 | no-direct-test-mention | 只读，改共享源 |
-| work/guandan-cocos/assets/scripts/core/generated/lib/tribute.ts | 403 | runtime · generated | 3/5 | 0 | no-direct-test-mention | 只读，改共享源 |
+| work/guandan-cocos/assets/scripts/core/generated/lib/tribute.ts | 402 | runtime · generated | 3/5 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/turn.ts | 152 | runtime · generated | 2/2 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/lib/variantRules.ts | 56 | runtime · generated | 4/3 | 0 | no-direct-test-mention | 只读，改共享源 |
 | work/guandan-cocos/assets/scripts/core/generated/protocol.ts | 170 | runtime · generated | 2/4 | 6 | — | 只读，改共享源 |
@@ -183,7 +183,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/effects/TubeEffectRenderer.ts | 177 | runtime | 1/12 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/effects/TubeVfxConfig.ts | 9 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/effects/VfxCardSnapshot.ts | 178 | runtime | 3/5 | 4 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/game/GameManager.ts | 229 | runtime | 9/8 | 10 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/game/GameManager.ts | 249 | runtime | 9/8 | 10 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/game/GameManagerProjection.ts | 147 | runtime | 2/3 | 3 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/game/HandArrangement.ts | 43 | runtime | 5/3 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/game/HandArrangementModel.ts | 239 | runtime | 3/1 | 1 | — | 可按现有职责扩展 |
@@ -209,7 +209,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/game/TeammateHandProjector.ts | 54 | runtime | 2/3 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/network/CocosSocketClient.ts | 194 | runtime | 1/2 | 5 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/network/DuplicateRoomModel.ts | 37 | runtime | 5/0 | 5 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/network/FriendRoomViewReceiver.ts | 28 | runtime | 1/2 | 3 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/network/FriendRoomViewReceiver.ts | 29 | runtime | 1/2 | 3 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/network/LobbyCleanupTracker.ts | 34 | runtime | 1/0 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/network/LobbyCommandSender.ts | 51 | runtime | 1/3 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/network/LobbyConnectionEventCoordinator.ts | 70 | runtime | 1/3 | 2 | — | 可按现有职责扩展 |
@@ -218,7 +218,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/network/LobbyEntryRequest.ts | 30 | runtime | 1/1 | 3 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/network/LobbyMatchedEntryCoordinator.ts | 195 | runtime | 2/2 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/network/LobbyMessageRouter.ts | 207 | runtime | 1/6 | 6 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/network/LobbyModels.ts | 305 | runtime | 16/4 | 9 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/network/LobbyModels.ts | 317 | runtime | 16/4 | 9 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/network/LobbyResumeConnectionWatchdog.ts | 49 | runtime | 1/0 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/network/LobbyResumeSession.ts | 81 | runtime | 1/2 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/network/LobbySocketClient.ts | 18 | type-only | 5/0 | 2 | — | 稳定契约，检查调用方 |
@@ -227,7 +227,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/scenes/DuplicateTablePresentation.ts | 15 | runtime | 2/1 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/DuplicateTableStatusView.ts | 23 | runtime | 1/4 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/CoastalPreviewPages.ts | 68 | runtime | 1/4 | 2 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/scenes/front-pages/DuplicateRoomWaitingView.ts | 76 | runtime | 2/6 | 1 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/scenes/front-pages/DuplicateRoomWaitingView.ts | 95 | runtime | 2/6 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/FriendRankingModal.ts | 96 | runtime | 1/6 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/FriendRoomFormUi.ts | 42 | runtime | 3/1 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/FriendRoomModeTabs.ts | 21 | runtime | 1/3 | 2 | — | 可按现有职责扩展 |
@@ -238,7 +238,7 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/scenes/front-pages/FriendRoomRulesModal.ts | 74 | runtime | 2/4 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/FriendRoomSettingsPolicy.ts | 223 | runtime | 3/2 | 7 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/FriendRoomSettingsPresenter.ts | 263 | runtime | 1/11 | 5 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/scenes/front-pages/FriendRoomWaitingPresenter.ts | 166 | runtime | 1/6 | 5 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/scenes/front-pages/FriendRoomWaitingPresenter.ts | 182 | runtime | 1/6 | 5 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/FrontPagePlayerState.ts | 31 | runtime | 4/2 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/FrontPageWalletState.ts | 18 | runtime | 4/1 | 3 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/LobbyPageCatalog.ts | 27 | runtime | 2/1 | 7 | — | 可按现有职责扩展 |
@@ -261,27 +261,27 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/scenes/front-pages/TournamentCenterModel.ts | 35 | runtime | 2/1 | 3 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/front-pages/TournamentCenterView.ts | 95 | runtime | 1/6 | 3 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/FrontPageController.ts | 295 | runtime | 2/22 | 11 | high-fan-out | 限制新增职责，优先拆分 |
-| work/guandan-cocos/assets/scripts/scenes/GameScene.ts | 579 | runtime | 0/34 | 24 | high-fan-out | 限制新增职责，优先拆分 |
+| work/guandan-cocos/assets/scripts/scenes/GameScene.ts | 581 | runtime | 0/34 | 24 | high-fan-out | 限制新增职责，优先拆分 |
 | work/guandan-cocos/assets/scripts/scenes/MatchEndedPresentation.ts | 39 | runtime | 2/4 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/PageRouter.ts | 71 | runtime | 9/1 | 6 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/PlatformMatchRecoveryCoordinator.ts | 105 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/SceneBackdropController.ts | 171 | runtime | 2/2 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/SettlementPresentation.ts | 43 | runtime | 1/6 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/StartupCoordinator.ts | 147 | runtime | 1/5 | 4 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/scenes/TableHandInteractionController.ts | 249 | runtime | 3/6 | 7 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/scenes/TableHudPresenter.ts | 242 | runtime | 2/17 | 6 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/scenes/TableHandInteractionController.ts | 250 | runtime | 3/6 | 7 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/scenes/TableHudPresenter.ts | 241 | runtime | 2/17 | 6 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/TableLayoutAuditBridge.ts | 214 | runtime | 1/4 | 1 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/scenes/TableMatchCoordinator.ts | 322 | runtime | 1/11 | 14 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/scenes/TableMatchCoordinator.ts | 328 | runtime | 1/11 | 14 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/TableMatchPorts.ts | 37 | type-only | 2/14 | 0 | no-direct-test-mention | 稳定契约，检查调用方 |
 | work/guandan-cocos/assets/scripts/scenes/TableNetworkEventBridge.ts | 96 | runtime | 1/2 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/TableOverlayController.ts | 319 | runtime | 2/6 | 7 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/scenes/TablePhasePresenter.ts | 111 | runtime | 1/8 | 7 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/scenes/TablePhasePresenter.ts | 125 | runtime | 1/8 | 7 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/TableProgressPresentation.ts | 50 | runtime | 1/2 | 3 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/TableSceneLayout.ts | 56 | runtime | 1/5 | 3 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/TableSceneNodes.ts | 79 | runtime | 2/5 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/TableSnapshotPresenter.ts | 47 | runtime | 2/1 | 7 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/scenes/TableTurnClockController.ts | 115 | runtime | 3/5 | 7 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/scenes/TableTurnClockProjection.ts | 32 | runtime | 1/4 | 5 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/scenes/TableTurnClockProjection.ts | 33 | runtime | 1/4 | 5 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/services/AssetBinding.ts | 26 | runtime | 1/1 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/services/DataSnapshot.ts | 17 | runtime | 7/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/services/DefaultProfileCatalog.ts | 123 | runtime | 2/0 | 3 | — | 可按现有职责扩展 |
@@ -363,8 +363,8 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/ui/StarGlintPolicy.ts | 40 | runtime | 5/0 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/StartupLoadingOverlay.ts | 283 | runtime | 1/3 | 5 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/TableButtonMetrics.ts | 6 | runtime | 7/0 | 6 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/ui/TableGameHud.ts | 567 | runtime | 3/10 | 8 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/ui/TableGameHudFoundation.ts | 235 | runtime | 8/7 | 5 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/ui/TableGameHud.ts | 573 | runtime | 3/10 | 8 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/ui/TableGameHudFoundation.ts | 246 | runtime | 8/8 | 5 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/TableHandViewStatus.ts | 29 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/TableHudDynamicRenderer.ts | 143 | runtime | 1/4 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/TableHudLayoutPolicy.ts | 251 | runtime | 8/2 | 5 | — | 可按现有职责扩展 |
@@ -377,8 +377,8 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-cocos/assets/scripts/ui/TablePromptPolicy.ts | 31 | runtime | 1/0 | 2 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/TableSettlementView.ts | 63 | runtime | 2/4 | 3 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/TableToolbarLayout.ts | 19 | runtime | 1/2 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
-| work/guandan-cocos/assets/scripts/ui/TableTributeInfoView.ts | 38 | runtime | 2/3 | 3 | — | 可按现有职责扩展 |
-| work/guandan-cocos/assets/scripts/ui/UiFrameStyle.ts | 36 | runtime | 11/0 | 6 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/ui/TableTributeInfoView.ts | 133 | runtime | 3/4 | 3 | — | 可按现有职责扩展 |
+| work/guandan-cocos/assets/scripts/ui/UiFrameStyle.ts | 36 | runtime | 12/0 | 6 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/WechatCapsuleLayout.ts | 33 | runtime | 6/0 | 4 | — | 可按现有职责扩展 |
 | work/guandan-cocos/assets/scripts/ui/WechatFriendCanvas.ts | 53 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/bot-decision-pool.js | 73 | runtime | 1/1 | 1 | — | 可按现有职责扩展 |
@@ -387,17 +387,17 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-windows-source/server/bot-turn-pacing.js | 40 | runtime | 4/0 | 2 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/default-profiles.js | 19 | runtime | 3/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/duplicate-auto-policy.js | 18 | runtime | 2/2 | 1 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/duplicate-room-actions.js | 90 | runtime | 1/2 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
-| work/guandan-windows-source/server/duplicate-room-admission.js | 51 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/duplicate-room-actions.js | 107 | runtime | 1/2 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
+| work/guandan-windows-source/server/duplicate-room-admission.js | 53 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/duplicate-room-model.js | 61 | runtime | 5/1 | 2 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/duplicate-room-projection.js | 72 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/duplicate-room-runtime.js | 221 | runtime | 1/7 | 5 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/duplicate-room-projection.js | 74 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/duplicate-room-runtime.js | 224 | runtime | 1/7 | 5 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/duplicate-start-claims.js | 59 | runtime | 1/0 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/durable-file.js | 151 | runtime | 4/0 | 6 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/friend-room-bots.js | 15 | runtime | 3/0 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
-| work/guandan-windows-source/server/friend-room-members.js | 60 | runtime | 6/0 | 1 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/friend-room-members.js | 122 | runtime | 7/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/friend-room-observer-buffer.js | 49 | runtime | 1/1 | 1 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/friend-room-observer-runtime.js | 160 | runtime | 1/3 | 1 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/friend-room-observer-runtime.js | 161 | runtime | 1/3 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/friend-room-settings.js | 241 | runtime | 10/0 | 10 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/game-session-projection.js | 79 | runtime | 2/0 | 2 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/game-session.js | 211 | runtime | 5/0 | 2 | — | 可按现有职责扩展 |
@@ -469,22 +469,22 @@ runtime=语法级保守入口可达（不等同于打包器最终保留）；typ
 | work/guandan-windows-source/server/weapp-command-publication.js | 17 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-command-router.js | 20 | runtime | 1/0 | 3 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-entry-checks.js | 60 | runtime | 1/1 | 1 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/weapp-entry-command-handler.js | 251 | runtime | 1/1 | 4 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/weapp-entry-command-handler.js | 265 | runtime | 1/2 | 4 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-game-command-handler.js | 158 | runtime | 1/1 | 4 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-game-start-coordinator.js | 310 | runtime | 1/0 | 2 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/weapp-lobby-command-handler.js | 159 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/weapp-lobby-command-handler.js | 166 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-match-bot-seats.js | 31 | runtime | 2/0 | 1 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/weapp-match-lifecycle.js | 478 | runtime | 1/8 | 5 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/weapp-match-lifecycle.js | 479 | runtime | 1/8 | 5 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-operation-scheduler.js | 49 | runtime | 1/0 | 3 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/weapp-room-action-executor.js | 77 | runtime | 1/1 | 1 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/weapp-room-action-executor.js | 82 | runtime | 1/1 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-room-close-coordinator.js | 45 | runtime | 1/1 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-room-exit.js | 98 | runtime | 1/2 | 1 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-room-expiry-jobs.js | 31 | runtime | 3/0 | 0 | no-direct-test-mention | 扩展前核对间接测试 |
 | work/guandan-windows-source/server/weapp-room-expiry.js | 53 | runtime | 1/1 | 4 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-room-metadata.js | 130 | runtime | 1/4 | 5 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/weapp-room-publisher.js | 190 | runtime | 1/4 | 5 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/weapp-room-publisher.js | 192 | runtime | 1/4 | 5 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-runtime-persistence.js | 44 | runtime | 1/1 | 2 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-runtime-recovery.js | 115 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/weapp-turn-clock.js | 65 | runtime | 1/2 | 3 | — | 可按现有职责扩展 |
+| work/guandan-windows-source/server/weapp-turn-clock.js | 66 | runtime | 1/2 | 3 | — | 可按现有职责扩展 |
 | work/guandan-windows-source/server/weapp-websocket-transport.js | 140 | runtime | 1/0 | 1 | — | 可按现有职责扩展 |
-| work/guandan-windows-source/server/weapp-ws.js | 782 | runtime | 0/35 | 19 | large-file, high-fan-out | 限制新增职责，优先拆分 |
+| work/guandan-windows-source/server/weapp-ws.js | 786 | runtime | 0/35 | 19 | large-file, high-fan-out | 限制新增职责，优先拆分 |

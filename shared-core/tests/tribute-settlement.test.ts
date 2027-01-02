@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   createDeck,
+  eligibleTributeCards,
   createGame,
   createMatchState,
   dealCards,
@@ -283,4 +284,16 @@ describe('tribute commands', () => {
     expect(Object.values(completed.state.players).reduce((sum, player) => sum + player.hand.length, 0)).toBe(108)
     expect(completed.events.filter(event => event.type === 'RETURN_TRANSFERRED')).toHaveLength(2)
   })
+})
+
+it('uses the same eligible physical maxima for manual tribute and the one-card shortcut', () => {
+  const deck = createDeck(2)
+  const wild = deck.find(c => c.isLevelCard && c.suit === 'heart')!
+  const kings = deck.filter(c => c.rank === 'K')
+  const low = deck.find(c => c.rank === 3)!
+  expect(eligibleTributeCards([wild, low, kings[0]])).toEqual([kings[0]])
+  expect(eligibleTributeCards([kings[0], kings[1], wild])).toEqual([kings[0], kings[1]])
+  expect(eligibleTributeCards([kings[0], kings[4], low])).toHaveLength(2)
+  expect(eligibleTributeCards([wild])).toEqual([wild])
+  expect(eligibleTributeCards([])).toEqual([])
 })

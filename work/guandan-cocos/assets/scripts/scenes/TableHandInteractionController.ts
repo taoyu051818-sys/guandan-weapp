@@ -8,6 +8,7 @@ export type TableHandSnapshot = Readonly<{
   state: Pick<EngineState, 'currentLevel' | 'ruleProfile' | 'players' | 'currentTurn' | 'finishedPlayers'> &
     Partial<Pick<MatchState, 'roundId'>>
   selectedCardIds: readonly string[]
+  forcedTributeId?: string
   actionPending: boolean
   playValidation: PlayValidation
   phase: 'playing' | 'tribute' | 'settlement'
@@ -83,7 +84,7 @@ export class TableHandInteractionController {
     const humanId = this.dependencies.getHumanId()
     const settings = this.dependencies.getRuntimeSettings(humanId)
     this.selectedSuit = null
-    if (resolveHandCapabilities(snapshot, humanId, settings).canSelect) {
+    if (!snapshot.forcedTributeId && resolveHandCapabilities(snapshot, humanId, settings).canSelect) {
       const stackCardIds = snapshot.phase === 'playing'
         ? this.workspace.playSelectionForCard(cardId)
         : []
@@ -232,9 +233,9 @@ export class TableHandInteractionController {
       mode,
       playSelectedCardIds: mode === 'play' || mode === 'tribute' ? snapshot.selectedCardIds.slice() : [],
       sortOrder: settings.sortOrder,
-      interactive: capabilities.canSelect,
+      interactive: capabilities.canSelect && !snapshot.forcedTributeId,
       grouping,
-      lockedCardIds: this.workspace.lockedCardIds,
+      lockedCardIds: snapshot.forcedTributeId ? [snapshot.forcedTributeId] : this.workspace.lockedCardIds,
       availableSuits: this.workspace.straightFlushAvailability({
         allowAceLowStraight: settings.ruleProfile.allowA2345Straight,
       }).filter(item => item.available).map(item => item.suit),

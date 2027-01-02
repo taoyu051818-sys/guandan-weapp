@@ -300,7 +300,7 @@ export const createWeAppMatchLifecycle = ({
     return { playerId: room.state.currentTurn, action: 'play' }
   }
   const { apply: applyPlayerAction, commit: commitPlayerAction } = createRoomActionExecutor({
-    dispatch: dispatchMatchIntentImpl, applyRoomSettlementPolicy, syncRoomFromMatchState,
+    now, dispatch: dispatchMatchIntentImpl, applyRoomSettlementPolicy, syncRoomFromMatchState,
     recordRoomAction, reportSpectatorAction, reportSpectatorEvent, consumeRoundSettlement,
     armTurnDeadline: (...args) => armTurnDeadline(...args),
     commitRuntimeState, stagePendingSideEffects, finalizePendingRound,
@@ -417,6 +417,7 @@ export const createWeAppMatchLifecycle = ({
     const dealtHands = Object.fromEntries(playerIds.map(id => [id, [...dealt[id]].sort((a, b) => b.value - a.value)]))
     const transitionResult = dispatchMatchIntent(room.state, { type: 'PREPARE_NEXT_ROUND', dealtHands, nextLevel, ...(pairingIndex !== undefined ? { pairingIndex } : {}) })
     if (!transitionResult.ok) throw new Error(matchFailureMessage(transitionResult.reason))
+    room.tributeRevealUntil = null
     room.state = transitionResult.state
     syncRoomFromMatchState(room)
     room.tribute = null

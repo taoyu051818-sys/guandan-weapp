@@ -41,6 +41,14 @@ try {
   }
   const host = connections.get('p1')
   assert.equal(runtime.rooms.get(roomId).members.length, 8)
+  const peer = connections.get('p3')
+  await cmd(host, 'sitDown', { duplicateSeat: 'p3', swap: 'request' })
+  assert.equal(ownMember(host).seat, 'p1')
+  await cmd(peer, 'sitDown', { duplicateSeat: 'p1', swap: 'accept' })
+  assert.equal(ownMember(host).seat, 'p3')
+  assert.equal(ownMember(peer).seat, 'p1')
+  await cmd(peer, 'sitDown', { duplicateSeat: 'p3', swap: 'request' })
+  await cmd(host, 'sitDown', { duplicateSeat: 'p1', swap: 'accept' })
   const withdrawn = structuredClone(runtime.rooms.get(roomId))
   Object.assign(withdrawn.members.find(m => m.userId === 'user_p8'), { left: true, seat: null, connectionId: null })
   const unused = tickets.issue({ userId: 'user_p8', matchId: withdrawn.matchId, roomId, seat: 'p8', roomKind: 'friend', roomSettings: settings,
@@ -125,7 +133,17 @@ try {
   const botTicket = tickets.issue({ userId: 'bot-host', matchId: 'mat_duplicate_bots', roomId: botRoomId, seat: 'p1', roomKind: 'friend',
     roomSettings: fixed, roomExpiresAt: opts.expiresAt, hostUserId: 'bot-host' })
   await cmd(host, 'createRoom', { roomId: botRoomId, gameTicket: botTicket.gameTicket, entryAttemptId: botTicket.claims.entryAttemptId })
-  await cmd(host, 'fillBots', { roomId: botRoomId }); await cmd(host, 'setLobbyReady', { roomId: botRoomId }); await cmd(host, 'startGame', { roomId: botRoomId })
+  await cmd(host, 'fillBots', { roomId: botRoomId })
+  const copy = structuredClone(runtime.rooms.get(botRoomId))
+  const joiner = tickets.issue({ userId: 'human', matchId: copy.matchId, roomId: botRoomId, seat: 'p4', roomKind: 'friend',
+    roomSettings: fixed, roomExpiresAt: copy.expiresAt, hostUserId: copy.hostUserId })
+  const admission = duplicateEntry(copy, { id: 'late-joiner' }, { type: 'joinRoom', requestId: 1, payload: {
+    roomId: botRoomId, gameTicket: joiner.gameTicket, entryAttemptId: joiner.claims.entryAttemptId } }, opts.verifier, Date.now())
+  assert.equal(admission.member.seat, 'p4')
+  assert.equal(copy.members.filter(m => m.bot).length, 6)
+  await cmd(host, 'sitDown', { roomId: botRoomId, duplicateSeat: 'p3', swap: 'bot' })
+  await cmd(host, 'sitDown', { roomId: botRoomId, duplicateSeat: 'p1', swap: 'bot' })
+  await cmd(host, 'setLobbyReady', { roomId: botRoomId }); await cmd(host, 'startGame', { roomId: botRoomId })
   const bots = runtime.rooms.get(botRoomId)
   assert.equal(bots.members.filter(m => m.bot).length, 7)
   for (const table of Object.values(bots.tables)) assert.equal(table.pendingBotPlay, null, 'new turns have no pre-randomized delay')
